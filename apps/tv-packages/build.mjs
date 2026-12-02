@@ -1,5 +1,5 @@
 // Writes ready-to-package Samsung (Tizen) and LG (webOS) TV apps into dist/. Both open the
-// Fanoos website, so every website release reaches TVs without a store update.
+// Tamra website, so every website release reaches TVs without a store update.
 // Package and sign them with each vendor's tools (see README.md).
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -1,7 +1,7 @@
 // zod/mini: the same checks at a fraction of the download size (this runs on every home screen).
 import * as z from 'zod/mini';
 import { parseList } from './list';
-import { CONTENT_KEY_PATTERN, SECTION_COLORS, SECTION_KINDS, type Section } from '@fanoos/core';
+import { CONTENT_KEY_PATTERN, SECTION_COLORS, SECTION_KINDS, type Section } from '@tamra/core';
 
 const text = z.string().check(z.trim(), z.minLength(1), z.maxLength(60));
 

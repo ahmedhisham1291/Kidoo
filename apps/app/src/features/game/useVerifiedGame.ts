@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { GameRef } from '@fanoos/core';
-import { loadGame, type GameCache } from '@fanoos/data';
+import type { GameRef } from '@tamra/core';
+import { loadGame, type GameCache } from '@tamra/data';
 import { sha384Base64 } from './sha384';
 
 export type GameLoad =

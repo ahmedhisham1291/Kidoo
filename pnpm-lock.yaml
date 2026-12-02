@@ -87,22 +87,22 @@ importers:
       '@expo/metro-runtime':
         specifier: ~58.0.17
         version: 58.0.17(@expo/log-box@58.0.15)(expo@58.0.26)(react-dom@19.3.0(react@19.3.0))(react-native-tvos@0.88.1-0)(react@19.3.0)
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@fanoos/data':
+      '@tamra/data':
         specifier: workspace:*
         version: link:../../packages/data
-      '@fanoos/game-sdk':
+      '@tamra/game-sdk':
         specifier: workspace:*
         version: link:../../packages/game-sdk
-      '@fanoos/i18n':
+      '@tamra/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@fanoos/schemas':
+      '@tamra/schemas':
         specifier: workspace:*
         version: link:../../packages/schemas
-      '@fanoos/ui':
+      '@tamra/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@react-native-async-storage/async-storage':
@@ -184,10 +184,10 @@ importers:
 
   apps/games/kind-choices:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../../../packages/core
-      '@fanoos/game-kit':
+      '@tamra/game-kit':
         specifier: workspace:*
         version: link:../../../packages/game-kit
     devDependencies:
@@ -203,10 +203,10 @@ importers:
 
   apps/games/letter-pop:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../../../packages/core
-      '@fanoos/game-kit':
+      '@tamra/game-kit':
         specifier: workspace:*
         version: link:../../../packages/game-kit
     devDependencies:
@@ -222,10 +222,10 @@ importers:
 
   apps/games/letter-trace:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../../../packages/core
-      '@fanoos/game-kit':
+      '@tamra/game-kit':
         specifier: workspace:*
         version: link:../../../packages/game-kit
     devDependencies:
@@ -241,10 +241,10 @@ importers:
 
   apps/games/word-match:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../../../packages/core
-      '@fanoos/game-kit':
+      '@tamra/game-kit':
         specifier: workspace:*
         version: link:../../../packages/game-kit
     devDependencies:
@@ -260,7 +260,7 @@ importers:
 
   apps/studio:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../../packages/core
       react:
@@ -315,10 +315,10 @@ importers:
 
   packages/data:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../core
-      '@fanoos/schemas':
+      '@tamra/schemas':
         specifier: workspace:*
         version: link:../schemas
     devDependencies:
@@ -334,10 +334,10 @@ importers:
 
   packages/game-kit:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../core
-      '@fanoos/game-sdk':
+      '@tamra/game-sdk':
         specifier: workspace:*
         version: link:../game-sdk
       esbuild:
@@ -356,10 +356,10 @@ importers:
 
   packages/game-sdk:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../core
-      '@fanoos/i18n':
+      '@tamra/i18n':
         specifier: workspace:*
         version: link:../i18n
       zod:
@@ -378,7 +378,7 @@ importers:
 
   packages/i18n:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -394,7 +394,7 @@ importers:
 
   packages/schemas:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -413,7 +413,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@fanoos/core':
+      '@tamra/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

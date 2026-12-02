@@ -1,4 +1,4 @@
-import { shuffled } from '@fanoos/game-kit';
+import { shuffled } from '@tamra/game-kit';
 
 /** Letters with simple, mostly single-stroke shapes, easiest first. */
 export const ARABIC_LETTERS = [...'ابتدرسصطعلمنوه'];

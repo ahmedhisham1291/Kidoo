@@ -1,5 +1,5 @@
-import type { Section } from '@fanoos/core';
-import { parseSections } from '@fanoos/schemas';
+import type { Section } from '@tamra/core';
+import { parseSections } from '@tamra/schemas';
 
 /**
  * Starter content bundled in the app, used until the admin panel's content has loaded once

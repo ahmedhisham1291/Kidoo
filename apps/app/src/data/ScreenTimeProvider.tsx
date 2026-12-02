@@ -20,10 +20,10 @@ import {
   secondsLeft,
   type DailyLimit,
   type Usage,
-} from '@fanoos/core';
+} from '@tamra/core';
 
-const LIMIT_KEY = 'fanoos.screenTime.limit.v1';
-const USAGE_KEY = 'fanoos.screenTime.usage.v1';
+const LIMIT_KEY = 'tamra.screenTime.limit.v1';
+const USAGE_KEY = 'tamra.screenTime.usage.v1';
 /** How often active time is counted and saved. */
 const TICK_MS = 10_000;
 

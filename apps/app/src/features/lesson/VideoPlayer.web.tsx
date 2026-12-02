@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { muxPosterUrl, muxStreamUrl } from '@fanoos/data';
-import { colors, radius, space } from '@fanoos/ui';
+import { muxPosterUrl, muxStreamUrl } from '@tamra/data';
+import { colors, radius, space } from '@tamra/ui';
 import { useLanguage } from '../../i18n/LanguageProvider';
 
 interface Props {

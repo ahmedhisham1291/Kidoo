@@ -59,7 +59,7 @@ jobs:
         working-directory: apps/app
         run: node scripts/check-budgets.mjs
       - name: Build the admin panel (Sanity Studio)
-        run: pnpm --filter @fanoos/studio build
+        run: pnpm --filter @tamra/studio build
         env:
           SANITY_TELEMETRY_DISABLED: '1'
       - name: Generate the Android TV project

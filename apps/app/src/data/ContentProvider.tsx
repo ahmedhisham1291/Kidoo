@@ -1,21 +1,21 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Lesson, Section } from '@fanoos/core';
+import type { Lesson, Section } from '@tamra/core';
 import {
-  FANOOS_SANITY,
+  TAMRA_SANITY,
   fetchLessons,
   fetchSections,
   sanityConfigFrom,
   type SanityConfig,
-} from '@fanoos/data';
-import { parseLessons, parseSections } from '@fanoos/schemas';
+} from '@tamra/data';
+import { parseLessons, parseSections } from '@tamra/schemas';
 import { bundledSections } from './sections';
 
 // Public, read-only ids. EXPO_PUBLIC_* can point a build at another project (e.g. a test one).
 const config = sanityConfigFrom(
-  process.env.EXPO_PUBLIC_SANITY_PROJECT_ID || FANOOS_SANITY.projectId,
-  process.env.EXPO_PUBLIC_SANITY_DATASET || FANOOS_SANITY.dataset,
+  process.env.EXPO_PUBLIC_SANITY_PROJECT_ID || TAMRA_SANITY.projectId,
+  process.env.EXPO_PUBLIC_SANITY_DATASET || TAMRA_SANITY.dataset,
 );
 
 interface Content {
@@ -74,13 +74,13 @@ const noLessons: readonly Lesson[] = [];
 /** Content from the admin panel, shared by every screen on phone, web and TV. */
 export function ContentProvider({ children }: { readonly children: ReactNode }) {
   const sections = useCachedList(
-    'fanoos.content.sections.v1',
+    'tamra.content.sections.v1',
     bundledSections,
     parseSectionList,
     loadSections,
   );
   const lessons = useCachedList(
-    'fanoos.content.lessons.v1',
+    'tamra.content.lessons.v1',
     noLessons,
     parseLessonList,
     loadLessons,

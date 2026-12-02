@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { seededRandom } from '@fanoos/game-kit';
+import { seededRandom } from '@tamra/game-kit';
 import { ARABIC_LETTERS, dilate, passes, pickLetters, scoreTrace } from './logic';
 
 const SIZE = 8;

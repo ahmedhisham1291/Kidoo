@@ -9,7 +9,7 @@ const dataset = process.env.SANITY_STUDIO_DATASET ?? 'production';
 
 const structure: StructureResolver = (S) =>
   S.list()
-    .title('Fanoos')
+    .title('Tamra')
     .items([
       S.documentTypeListItem('section').title('Home sections'),
       S.documentTypeListItem('lesson').title('Lessons'),
@@ -17,8 +17,8 @@ const structure: StructureResolver = (S) =>
     ]);
 
 export default defineConfig({
-  name: 'fanoos',
-  title: 'Fanoos Admin',
+  name: 'tamra',
+  title: 'Tamra Admin',
   projectId,
   dataset,
   plugins: [

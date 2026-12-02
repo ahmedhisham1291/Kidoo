@@ -1,4 +1,4 @@
-import type { Bilingual } from '@fanoos/game-kit';
+import type { Bilingual } from '@tamra/game-kit';
 
 export interface Scenario {
   readonly id: string;

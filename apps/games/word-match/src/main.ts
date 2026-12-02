@@ -1,4 +1,4 @@
-import { el, progressDots, shake, startGame, type GameContext } from '@fanoos/game-kit';
+import { el, progressDots, shake, startGame, type GameContext } from '@tamra/game-kit';
 import { ROUNDS, makeRound } from './logic';
 import type { Word } from './words';
 

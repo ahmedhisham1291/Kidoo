@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { parseProgress, recordStars, totalStars, type Progress, type Stars } from '@fanoos/core';
+import { parseProgress, recordStars, totalStars, type Progress, type Stars } from '@tamra/core';
 
-const STORAGE_KEY = 'fanoos.progress.v1';
+const STORAGE_KEY = 'tamra.progress.v1';
 
 interface ProgressValue {
   readonly totalStars: number;

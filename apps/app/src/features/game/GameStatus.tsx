@@ -1,5 +1,5 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, space } from '@fanoos/ui';
+import { colors, radius, space } from '@tamra/ui';
 import { BigButton } from '../../components/BigButton';
 import { useLanguage } from '../../i18n/LanguageProvider';
 

@@ -1,5 +1,5 @@
-import type { Lesson, Section } from '@fanoos/core';
-import { parseLessons, parseSections } from '@fanoos/schemas';
+import type { Lesson, Section } from '@tamra/core';
+import { parseLessons, parseSections } from '@tamra/schemas';
 
 /** Public, read-only identifiers of the Sanity project. Never a token: apps read published content only. */
 export interface SanityConfig {
@@ -12,8 +12,8 @@ const PROJECT_ID = /^[a-z0-9]{1,32}$/;
 const DATASET = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
 /** Reads the config from public env values; returns null (use bundled content) when not set up yet. */
-/** Fanoos's own Sanity project. Public ids, safe in client code; the dataset is read-only without a token. */
-export const FANOOS_SANITY = { projectId: 'wlri1jjf', dataset: 'production' } as const;
+/** Tamra's own Sanity project. Public ids, safe in client code; the dataset is read-only without a token. */
+export const TAMRA_SANITY = { projectId: 'wlri1jjf', dataset: 'production' } as const;
 
 export function sanityConfigFrom(
   projectId: string | undefined,

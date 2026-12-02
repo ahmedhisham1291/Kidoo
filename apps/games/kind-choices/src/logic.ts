@@ -1,4 +1,4 @@
-import { shuffled } from '@fanoos/game-kit';
+import { shuffled } from '@tamra/game-kit';
 import { SCENARIOS, type Scenario } from './scenarios';
 
 export const ROUNDS = 5;

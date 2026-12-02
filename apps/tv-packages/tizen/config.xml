@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Samsung Tizen TV: a hosted app that opens the Fanoos website full screen.
+<!-- Samsung Tizen TV: a hosted app that opens the Tamra website full screen.
      __URL__, __VERSION__ and __NAME__ are filled in by build.mjs from tv.config.json. -->
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
-        id="https://fanoos.app/tizen" version="__VERSION__" viewmodes="maximized">
-  <tizen:application id="FanoosTV00.Fanoos" package="FanoosTV00" required_version="5.0"/>
+        id="https://tamrakids.com/tizen" version="__VERSION__" viewmodes="maximized">
+  <tizen:application id="TamraTV00.Tamra" package="TamraTV00" required_version="5.0"/>
   <tizen:content src="__URL__"/>
   <content src="index.html"/>
   <access origin="__ORIGIN__" subdomains="true"/>

@@ -1,11 +1,11 @@
-import type { Language } from '@fanoos/i18n';
+import type { Language } from '@tamra/i18n';
 
 /**
  * Privacy policy and terms, in both languages. Written to match what the app actually does
  * today; update it in the same pull request as any change to data handling.
  * DRAFT: to be reviewed by a lawyer before launch (company name, address and governing law).
  */
-export const LEGAL_CONTACT = 'privacy@fanoos.app';
+export const LEGAL_CONTACT = 'privacy@tamrakids.com';
 export const LEGAL_UPDATED = '2026-12-02';
 /** Keeps Latin text (email, date) left-to-right inside Arabic sentences. */
 const ltr = (text: string) => `\u2066${text}\u2069`;
@@ -30,7 +30,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'In short',
           body: [
-            'Fanoos is a free learning app for children aged 3 to 9. We do not collect personal information from children. There are no ads, no trackers, no chat and no purchases in the app.',
+            'Tamra is a free learning app for children aged 3 to 9. We do not collect personal information from children. There are no ads, no trackers, no chat and no purchases in the app.',
           ],
         },
         {
@@ -55,7 +55,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'Children’s privacy laws',
           body: [
-            'We design Fanoos to meet children’s privacy rules including COPPA (United States), the GDPR and the UK Age Appropriate Design Code, and the data protection laws of Egypt, Saudi Arabia and the United Arab Emirates.',
+            'We design Tamra to meet children’s privacy rules including COPPA (United States), the GDPR and the UK Age Appropriate Design Code, and the data protection laws of Egypt, Saudi Arabia and the United Arab Emirates.',
           ],
         },
         {
@@ -76,7 +76,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'باختصار',
           body: [
-            'فانوس تطبيق تعليمي مجاني للأطفال من ٣ إلى ٩ سنوات. لا نجمع أي معلومات شخصية من الأطفال. لا توجد إعلانات ولا أدوات تتبّع ولا محادثات ولا مشتريات داخل التطبيق.',
+            'تمرة تطبيق تعليمي مجاني للأطفال من ٣ إلى ٩ سنوات. لا نجمع أي معلومات شخصية من الأطفال. لا توجد إعلانات ولا أدوات تتبّع ولا محادثات ولا مشتريات داخل التطبيق.',
           ],
         },
         {
@@ -101,7 +101,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'قوانين خصوصية الأطفال',
           body: [
-            'صمّمنا فانوس ليتوافق مع قواعد خصوصية الأطفال، ومنها قانون COPPA الأمريكي، واللائحة الأوروبية GDPR، ودليل التصميم المناسب للعمر في المملكة المتحدة، وقوانين حماية البيانات في مصر والسعودية والإمارات.',
+            'صمّمنا تطبيق تمرة ليتوافق مع قواعد خصوصية الأطفال، ومنها قانون COPPA الأمريكي، واللائحة الأوروبية GDPR، ودليل التصميم المناسب للعمر في المملكة المتحدة، وقوانين حماية البيانات في مصر والسعودية والإمارات.',
           ],
         },
         {
@@ -122,15 +122,15 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
       title: 'Terms of use',
       sections: [
         {
-          heading: 'Using Fanoos',
+          heading: 'Using Tamra',
           body: [
-            'Fanoos is free for personal, educational use by families and teachers. A parent or guardian should set up the app and choose its settings.',
+            'Tamra is free for personal, educational use by families and teachers. A parent or guardian should set up the app and choose its settings.',
           ],
         },
         {
           heading: 'Our content',
           body: [
-            'Lessons, videos, games, characters and the Fanoos name and lantern belong to Fanoos or its partners. Please do not copy, sell or republish them without permission.',
+            'Lessons, videos, games, characters and the Tamra name and date character belong to Tamra or its partners. Please do not copy, sell or republish them without permission.',
           ],
         },
         {
@@ -142,7 +142,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'No guarantees',
           body: [
-            'We work hard to keep Fanoos accurate, safe and available, but the app is provided as it is, without warranties, to the extent the law allows.',
+            'We work hard to keep Tamra accurate, safe and available, but the app is provided as it is, without warranties, to the extent the law allows.',
           ],
         },
         {
@@ -157,15 +157,15 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
       title: 'شروط الاستخدام',
       sections: [
         {
-          heading: 'استخدام فانوس',
+          heading: 'استخدام تمرة',
           body: [
-            'فانوس مجاني للاستخدام الشخصي والتعليمي للعائلات والمعلّمين. يُفضّل أن يقوم أحد الوالدين أو ولي الأمر بإعداد التطبيق واختيار إعداداته.',
+            'تطبيق تمرة مجاني للاستخدام الشخصي والتعليمي للعائلات والمعلّمين. يُفضّل أن يقوم أحد الوالدين أو ولي الأمر بإعداد التطبيق واختيار إعداداته.',
           ],
         },
         {
           heading: 'محتوانا',
           body: [
-            'الدروس والفيديوهات والألعاب والشخصيات واسم فانوس والفانوس نفسه ملك لفانوس أو لشركائه. نرجو عدم نسخها أو بيعها أو إعادة نشرها دون إذن.',
+            'الدروس والفيديوهات والألعاب والشخصيات واسم تمرة وشخصية التمرة ملك لتمرة أو لشركائه. نرجو عدم نسخها أو بيعها أو إعادة نشرها دون إذن.',
           ],
         },
         {
@@ -177,7 +177,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'دون ضمانات',
           body: [
-            'نبذل جهدنا ليبقى فانوس دقيقًا وآمنًا ومتاحًا، لكن التطبيق يُقدَّم كما هو ودون ضمانات، بالقدر الذي يسمح به القانون.',
+            'نبذل جهدنا ليبقى تطبيق تمرة دقيقًا وآمنًا ومتاحًا، لكن التطبيق يُقدَّم كما هو ودون ضمانات، بالقدر الذي يسمح به القانون.',
           ],
         },
         {

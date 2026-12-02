@@ -22,11 +22,11 @@ describe('publishGames', () => {
     const outDir = join(tmp, 'dist');
     fakeGame(gamesDir, 'b-game', '1.0.0', '<p>b</p>');
     fakeGame(gamesDir, 'a-game', '2.1.0', '<p>a</p>');
-    const games = publishGames({ gamesDir, outDir, siteUrl: 'https://fanoos.app/' });
+    const games = publishGames({ gamesDir, outDir, siteUrl: 'https://tamrakids.com/' });
     expect(games.map((g) => g.id)).toEqual(['a-game', 'b-game']);
     expect(games[0]).toMatchObject({
       version: '2.1.0',
-      url: 'https://fanoos.app/games/a-game/2.1.0/index.html',
+      url: 'https://tamrakids.com/games/a-game/2.1.0/index.html',
       integrity: sha384('<p>a</p>'),
     });
     expect(readFileSync(join(outDir, 'games/a-game/2.1.0/index.html'), 'utf8')).toBe('<p>a</p>');
@@ -38,7 +38,7 @@ describe('publishGames', () => {
     const gamesDir = join(tmp, 'games');
     fakeGame(gamesDir, 'x', '1.0.0', '<p>changed</p>', sha384('<p>original</p>'));
     expect(() =>
-      publishGames({ gamesDir, outDir: join(tmp, 'dist'), siteUrl: 'https://fanoos.app/' }),
+      publishGames({ gamesDir, outDir: join(tmp, 'dist'), siteUrl: 'https://tamrakids.com/' }),
     ).toThrow(/does not match/);
   });
 });

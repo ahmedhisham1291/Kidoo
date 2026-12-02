@@ -1,6 +1,6 @@
 // zod/mini keeps each game bundle small (games ship this file; the full zod is ~450 KB).
 import * as z from 'zod/mini';
-import { LANGUAGES } from '@fanoos/i18n';
+import { LANGUAGES } from '@tamra/i18n';
 
 /**
  * The only conversation allowed between a game and the app. Games run sandboxed (iframe or
@@ -12,22 +12,22 @@ export const PROTOCOL_VERSION = 2;
 const MAX_MESSAGE_CHARS = 2_000;
 
 export const hostMessageSchema = z.object({
-  type: z.literal('fanoos:init'),
+  type: z.literal('tamra:init'),
   protocol: z.literal(PROTOCOL_VERSION),
   language: z.enum(LANGUAGES),
 });
 export type HostMessage = z.infer<typeof hostMessageSchema>;
 
 export const gameMessageSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('fanoos:ready'), protocol: z.literal(PROTOCOL_VERSION) }),
+  z.object({ type: z.literal('tamra:ready'), protocol: z.literal(PROTOCOL_VERSION) }),
   z
     .object({
-      type: z.literal('fanoos:complete'),
+      type: z.literal('tamra:complete'),
       correct: z.int().check(z.minimum(0), z.maximum(1_000)),
       total: z.int().check(z.minimum(1), z.maximum(1_000)),
     })
     .check(z.refine((m) => m.correct <= m.total, 'correct cannot exceed total')),
-  z.object({ type: z.literal('fanoos:exit') }),
+  z.object({ type: z.literal('tamra:exit') }),
 ]);
 export type GameMessage = z.infer<typeof gameMessageSchema>;
 

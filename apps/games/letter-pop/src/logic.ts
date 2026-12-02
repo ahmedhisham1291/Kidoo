@@ -1,4 +1,4 @@
-import { stepFor } from '@fanoos/game-kit';
+import { stepFor } from '@tamra/game-kit';
 
 export const ARABIC_LETTERS = [...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'];
 export const ENGLISH_LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];

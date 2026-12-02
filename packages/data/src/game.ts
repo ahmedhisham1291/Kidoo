@@ -1,4 +1,4 @@
-import type { GameRef } from '@fanoos/core';
+import type { GameRef } from '@tamra/core';
 import { ContentError, type Fetch } from './sanity';
 
 /** The downloaded bytes differ from the admin panel's hash: never run, never retried. */
@@ -64,7 +64,7 @@ export interface GameLoaderDeps {
 const RETRY_DELAYS_MS = [600, 2_000];
 
 export function gameCacheKey(game: GameRef): string {
-  return `fanoos.game.${game.id}@${game.version}`;
+  return `tamra.game.${game.id}@${game.version}`;
 }
 
 /**

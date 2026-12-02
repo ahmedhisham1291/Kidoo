@@ -1,5 +1,5 @@
 import * as z from 'zod/mini';
-import { CONTENT_KEY_PATTERN, type Lesson } from '@fanoos/core';
+import { CONTENT_KEY_PATTERN, type Lesson } from '@tamra/core';
 import { parseList, type ParsedList } from './list';
 
 const key = z.string().check(z.regex(CONTENT_KEY_PATTERN));

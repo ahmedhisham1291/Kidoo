@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Fanoos",
-    "slug": "fanoos",
-    "scheme": "fanoos",
+    "name": "Tamra",
+    "slug": "tamra",
+    "scheme": "tamra",
     "locales": {
       "ar": "./locales/ar.json"
     },
@@ -13,10 +13,10 @@
     "backgroundColor": "#F3F8FF",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.fanoos"
+      "bundleIdentifier": "app.tamra"
     },
     "android": {
-      "package": "app.fanoos",
+      "package": "app.tamra",
       "adaptiveIcon": {
         "backgroundColor": "#F3F8FF",
         "foregroundImage": "./assets/android-icon-foreground.png",

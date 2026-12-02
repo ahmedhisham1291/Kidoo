@@ -1,4 +1,4 @@
-# Fanoos Admin (Sanity Studio)
+# Tamra Admin (Sanity Studio)
 
 The one admin panel for the mobile app, website and TV app. Everything published here appears on all of them.
 
@@ -17,10 +17,10 @@ The project is already connected: **wlri1jjf**, dataset `production`.
 1. In sanity.io/manage → project → **Datasets**: keep `production` **Public** (the default). Public
    datasets only ever serve _published_ documents; drafts need a token and never reach the apps.
 2. In **API → CORS origins** add `http://localhost:8081` (local web) and later the website address
-   (for example `https://fanoos.app`). Leave "Allow credentials" **off**.
+   (for example `https://tamrakids.com`). Leave "Allow credentials" **off**.
 3. `npx sanity login`, then add the starter home sections once:
-   `pnpm --filter @fanoos/studio seed` (skips anything that already exists).
-4. Publish the admin panel: `pnpm --filter @fanoos/studio deploy` → `https://fanoos-admin.sanity.studio`.
+   `pnpm --filter @tamra/studio seed` (skips anything that already exists).
+4. Publish the admin panel: `pnpm --filter @tamra/studio deploy` → `https://fanoos-admin.sanity.studio`.
 5. In the admin panel, open a lesson's video field and enter the **Mux access token** (dashboard.mux.com →
    Settings → Access Tokens, Mux Video read + write). It is stored as a private document, never in code.
 

@@ -11,10 +11,10 @@ needs a release.
 2. **Root Directory:** `apps/app`. Framework preset: **Other**. Leave build settings empty:
    `apps/app/vercel.json` sets them (`pnpm build:site`, output `dist`). Node.js version: **24**.
 3. Deploy. Every merge to `main` redeploys; every pull request gets a preview link.
-4. **Domain:** Project → Settings → Domains → add `fanoos.app` (and `www.fanoos.app`).
-5. **Sanity:** sanity.io/manage → API → CORS origins → add `https://fanoos.app` (credentials **off**).
-6. If the address is not `https://fanoos.app/`, set the project environment variable
-   `FANOOS_SITE_URL` (used for the game links) and update `apps/tv-packages/tv.config.json`.
+4. **Domain:** Project → Settings → Domains → add `tamrakids.com` (and `www.tamrakids.com`).
+5. **Sanity:** sanity.io/manage → API → CORS origins → add `https://tamrakids.com` (credentials **off**).
+6. If the address is not `https://tamrakids.com/`, set the project environment variable
+   `TAMRA_SITE_URL` (used for the game links) and update `apps/tv-packages/tv.config.json`.
 
 Games are published with the site at `/games/<game>/<version>/index.html`; the list with each
 game's hash is at `/games/index.json`. To add a game lesson in the admin panel:
@@ -38,7 +38,7 @@ never change, so a lesson always gets exactly the file whose hash it was given.
 
 - Category **Education**, made for children (Apple: _Kids_ category, ages 5 and under / 6–8 / 9–11;
   Google: _Designed for Families_, Teacher Approved is optional).
-- Privacy policy URL: `https://fanoos.app/privacy`. Terms: `https://fanoos.app/terms`.
+- Privacy policy URL: `https://tamrakids.com/privacy`. Terms: `https://tamrakids.com/terms`.
 - Data collection: **none** (Apple privacy label "Data Not Collected"; Google Data safety: no data
   collected or shared). Settings stay on the device; there are no ads, analytics or trackers.
 - Parental gate: settings and links are behind the adult check (Apple guideline 1.3).

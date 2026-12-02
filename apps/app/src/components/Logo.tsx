@@ -1,10 +1,10 @@
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { colors, space, typeFor } from '@fanoos/ui';
+import { colors, space, typeFor } from '@tamra/ui';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { FanoosMascot } from './FanoosMascot';
+import { TamraMascot } from './TamraMascot';
 
 /**
- * Mascot plus the name in the current language: "فانوس" in Arabic, "fanoos" in English.
+ * Mascot plus the name in the current language: "تمرة" in Arabic, "tamra" in English.
  * Narrow phones show the mascot alone so the header buttons keep their full size.
  */
 export function Logo() {
@@ -14,7 +14,7 @@ export function Logo() {
   const compact = width < 480;
   return (
     <View style={styles.row} accessibilityRole="header" accessibilityLabel={t('brand.name')}>
-      <FanoosMascot size={(compact ? 34 : 40) * scale} glow={false} />
+      <TamraMascot size={(compact ? 34 : 40) * scale} glow={false} />
       {compact ? null : <Text style={[face.hero, styles.word]}>{t('brand.name')}</Text>}
     </View>
   );

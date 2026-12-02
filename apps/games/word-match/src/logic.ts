@@ -1,4 +1,4 @@
-import { pickRound, stepFor } from '@fanoos/game-kit';
+import { pickRound, stepFor } from '@tamra/game-kit';
 import { WORDS, type Word } from './words';
 
 export const ROUNDS = 5;

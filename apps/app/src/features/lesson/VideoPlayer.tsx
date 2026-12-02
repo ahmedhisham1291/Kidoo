@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useEvent } from 'expo';
 import { VideoView, useVideoPlayer } from 'expo-video';
-import { muxStreamUrl } from '@fanoos/data';
-import { colors, radius, space } from '@fanoos/ui';
+import { muxStreamUrl } from '@tamra/data';
+import { colors, radius, space } from '@tamra/ui';
 import { BigButton } from '../../components/BigButton';
 import { useLanguage } from '../../i18n/LanguageProvider';
 

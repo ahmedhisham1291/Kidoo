@@ -1,3 +1,3 @@
-import { buildGame } from '@fanoos/game-kit/build';
+import { buildGame } from '@tamra/game-kit/build';
 
 await buildGame(import.meta.dirname);
