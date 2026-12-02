@@ -9,7 +9,7 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 - `apps/studio` – the single admin panel (Sanity Studio) for app, web and TV: sections, lessons (Mux video uploaded once), games. Option lists come from `@kidoo/core`. Setup: `apps/studio/README.md`
 - `apps/games/*` – HTML5 games _(Phase 2)_
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
-- `packages/data` – vendor adapters behind interfaces from core
+- `packages/data` – content from the admin panel: Sanity CDN, published-only, no token, validated by `@kidoo/schemas`. App config: `EXPO_PUBLIC_SANITY_PROJECT_ID` (see `apps/app/.env.example`); unset = bundled starter content
 - `packages/schemas` – Zod validation for all external data (CMS sections today)
 - `packages/ui` – design tokens (colours, type, spacing, touch sizes); contrast is unit-tested
 - `packages/i18n` – Arabic/English strings, direction helpers; Arabic is the default

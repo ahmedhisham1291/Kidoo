@@ -11,6 +11,7 @@ import {
   BalooBhaijaan2_800ExtraBold,
 } from '@expo-google-fonts/baloo-bhaijaan-2';
 import { colors } from '@kidoo/ui';
+import { ContentProvider } from '../src/data/ContentProvider';
 import { LanguageProvider } from '../src/i18n/LanguageProvider';
 import { useRemoteNavigation } from '../src/tv/useRemoteNavigation';
 
@@ -39,10 +40,12 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <LanguageProvider>
-        <StatusBar style="dark" />
-        <Stack
-          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.ground } }}
-        />
+        <ContentProvider>
+          <StatusBar style="dark" />
+          <Stack
+            screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.ground } }}
+          />
+        </ContentProvider>
       </LanguageProvider>
     </SafeAreaProvider>
   );
