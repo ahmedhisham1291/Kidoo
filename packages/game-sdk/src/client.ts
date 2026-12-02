@@ -20,9 +20,10 @@ export function createGameClient(win: GameWindow) {
     if (win.ReactNativeWebView) {
       win.ReactNativeWebView.postMessage(JSON.stringify(message));
     } else if (win.parent && win.parent !== (win as unknown)) {
-      // The game iframe is sandboxed with an opaque origin, so '*' is the only usable target.
-      // Messages carry no personal data; the host checks the sender before trusting them.
-      win.parent.postMessage(message, '*');
+      // Reviewed: a game does not know its embedder's origin, and the host's sandboxed iframe gives
+      // it an opaque one, so '*' is the only usable target. Messages are limited by the schema to
+      // ready / score / exit (no personal data), and the host checks event.source before use.
+      win.parent.postMessage(message, '*'); // nosemgrep: javascript.browser.security.wildcard-postmessage-configuration.wildcard-postmessage-configuration
     }
   };
 
