@@ -13,7 +13,7 @@ Each game is built **once** into a single self-contained `index.html` and runs u
 ## Publish a game
 
 1. `pnpm --filter @fanoos/game-<name> build` → `dist/index.html` and `dist/integrity.json`.
-2. Upload `dist/index.html` to the games CDN at `/<name>/<version>/index.html` (never overwrite a published version).
+2. Merge to `main`: the website deploy publishes it at `/games/<name>/<version>/index.html` (bump the version for any change; published versions never change).
 3. In the admin panel, create or update the **Game**: bundle URL, version, and the `integrity` value from `integrity.json`.
 4. Add a **Lesson** with format _Game_ that points to it. The apps refuse a bundle whose hash does not match.
 
@@ -25,3 +25,7 @@ Each game is built **once** into a single self-contained `index.html` and runs u
 | `word-match`   | Hear and read a word, tap its picture (2 pictures growing to 4), 5 rounds                                      |
 | `kind-choices` | Good manners: choose the kind thing to do in everyday situations; the app says why it is kind                  |
 | `letter-trace` | Trace a letter with a finger (3 letters); TV remotes get a look-and-listen round                               |
+
+The website build (`pnpm build:site` in `apps/app`) publishes every built game at
+`/games/<game>/<version>/index.html` and lists ids, URLs and hashes in `/games/index.json`; no
+separate games host is needed. See `DEPLOY.md`.

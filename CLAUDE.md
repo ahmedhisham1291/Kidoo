@@ -5,7 +5,7 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 
 ## Layout
 
-- `apps/app` – Expo app for iOS, Android, web and TV (Android TV via `react-native-tvos`; Samsung/LG use the web build; no Apple TV). Run: `pnpm --filter @fanoos/app web`; web hosting config (rewrites, security headers): `apps/app/vercel.json`; TV builds: `EXPO_TV=1`, Android only (`eas build -p android --profile tv-production`)
+- `apps/app` – Expo app for iOS, Android, web and TV (Android TV via `react-native-tvos`; Samsung/LG use the web build; no Apple TV). Run: `pnpm --filter @fanoos/app web`; web hosting config (rewrites, security headers): `apps/app/vercel.json`, built with `pnpm build:site` (website + games under `/games`); go-live steps: `DEPLOY.md`; TV builds: `EXPO_TV=1`, Android only (`eas build -p android --profile tv-production`)
 - `apps/studio` – the single admin panel (Sanity Studio) for app, web and TV: sections, lessons (Mux video uploaded once), games. Option lists come from `@fanoos/core`. Setup: `apps/studio/README.md`
 - `apps/games/*` – HTML5 games, each built once into one self-contained `index.html` with a SHA-384 hash; rules and publishing: `apps/games/README.md`
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)

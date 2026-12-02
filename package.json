@@ -11,7 +11,8 @@
     "test": "turbo run test",
     "verify": "pnpm format:check && turbo run lint typecheck test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:games": "pnpm --filter \"./apps/games/*\" build"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
