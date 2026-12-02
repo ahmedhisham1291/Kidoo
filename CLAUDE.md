@@ -1,15 +1,15 @@
-# Fanoos – guide for contributors and Claude
+# Tamra – guide for contributors and Claude
 
 Free learning app for Arab children aged 3–9 (letters AR/EN, words, good manners) via videos and games.
 One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://claude.ai/artifact/3iNjRHpqVeSN7toVLP32cw
 
 ## Layout
 
-- `apps/app` – Expo app for iOS, Android, web and TV (Android TV via `react-native-tvos`; Samsung/LG use the web build; no Apple TV). Run: `pnpm --filter @fanoos/app web`; web hosting config (rewrites, security headers): `apps/app/vercel.json`, built with `pnpm build:site` (website + games under `/games`); go-live steps: `DEPLOY.md`; TV builds: `EXPO_TV=1`, Android only (`eas build -p android --profile tv-production`)
-- `apps/studio` – the single admin panel (Sanity Studio) for app, web and TV: sections, lessons (Mux video uploaded once), games. Option lists come from `@fanoos/core`. Setup: `apps/studio/README.md`
+- `apps/app` – Expo app for iOS, Android, web and TV (Android TV via `react-native-tvos`; Samsung/LG use the web build; no Apple TV). Run: `pnpm --filter @tamra/app web`; web hosting config (rewrites, security headers): `apps/app/vercel.json`, built with `pnpm build:site` (website + games under `/games`); go-live steps: `DEPLOY.md`; TV builds: `EXPO_TV=1`, Android only (`eas build -p android --profile tv-production`)
+- `apps/studio` – the single admin panel (Sanity Studio) for app, web and TV: sections, lessons (Mux video uploaded once), games. Option lists come from `@tamra/core`. Setup: `apps/studio/README.md`
 - `apps/games/*` – HTML5 games, each built once into one self-contained `index.html` with a SHA-384 hash; rules and publishing: `apps/games/README.md`
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
-- `packages/data` – content from the admin panel: Sanity CDN, published-only, no token, validated by `@fanoos/schemas`. Project `wlri1jjf` (`FANOOS_SANITY`); override with `EXPO_PUBLIC_SANITY_PROJECT_ID`. Offline or empty CMS = bundled starter content
+- `packages/data` – content from the admin panel: Sanity CDN, published-only, no token, validated by `@tamra/schemas`. Project `wlri1jjf` (`TAMRA_SANITY`); override with `EXPO_PUBLIC_SANITY_PROJECT_ID`. Offline or empty CMS = bundled starter content
 - `packages/schemas` – Zod validation for all external data (CMS sections today)
 - `packages/ui` – design tokens (colours, type, spacing, touch sizes); contrast is unit-tested
 - `packages/i18n` – Arabic/English strings, direction helpers; Arabic is the default

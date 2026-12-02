@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { DAILY_LIMITS, type DailyLimit } from '@fanoos/core';
-import { LANGUAGES, type Language } from '@fanoos/i18n';
-import { colors, space } from '@fanoos/ui';
+import { DAILY_LIMITS, type DailyLimit } from '@tamra/core';
+import { LANGUAGES, type Language } from '@tamra/i18n';
+import { colors, space } from '@tamra/ui';
 import { BigButton } from '../../components/BigButton';
 import { ChoiceChips } from '../../components/ChoiceChips';
 import { LegalLinks } from '../../components/LegalLinks';

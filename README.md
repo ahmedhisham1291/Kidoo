@@ -1,4 +1,4 @@
-# Fanoos
+# Tamra
 
 Free learning app for Arab children aged 3–9: letters (Arabic and English), words and good manners, through short videos and games.
 

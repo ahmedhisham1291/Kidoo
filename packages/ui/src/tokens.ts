@@ -1,6 +1,6 @@
-import type { SectionColor } from '@fanoos/core';
+import type { SectionColor } from '@tamra/core';
 
-/** Fanoos design tokens: the single source for colours, type, spacing and shape on every platform. */
+/** Tamra design tokens: the single source for colours, type, spacing and shape on every platform. */
 export const colors = {
   ground: '#F3F8FF',
   surface: '#FFFFFF',
@@ -13,13 +13,14 @@ export const colors = {
   shadow: '#D7E3F5',
 } as const;
 
-/** Fanoos the lantern: the mascot, logo, app icon and splash use only these. */
+/** Tamra the date: the mascot, logo, app icon and splash use only these. */
 export const brand = {
-  gold: '#FFC21A',
-  goldBand: '#F5B400',
-  goldDeep: '#E8A400',
-  ring: '#C98A00',
-  glass: '#FFF3C4',
+  date: '#B5652A',
+  dateDeep: '#8A4719',
+  face: '#F4C48C',
+  shine: '#FFF1DC',
+  leaf: '#5FCB72',
+  leafDeep: '#3E9E50',
   glow: '#FFE27A',
   cheek: '#FFB8CB',
   eyeShine: '#FFFFFF',

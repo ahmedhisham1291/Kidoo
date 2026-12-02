@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { seededRandom } from '@fanoos/game-kit';
+import { seededRandom } from '@tamra/game-kit';
 import { makeRound, pictureCount } from './logic';
 import { WORDS } from './words';
 

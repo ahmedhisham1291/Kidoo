@@ -1,5 +1,5 @@
 {
-  "name": "@fanoos/schemas",
+  "name": "@tamra/schemas",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fanoos/core": "workspace:*",
+    "@tamra/core": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

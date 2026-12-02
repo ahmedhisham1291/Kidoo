@@ -15,7 +15,7 @@ const game = {
   format: 'game',
   game: {
     id: 'pop-letters',
-    bundleUrl: 'https://games.fanoos.app/pop-letters/1.0.0/index.html',
+    bundleUrl: 'https://games.tamrakids.com/pop-letters/1.0.0/index.html',
     version: '1.0.0',
     integrity: `sha384-${'A'.repeat(64)}`,
   },

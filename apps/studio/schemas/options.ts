@@ -1,6 +1,6 @@
-import { SECTION_COLORS, SECTION_KINDS, type SectionColor, type SectionKind } from '@fanoos/core';
+import { SECTION_COLORS, SECTION_KINDS, type SectionColor, type SectionKind } from '@tamra/core';
 
-/** Admin-facing labels. Values come from @fanoos/core, so the Studio and the apps never disagree. */
+/** Admin-facing labels. Values come from @tamra/core, so the Studio and the apps never disagree. */
 const kindLabels: Record<SectionKind, string> = {
   letters: 'Letters',
   words: 'Words',

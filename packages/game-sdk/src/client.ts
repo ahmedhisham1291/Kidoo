@@ -11,7 +11,7 @@ interface GameWindow {
 }
 
 /**
- * Used inside a game. Talks to the Fanoos app whether the game runs in a web iframe or a
+ * Used inside a game. Talks to the Tamra app whether the game runs in a web iframe or a
  * native WebView. Games call `ready()`, receive the child's language and age group, then
  * call `complete()` with the score.
  */
@@ -28,9 +28,9 @@ export function createGameClient(win: GameWindow) {
   };
 
   return {
-    ready: () => send({ type: 'fanoos:ready', protocol: PROTOCOL_VERSION }),
-    complete: (correct: number, total: number) => send({ type: 'fanoos:complete', correct, total }),
-    exit: () => send({ type: 'fanoos:exit' }),
+    ready: () => send({ type: 'tamra:ready', protocol: PROTOCOL_VERSION }),
+    complete: (correct: number, total: number) => send({ type: 'tamra:complete', correct, total }),
+    exit: () => send({ type: 'tamra:exit' }),
     /** Calls back once with the host's settings; ignores anything that is not a valid init. */
     onInit(callback: (init: HostMessage) => void) {
       let done = false;

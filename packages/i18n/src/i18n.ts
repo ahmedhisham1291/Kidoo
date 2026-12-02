@@ -1,4 +1,4 @@
-import type { LocalizedText } from '@fanoos/core';
+import type { LocalizedText } from '@tamra/core';
 
 export const LANGUAGES = ['ar', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -25,7 +25,7 @@ export function localized(text: LocalizedText, language: Language): string {
 }
 
 const messages = {
-  'brand.name': { ar: 'فانوس', en: 'fanoos' },
+  'brand.name': { ar: 'تمرة', en: 'tamra' },
   'home.title': { ar: 'ماذا سنتعلّم اليوم؟', en: 'What shall we learn today?' },
   'home.starsLabel': { ar: 'نجومي', en: 'My stars' },
   'section.comingSoon': { ar: 'الدروس في الطريق!', en: 'Lessons are on their way!' },

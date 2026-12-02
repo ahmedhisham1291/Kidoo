@@ -1,4 +1,4 @@
-import { el, progressDots, shake, startGame, type GameContext } from '@fanoos/game-kit';
+import { el, progressDots, shake, startGame, type GameContext } from '@tamra/game-kit';
 import { ARABIC_LETTERS, ENGLISH_LETTERS, ROUNDS, makeRound, optionCount } from './logic';
 
 const FIND = { ar: 'أين الحرف', en: 'Find the letter' } as const;

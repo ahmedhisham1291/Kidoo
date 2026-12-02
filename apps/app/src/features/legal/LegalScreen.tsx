@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, space } from '@fanoos/ui';
+import { colors, space } from '@tamra/ui';
 import { BigButton } from '../../components/BigButton';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { useLanguage } from '../../i18n/LanguageProvider';

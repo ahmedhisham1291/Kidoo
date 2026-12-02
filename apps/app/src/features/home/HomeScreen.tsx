@@ -3,9 +3,9 @@ import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-n
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
-import { visibleSections } from '@fanoos/core';
-import { localized } from '@fanoos/i18n';
-import { colors, radius, space, typeFor } from '@fanoos/ui';
+import { visibleSections } from '@tamra/core';
+import { localized } from '@tamra/i18n';
+import { colors, radius, space, typeFor } from '@tamra/ui';
 import { decorative } from '../../styles/decorative';
 import { Logo } from '../../components/Logo';
 import { LanguageSwitch } from '../../components/LanguageSwitch';

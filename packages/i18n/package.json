@@ -1,5 +1,5 @@
 {
-  "name": "@fanoos/i18n",
+  "name": "@tamra/i18n",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fanoos/core": "workspace:*"
+    "@tamra/core": "workspace:*"
   },
   "devDependencies": {
     "eslint": "catalog:",

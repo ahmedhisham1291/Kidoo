@@ -1,5 +1,5 @@
-import { starsForAttempt } from '@fanoos/core';
-import { createGameClient } from '@fanoos/game-sdk';
+import { starsForAttempt } from '@tamra/core';
+import { createGameClient } from '@tamra/game-sdk';
 
 export type Lang = 'ar' | 'en';
 export type Bilingual = Readonly<Record<Lang, string>>;

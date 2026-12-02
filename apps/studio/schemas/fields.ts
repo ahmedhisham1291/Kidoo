@@ -1,5 +1,5 @@
 import { defineField } from 'sanity';
-import { CONTENT_KEY_PATTERN } from '@fanoos/core';
+import { CONTENT_KEY_PATTERN } from '@tamra/core';
 
 /** Title in both languages; the apps show the one matching the child's language. */
 export const titleField = defineField({

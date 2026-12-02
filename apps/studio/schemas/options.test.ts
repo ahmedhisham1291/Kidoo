@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SECTION_COLORS, SECTION_KINDS } from '@fanoos/core';
+import { SECTION_COLORS, SECTION_KINDS } from '@tamra/core';
 import { colorOptions, kindOptions } from './options';
 
 describe('Studio options stay in sync with the apps', () => {

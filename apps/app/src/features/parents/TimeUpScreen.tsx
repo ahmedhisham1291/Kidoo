@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { colors, space } from '@fanoos/ui';
+import { colors, space } from '@tamra/ui';
 import { BigButton } from '../../components/BigButton';
 import { useScreenTime } from '../../data/ScreenTimeProvider';
 import { useLanguage } from '../../i18n/LanguageProvider';

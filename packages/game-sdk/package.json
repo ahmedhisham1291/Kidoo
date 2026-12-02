@@ -1,5 +1,5 @@
 {
-  "name": "@fanoos/game-sdk",
+  "name": "@tamra/game-sdk",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fanoos/core": "workspace:*",
-    "@fanoos/i18n": "workspace:*",
+    "@tamra/core": "workspace:*",
+    "@tamra/i18n": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

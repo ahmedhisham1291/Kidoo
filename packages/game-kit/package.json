@@ -1,5 +1,5 @@
 {
-  "name": "@fanoos/game-kit",
+  "name": "@tamra/game-kit",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,8 +13,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fanoos/core": "workspace:*",
-    "@fanoos/game-sdk": "workspace:*",
+    "@tamra/core": "workspace:*",
+    "@tamra/game-sdk": "workspace:*",
     "esbuild": "^0.28.0"
   },
   "devDependencies": {

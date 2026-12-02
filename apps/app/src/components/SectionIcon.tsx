@@ -1,6 +1,6 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import type { SectionKind } from '@fanoos/core';
-import { colors } from '@fanoos/ui';
+import type { SectionKind } from '@tamra/core';
+import { colors } from '@tamra/ui';
 import { decorative } from '../styles/decorative';
 
 interface Props {

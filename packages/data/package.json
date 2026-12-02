@@ -1,5 +1,5 @@
 {
-  "name": "@fanoos/data",
+  "name": "@tamra/data",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fanoos/core": "workspace:*",
-    "@fanoos/schemas": "workspace:*"
+    "@tamra/core": "workspace:*",
+    "@tamra/schemas": "workspace:*"
   },
   "devDependencies": {
     "eslint": "catalog:",

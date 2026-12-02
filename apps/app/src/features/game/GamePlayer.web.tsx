@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { PROTOCOL_VERSION, parseGameMessage, type HostMessage } from '@fanoos/game-sdk';
-import { colors, radius } from '@fanoos/ui';
+import { PROTOCOL_VERSION, parseGameMessage, type HostMessage } from '@tamra/game-sdk';
+import { colors, radius } from '@tamra/ui';
 import type { GamePlayerProps } from './types';
 import { GameStatus } from './GameStatus';
 import { useVerifiedGame } from './useVerifiedGame';
@@ -21,16 +21,16 @@ export function GamePlayer({ game, language, label, onComplete, onExit }: GamePl
       if (!target || event.source !== target) return; // only our game may talk to us
       const message = parseGameMessage(event.data);
       if (!message) return;
-      if (message.type === 'fanoos:ready') {
+      if (message.type === 'tamra:ready') {
         const init: HostMessage = {
-          type: 'fanoos:init',
+          type: 'tamra:init',
           protocol: PROTOCOL_VERSION,
           language,
         };
         // Reviewed: the sandboxed iframe has an opaque origin, so '*' is the only valid target.
         target.postMessage(init, '*'); // nosemgrep: javascript.browser.security.wildcard-postmessage-configuration.wildcard-postmessage-configuration
         frame.current?.focus(); // let the TV remote / keyboard reach the game
-      } else if (message.type === 'fanoos:complete') {
+      } else if (message.type === 'tamra:complete') {
         onComplete(message.correct, message.total);
       } else {
         onExit();

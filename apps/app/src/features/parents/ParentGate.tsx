@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { makeGateChallenge, passesGate } from '@fanoos/core';
-import { colors, radius, space, typeFor } from '@fanoos/ui';
+import { makeGateChallenge, passesGate } from '@tamra/core';
+import { colors, radius, space, typeFor } from '@tamra/ui';
 import { BigButton } from '../../components/BigButton';
 import { useLanguage } from '../../i18n/LanguageProvider';
 

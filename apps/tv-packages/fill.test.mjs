@@ -20,7 +20,7 @@ describe('TV packages', () => {
   });
 
   it('refuses a plain-http address and odd versions', () => {
-    expect(() => placeholders({ ...config, url: 'http://fanoos.app/' })).toThrow();
+    expect(() => placeholders({ ...config, url: 'http://tamrakids.com/' })).toThrow();
     expect(() => placeholders({ ...config, version: '1.0' })).toThrow();
   });
 

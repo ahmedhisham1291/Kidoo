@@ -10,7 +10,7 @@ import {
   BalooBhaijaan2_700Bold,
   BalooBhaijaan2_800ExtraBold,
 } from '@expo-google-fonts/baloo-bhaijaan-2';
-import { colors } from '@fanoos/ui';
+import { colors } from '@tamra/ui';
 import { ContentProvider } from '../src/data/ContentProvider';
 import { ProgressProvider } from '../src/data/ProgressProvider';
 import { ScreenTimeProvider, useScreenTime } from '../src/data/ScreenTimeProvider';

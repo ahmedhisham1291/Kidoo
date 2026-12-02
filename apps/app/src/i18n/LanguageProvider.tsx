@@ -11,11 +11,11 @@ import {
   type Direction,
   type Language,
   type MessageKey,
-} from '@fanoos/i18n';
-import { typeFor, uiScaleForWidth } from '@fanoos/ui';
+} from '@tamra/i18n';
+import { typeFor, uiScaleForWidth } from '@tamra/ui';
 import { applyDocumentLanguage } from './documentLanguage';
 
-const STORAGE_KEY = 'fanoos.language';
+const STORAGE_KEY = 'tamra.language';
 
 interface LanguageContextValue {
   readonly language: Language;

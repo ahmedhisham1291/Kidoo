@@ -46,7 +46,7 @@ export function publishGames({ gamesDir, outDir, siteUrl }) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const siteUrl = process.env.FANOOS_SITE_URL ?? 'https://fanoos.app/';
+  const siteUrl = process.env.TAMRA_SITE_URL ?? 'https://tamrakids.com/';
   const games = publishGames({
     gamesDir: new URL('../../games', import.meta.url).pathname,
     outDir: new URL('../dist', import.meta.url).pathname,

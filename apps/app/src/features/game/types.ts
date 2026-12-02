@@ -1,5 +1,5 @@
-import type { GameRef } from '@fanoos/core';
-import type { Language } from '@fanoos/i18n';
+import type { GameRef } from '@tamra/core';
+import type { Language } from '@tamra/i18n';
 
 export interface GamePlayerProps {
   readonly game: GameRef;

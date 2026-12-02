@@ -1,4 +1,4 @@
-import { el, progressDots, shake, startGame, type GameContext } from '@fanoos/game-kit';
+import { el, progressDots, shake, startGame, type GameContext } from '@tamra/game-kit';
 import { ROUNDS, makeRounds } from './logic';
 
 const OR = { ar: 'أم', en: 'or' } as const;

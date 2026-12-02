@@ -1,5 +1,5 @@
 {
-  "name": "@fanoos/game-word-match",
+  "name": "@tamra/game-word-match",
   "title": "Word Match",
   "version": "1.0.0",
   "private": true,
@@ -11,8 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fanoos/core": "workspace:*",
-    "@fanoos/game-kit": "workspace:*"
+    "@tamra/core": "workspace:*",
+    "@tamra/game-kit": "workspace:*"
   },
   "devDependencies": {
     "eslint": "catalog:",
