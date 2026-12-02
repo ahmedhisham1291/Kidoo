@@ -37,6 +37,12 @@ Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use
 - Platform differences only in `.tv.tsx` / `.web.tsx` files.
 - Unfinished features behind feature flags; `main` is always releasable.
 
+## Speed and reliability
+
+- Budgets are enforced in CI (`apps/app/scripts/check-budgets.mjs`): first page ≤ 450 KB gzip, web video player ≤ 125 KB (loaded only when needed), each game ≤ 60 KB. Don't raise a budget without saying why in the PR.
+- Heavy code loads on demand (`import()`), never on the home screen. Browsers that play HLS natively never download hls.js.
+- Every video and game has a "try again" path; games retry downloads and run from a verified on-device copy (`loadGame`).
+
 ## Product rules
 
 - Home-screen sections are data, never hard-coded: admins create, order, colour and hide them in the CMS. The app renders whatever validated list it receives (`parseSections` → `visibleSections`). There are no age groups: every child sees all content; games start easy and step up each round.

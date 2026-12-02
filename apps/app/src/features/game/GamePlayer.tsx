@@ -40,7 +40,7 @@ export function GamePlayer({ game, language, label, onComplete, onExit }: GamePl
     [onComplete, onExit],
   );
 
-  if (load.status !== 'ready') return <GameStatus status={load.status} />;
+  if (load.status !== 'ready') return <GameStatus status={load.status} onRetry={load.retry} />;
   return (
     <View style={styles.frame} accessibilityLabel={label}>
       <WebView

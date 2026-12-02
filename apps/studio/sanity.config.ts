@@ -26,7 +26,14 @@ export default defineConfig({
     // Videos are uploaded once here; Mux streams them to phone, web and TV.
     // v1 uses public playback ids (the app is free, no accounts yet). Restrict playback to the
     // app's domains in Mux (playback restrictions); switch to signed playback with accounts.
-    muxInput({ mp4_support: 'none', max_resolution_tier: '1080p' }),
+    // plus: more quality steps, so adaptive streaming has a good choice for every connection.
+    // normalize_audio: every video plays at the same, child-safe loudness.
+    muxInput({
+      mp4_support: 'none',
+      max_resolution_tier: '1080p',
+      video_quality: 'plus',
+      normalize_audio: true,
+    }),
   ],
   schema: { types: schemaTypes },
   document: {

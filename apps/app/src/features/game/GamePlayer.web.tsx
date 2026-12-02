@@ -40,7 +40,7 @@ export function GamePlayer({ game, language, label, onComplete, onExit }: GamePl
     return () => window.removeEventListener('message', onMessage);
   }, [load.status, language, onComplete, onExit]);
 
-  if (load.status !== 'ready') return <GameStatus status={load.status} />;
+  if (load.status !== 'ready') return <GameStatus status={load.status} onRetry={load.retry} />;
   return (
     <iframe
       ref={frame}

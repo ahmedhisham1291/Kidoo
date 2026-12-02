@@ -36,6 +36,10 @@
         {
           "key": "X-Frame-Options",
           "value": "DENY"
+        },
+        {
+          "key": "Link",
+          "value": "<https://wlri1jjf.apicdn.sanity.io>; rel=preconnect; crossorigin, <https://stream.mux.com>; rel=preconnect; crossorigin, <https://image.mux.com>; rel=preconnect"
         }
       ]
     },
