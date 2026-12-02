@@ -32,8 +32,14 @@ catalogs:
       version: 4.6.7
 
 overrides:
-  tinypool: ^2.1.2
   cross-spawn: ^7.1.0
+  tinypool: ^2.1.2
+  '@vercel/frameworks>js-yaml': ^4.3.2
+
+patchedDependencies:
+  '@vercel/frameworks@3.29.0':
+    hash: 6d9cbf2255c560d2227f6284a44996e7c105dab0c233bc06ab3e10d10cc7fb73
+    path: patches/@vercel__frameworks@3.29.0.patch
 
 importers:
 
@@ -3367,9 +3373,6 @@ packages:
   arg@5.0.2:
     resolution: {integrity: sha512-PYjyFOLKQ9y57JvQ6QLo8dAgNqswh8M1RMJYdQduT6xbWSgK36P/Z/v+p888pM69jMMfS8Xd8F6I1kQ/I9HUGg==}
 
-  argparse@1.0.10:
-    resolution: {integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==}
-
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
 
@@ -4914,10 +4917,6 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@3.13.1:
-    resolution: {integrity: sha512-YfbcO7jXDdyj0DGxYVSlSeQNHbD7XPWvrVWeVUujrQEoZzWJIRrCPoyk6kL6IAjAG2IolMK4T0hNUe0HOUs5Jw==}
-    hasBin: true
-
   js-yaml@4.3.2:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
@@ -6269,9 +6268,6 @@ packages:
   speakingurl@14.0.1:
     resolution: {integrity: sha512-1POYv7uv2gXoyGFpBCmpDVSNV74IfsWlDW216UPjbWufNf+bSU6GdbDsxdcxtfwb4xlI3yxzOTKClUosxARYrQ==}
     engines: {node: '>=0.10.0'}
-
-  sprintf-js@1.0.3:
-    resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
 
   stackback@0.0.2:
     resolution: {integrity: sha512-1XMJE5fQo1jGH6Y/7ebnwPOBEkIEnT4QF32d5R1+VXdXveM0IBMJt8zfaxX1P3QhVwrYe+576+jkANtSS2mBbw==}
@@ -9870,7 +9866,7 @@ snapshots:
       '@sanity/worker-channels': 2.0.0
       '@sanity/workflows': 0.39.0(@types/react@19.3.2)(react@19.3.0)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@sanity/workflows-cli': 0.39.0(@sanity/cli-core@3.16.0(@noble/hashes@2.4.0)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(terser@5.51.4)(vitest@4.1.12(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(yaml@2.9.1))(@sanity/workflows@0.39.0(@types/react@19.3.2)(react@19.3.0)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))))(react@19.3.0)(vitest@4.1.12(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
-      '@vercel/frameworks': 3.29.0
+      '@vercel/frameworks': 3.29.0(patch_hash=6d9cbf2255c560d2227f6284a44996e7c105dab0c233bc06ab3e10d10cc7fb73)
       chokidar: 5.0.0
       console-table-printer: 2.16.1
       eventsource: 5.1.5
@@ -10804,10 +10800,10 @@ snapshots:
 
   '@vercel/error-utils@2.2.0': {}
 
-  '@vercel/frameworks@3.29.0':
+  '@vercel/frameworks@3.29.0(patch_hash=6d9cbf2255c560d2227f6284a44996e7c105dab0c233bc06ab3e10d10cc7fb73)':
     dependencies:
       '@vercel/error-utils': 2.2.0
-      js-yaml: 3.13.1
+      js-yaml: 4.3.2
       smol-toml: 1.5.2
 
   '@vercel/stega@1.1.0': {}
@@ -11032,10 +11028,6 @@ snapshots:
       picomatch: 2.3.2
 
   arg@5.0.2: {}
-
-  argparse@1.0.10:
-    dependencies:
-      sprintf-js: 1.0.3
 
   argparse@2.0.1: {}
 
@@ -12587,11 +12579,6 @@ snapshots:
   jiti@2.7.0: {}
 
   js-tokens@4.0.0: {}
-
-  js-yaml@3.13.1:
-    dependencies:
-      argparse: 1.0.10
-      esprima: 4.0.1
 
   js-yaml@4.3.2:
     dependencies:
@@ -14326,8 +14313,6 @@ snapshots:
   space-separated-tokens@2.0.2: {}
 
   speakingurl@14.0.1: {}
-
-  sprintf-js@1.0.3: {}
 
   stackback@0.0.2: {}
 
