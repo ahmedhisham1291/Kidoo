@@ -55,6 +55,10 @@ jobs:
       - name: Build the web app
         working-directory: apps/app
         run: pnpm build:web
+      - name: Build the admin panel (Sanity Studio)
+        run: pnpm --filter @kidoo/studio build
+        env:
+          SANITY_TELEMETRY_DISABLED: '1'
       - name: Generate Android TV and Apple TV projects
         working-directory: apps/app
         run: pnpm prebuild:tv

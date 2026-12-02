@@ -8,6 +8,9 @@ export type SectionKind = (typeof SECTION_KINDS)[number];
 export const SECTION_COLORS = ['sun', 'sky', 'mint', 'rose', 'lavender', 'peach'] as const;
 export type SectionColor = (typeof SECTION_COLORS)[number];
 
+/** Stable keys for CMS content (sections, games): lowercase letters, digits and dashes. */
+export const CONTENT_KEY_PATTERN = /^[a-z0-9][a-z0-9-]{0,62}$/;
+
 export interface LocalizedText {
   readonly ar: string;
   readonly en: string;

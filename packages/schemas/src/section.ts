@@ -1,10 +1,16 @@
 import { z } from 'zod';
-import { AGE_GROUPS, SECTION_COLORS, SECTION_KINDS, type Section } from '@kidoo/core';
+import {
+  AGE_GROUPS,
+  CONTENT_KEY_PATTERN,
+  SECTION_COLORS,
+  SECTION_KINDS,
+  type Section,
+} from '@kidoo/core';
 
 const text = z.string().trim().min(1).max(60);
 
 export const sectionSchema = z.object({
-  id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}$/, 'lowercase letters, digits and dashes'),
+  id: z.string().regex(CONTENT_KEY_PATTERN, 'lowercase letters, digits and dashes'),
   kind: z.enum(SECTION_KINDS),
   title: z.object({ ar: text, en: text }),
   color: z.enum(SECTION_COLORS),

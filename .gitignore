@@ -14,3 +14,4 @@ android/
 !.env.example
 *.log
 .DS_Store
+.sanity/

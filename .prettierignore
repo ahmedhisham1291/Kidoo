@@ -6,3 +6,4 @@ coverage
 dist
 expo-env.d.ts
 web-build
+.sanity
