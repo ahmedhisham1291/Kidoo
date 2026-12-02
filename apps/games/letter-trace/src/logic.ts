@@ -1,14 +1,11 @@
-import type { AgeGroup } from '@fanoos/core';
 import { shuffled } from '@fanoos/game-kit';
 
 /** Letters with simple, mostly single-stroke shapes, easiest first. */
 export const ARABIC_LETTERS = [...'ابتدرسصطعلمنوه'];
 export const ENGLISH_LETTERS = [...'ILOCUTVJSZAMNWP'];
 
-/** Younger children trace fewer letters per game. */
-export function roundsFor(ageGroup: AgeGroup): number {
-  return ageGroup === '3-5' ? 3 : 4;
-}
+/** Letters traced per game. */
+export const ROUNDS = 3;
 
 export function pickLetters(
   letters: readonly string[],

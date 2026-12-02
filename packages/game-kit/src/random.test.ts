@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { choicesFor, pickRound, seededRandom, shuffled } from './random';
+import { pickRound, seededRandom, shuffled, stepFor } from './random';
 
 describe('seededRandom', () => {
   it('repeats for the same seed and stays in [0, 1)', () => {
@@ -51,10 +51,10 @@ describe('pickRound', () => {
   });
 });
 
-describe('choicesFor', () => {
-  it('gives younger children fewer choices', () => {
-    expect(choicesFor('3-5', [2, 3, 4])).toBe(2);
-    expect(choicesFor('6-7', [2, 3, 4])).toBe(3);
-    expect(choicesFor('8-9', [2, 3, 4])).toBe(4);
+describe('stepFor', () => {
+  it('steps up each round and then stays at the hardest step', () => {
+    const steps = [2, 3, 4] as const;
+    expect([0, 1, 2, 3, 9].map((r) => stepFor(r, steps))).toEqual([2, 3, 4, 4, 4]);
+    expect(stepFor(-1, steps)).toBe(2);
   });
 });

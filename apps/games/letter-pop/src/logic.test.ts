@@ -10,10 +10,8 @@ describe('letters', () => {
 });
 
 describe('optionCount', () => {
-  it('gives younger children fewer choices', () => {
-    expect(optionCount('3-5')).toBe(3);
-    expect(optionCount('6-7')).toBe(4);
-    expect(optionCount('8-9')).toBe(6);
+  it('starts with 3 letters and grows to 6 over the game', () => {
+    expect([0, 1, 2, 3, 4, 7].map(optionCount)).toEqual([3, 3, 4, 4, 6, 6]);
   });
 });
 

@@ -27,7 +27,7 @@ export function sanityConfigFrom(
 /** GROQ: published, visible sections shaped exactly like the app's Section model. */
 export const SECTIONS_QUERY = `*[_type == "section" && visible == true]{
   "id": key.current, kind, "title": { "ar": title.ar, "en": title.en },
-  color, ageGroups, order, visible
+  color, order, visible
 }`;
 
 /**
@@ -36,7 +36,7 @@ export const SECTIONS_QUERY = `*[_type == "section" && visible == true]{
  */
 export const LESSONS_QUERY = `*[_type == "lesson" && visible == true]{
   "id": key.current, "sectionId": section->key.current,
-  "title": { "ar": title.ar, "en": title.en }, format, ageGroups, order, visible,
+  "title": { "ar": title.ar, "en": title.en }, format, order, visible,
   format == "video" => { "playbackId": video.asset->playbackId },
   format == "game" => { "game": game->{ "id": key.current, bundleUrl, version, integrity } }
 }`;

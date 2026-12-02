@@ -1,6 +1,5 @@
 import { defineField } from 'sanity';
 import { CONTENT_KEY_PATTERN } from '@fanoos/core';
-import { ageGroupOptions } from './options';
 
 /** Title in both languages; the apps show the one matching the child's language. */
 export const titleField = defineField({
@@ -25,17 +24,6 @@ export const keyField = defineField({
           ? true
           : 'Use lowercase letters, digits and dashes only',
       ),
-});
-
-export const ageGroupsField = defineField({
-  name: 'ageGroups',
-  title: 'Age groups',
-  description: 'Which children see this.',
-  type: 'array',
-  of: [{ type: 'string' }],
-  options: { list: ageGroupOptions, layout: 'grid' },
-  initialValue: ageGroupOptions.map((o) => o.value),
-  validation: (rule) => rule.required().min(1).unique(),
 });
 
 export const orderField = defineField({

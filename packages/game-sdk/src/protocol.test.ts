@@ -4,9 +4,9 @@ import { parseGameMessage, parseHostMessage } from './protocol';
 
 describe('parseGameMessage', () => {
   it('accepts the three allowed messages, as objects or JSON strings', () => {
-    expect(parseGameMessage({ type: 'fanoos:ready', protocol: 1 })).toEqual({
+    expect(parseGameMessage({ type: 'fanoos:ready', protocol: 2 })).toEqual({
       type: 'fanoos:ready',
-      protocol: 1,
+      protocol: 2,
     });
     expect(parseGameMessage('{"type":"fanoos:complete","correct":4,"total":5}')).toEqual({
       type: 'fanoos:complete',
@@ -33,7 +33,7 @@ describe('parseGameMessage', () => {
 
 describe('parseHostMessage', () => {
   it('validates language and age group', () => {
-    const init = { type: 'fanoos:init', protocol: 1, language: 'ar', ageGroup: '3-5' };
+    const init = { type: 'fanoos:init', protocol: 2, language: 'ar' };
     expect(parseHostMessage(init)).toEqual(init);
     expect(parseHostMessage({ ...init, language: 'fr' })).toBeNull();
   });
@@ -61,12 +61,12 @@ describe('createGameClient', () => {
       },
     });
     client.ready();
-    expect(parentPost).toHaveBeenCalledWith({ type: 'fanoos:ready', protocol: 1 }, '*');
+    expect(parentPost).toHaveBeenCalledWith({ type: 'fanoos:ready', protocol: 2 }, '*');
 
     const onInit = vi.fn();
     client.onInit(onInit);
-    listener?.({ data: { type: 'fanoos:init', protocol: 1, language: 'en', ageGroup: '6-7' } });
-    listener?.({ data: { type: 'fanoos:init', protocol: 1, language: 'ar', ageGroup: '3-5' } });
+    listener?.({ data: { type: 'fanoos:init', protocol: 2, language: 'en' } });
+    listener?.({ data: { type: 'fanoos:init', protocol: 2, language: 'ar' } });
     listener?.({ data: 'garbage' });
     expect(onInit).toHaveBeenCalledTimes(1);
     expect(onInit).toHaveBeenCalledWith(expect.objectContaining({ language: 'en' }));

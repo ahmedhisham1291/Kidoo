@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRandom } from '@fanoos/game-kit';
-import { ARABIC_LETTERS, dilate, passes, pickLetters, roundsFor, scoreTrace } from './logic';
+import { ARABIC_LETTERS, dilate, passes, pickLetters, scoreTrace } from './logic';
 
 const SIZE = 8;
 function grid(cells: [number, number][]): Uint8Array {
@@ -50,9 +50,7 @@ describe('dilate', () => {
 });
 
 describe('letters', () => {
-  it('picks distinct letters, fewer for the youngest', () => {
-    expect(roundsFor('3-5')).toBe(3);
-    expect(roundsFor('8-9')).toBe(4);
+  it('picks distinct letters', () => {
     const picked = pickLetters(ARABIC_LETTERS, 4, seededRandom(2));
     expect(new Set(picked).size).toBe(4);
   });

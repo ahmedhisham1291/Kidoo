@@ -1,12 +1,14 @@
-import type { AgeGroup } from '@fanoos/core';
+import { stepFor } from '@fanoos/game-kit';
 
 export const ARABIC_LETTERS = [...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'];
 export const ENGLISH_LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 export const ROUNDS = 5;
 
-/** Younger children choose between fewer letters. */
-export function optionCount(ageGroup: AgeGroup): number {
-  return ageGroup === '3-5' ? 3 : ageGroup === '6-7' ? 4 : 6;
+/** Letters to choose from in each round: starts with 3 and grows to 6 as the child plays. */
+export const OPTION_STEPS = [3, 3, 4, 4, 6] as const;
+
+export function optionCount(round: number): number {
+  return stepFor(round, OPTION_STEPS);
 }
 
 export interface Round {

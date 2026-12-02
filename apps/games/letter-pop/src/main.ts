@@ -13,7 +13,7 @@ function play(ctx: GameContext) {
 
   const next = () => {
     if (round >= ROUNDS) return ctx.finish(correct, ROUNDS);
-    const r = makeRound(letters, optionCount(ctx.ageGroup), Math.random, previous);
+    const r = makeRound(letters, optionCount(round), Math.random, previous);
     previous = r.target;
 
     const prompt = el('h1', 'prompt');

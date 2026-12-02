@@ -1,6 +1,6 @@
 import { defineField, defineType } from 'sanity';
 import { colorOptions, kindOptions } from './options';
-import { ageGroupsField, keyField, orderField, titleField, visibleField } from './fields';
+import { keyField, orderField, titleField, visibleField } from './fields';
 
 const maxText = 60;
 
@@ -47,7 +47,6 @@ export const section = defineType({
       initialValue: 'sun',
       validation: (rule) => rule.required(),
     }),
-    ageGroupsField,
     orderField,
     visibleField,
   ],
@@ -97,7 +96,6 @@ export const game = defineType({
           .regex(/^sha384-[A-Za-z0-9+/]{64}$/)
           .error('Expected sha384-… from the game build output'),
     }),
-    ageGroupsField,
   ],
   preview: { select: { title: 'title.en', subtitle: 'version' } },
 });
@@ -157,7 +155,6 @@ export const lesson = defineType({
             : true,
         ),
     }),
-    ageGroupsField,
     orderField,
     visibleField,
   ],

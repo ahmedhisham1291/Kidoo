@@ -9,7 +9,6 @@ import { BigButton } from '../../components/BigButton';
 import { SectionIcon } from '../../components/SectionIcon';
 import { Tile } from '../../components/Tile';
 import { useLessons, useSections } from '../../data/ContentProvider';
-import { useAgeGroup } from '../../data/ProfileProvider';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { goBackOrHome } from '../../navigation';
 import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from '../home/grid';
@@ -17,13 +16,12 @@ import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from '../home
 export function SectionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { language, t, type, scale } = useLanguage();
-  const ageGroup = useAgeGroup();
   const { width } = useWindowDimensions();
   const section = useSections().find((s) => s.id === id);
   const allLessons = useLessons();
   const lessons = useMemo(
-    () => (section ? lessonsForSection(allLessons, section.id, ageGroup) : []),
-    [allLessons, section, ageGroup],
+    () => (section ? lessonsForSection(allLessons, section.id) : []),
+    [allLessons, section],
   );
 
   const contentWidth = Math.min(width, MAX_CONTENT_WIDTH * scale) - space.xl * scale * 2;

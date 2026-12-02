@@ -14,14 +14,7 @@ const ALLOWED = /^(about:blank|about:srcdoc|data:)/;
  * iOS, Android and Android TV. The verified game runs in a WebView with no file access, no
  * new windows and no navigation; its CSP blocks network requests.
  */
-export function GamePlayer({
-  game,
-  language,
-  ageGroup,
-  label,
-  onComplete,
-  onExit,
-}: GamePlayerProps) {
+export function GamePlayer({ game, language, label, onComplete, onExit }: GamePlayerProps) {
   const load = useVerifiedGame(game);
   // The child's settings are known up front, so hand them to the game as soon as it loads,
   // as a 'message' event exactly like the web iframe receives.
@@ -30,10 +23,9 @@ export function GamePlayer({
       type: 'fanoos:init',
       protocol: PROTOCOL_VERSION,
       language,
-      ageGroup,
     };
     return `window.dispatchEvent(new MessageEvent('message', { data: ${JSON.stringify(init)} })); true;`;
-  }, [language, ageGroup]);
+  }, [language]);
 
   const onMessage = useCallback(
     (event: WebViewMessageEvent) => {

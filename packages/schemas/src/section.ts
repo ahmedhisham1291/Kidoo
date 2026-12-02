@@ -1,12 +1,6 @@
 import { z } from 'zod';
 import { parseList } from './list';
-import {
-  AGE_GROUPS,
-  CONTENT_KEY_PATTERN,
-  SECTION_COLORS,
-  SECTION_KINDS,
-  type Section,
-} from '@fanoos/core';
+import { CONTENT_KEY_PATTERN, SECTION_COLORS, SECTION_KINDS, type Section } from '@fanoos/core';
 
 const text = z.string().trim().min(1).max(60);
 
@@ -15,7 +9,6 @@ export const sectionSchema = z.object({
   kind: z.enum(SECTION_KINDS),
   title: z.object({ ar: text, en: text }),
   color: z.enum(SECTION_COLORS),
-  ageGroups: z.array(z.enum(AGE_GROUPS)).min(1),
   order: z.number().int().min(0).max(10_000),
   visible: z.boolean(),
 }) satisfies z.ZodType<Section>;

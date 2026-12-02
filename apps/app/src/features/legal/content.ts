@@ -36,7 +36,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'What stays on your device',
           body: [
-            'The app saves a few settings on this device only: the age group a parent chooses (3–5, 6–7 or 8–9), the language, the stars earned in each lesson, and the daily screen-time limit with today’s minutes. We never ask for or store a child’s name, birth date, photo, voice, location or contacts.',
+            'The app saves a few settings on this device only: the language, the stars earned in each lesson, and the daily screen-time limit with today’s minutes. We never ask for or store a child’s name, age, birth date, photo, voice, location or contacts.',
             'This information is not sent to us or anyone else. Deleting the app (or clearing the website’s data in the browser) removes it.',
           ],
         },
@@ -82,7 +82,7 @@ export const LEGAL: Record<LegalPageId, Record<Language, LegalPage>> = {
         {
           heading: 'ما يُحفظ على جهازك فقط',
           body: [
-            'يحفظ التطبيق بعض الإعدادات على هذا الجهاز فقط: الفئة العمرية التي يختارها الوالدان (٣–٥ أو ٦–٧ أو ٨–٩)، واللغة، والنجوم في كل درس، وحدّ وقت الشاشة اليومي ودقائق اليوم. لا نطلب ولا نحفظ اسم الطفل أو تاريخ ميلاده أو صورته أو صوته أو موقعه أو جهات الاتصال.',
+            'يحفظ التطبيق بعض الإعدادات على هذا الجهاز فقط: اللغة، والنجوم في كل درس، وحدّ وقت الشاشة اليومي ودقائق اليوم. لا نطلب ولا نحفظ اسم الطفل أو عمره أو تاريخ ميلاده أو صورته أو صوته أو موقعه أو جهات الاتصال.',
             'هذه المعلومات لا تُرسل إلينا ولا إلى أي جهة أخرى. حذف التطبيق (أو مسح بيانات الموقع في المتصفح) يزيلها.',
           ],
         },

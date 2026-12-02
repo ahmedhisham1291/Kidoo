@@ -39,7 +39,7 @@ Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use
 
 ## Product rules
 
-- Home-screen sections are data, never hard-coded: admins create, order, colour, age-target and hide them in the CMS. The app renders whatever validated list it receives (`parseSections` → `sectionsForChild`).
+- Home-screen sections are data, never hard-coded: admins create, order, colour and hide them in the CMS. The app renders whatever validated list it receives (`parseSections` → `visibleSections`). There are no age groups: every child sees all content; games start easy and step up each round.
 - Every user-facing string goes through `t()` from `useLanguage()` with both `ar` and `en`; CMS text uses `localized()`. Layout must work right-to-left (use `start`/`end`, not `left`/`right`).
 - TV: everything pressable shows the focus ring (`focus` token) and is reachable with arrow keys; sizes multiply by `scale` from `useLanguage()`.
 - Kid-friendly UI: icon on every tile, touch targets ≥ 64 px, ink text ≥ 7:1 contrast, colours only from tokens.

@@ -39,10 +39,10 @@ export function pickRound<T>(
   return { target, options: shuffled([target, ...others], random) };
 }
 
-/** How many choices a child sees: fewer for younger children. */
-export function choicesFor(
-  ageGroup: '3-5' | '6-7' | '8-9',
-  byAge: readonly [number, number, number],
-): number {
-  return ageGroup === '3-5' ? byAge[0] : ageGroup === '6-7' ? byAge[1] : byAge[2];
+/**
+ * Difficulty for a round: games start easy and step up as the child plays (the last step
+ * repeats). Every child gets the same gentle ramp, whatever their age.
+ */
+export function stepFor<T>(round: number, steps: readonly [T, ...T[]]): T {
+  return steps[Math.min(Math.max(0, round), steps.length - 1)] as T;
 }

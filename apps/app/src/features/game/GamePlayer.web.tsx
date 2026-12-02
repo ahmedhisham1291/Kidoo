@@ -10,14 +10,7 @@ import { useVerifiedGame } from './useVerifiedGame';
  * opaque origin, no access to the app, its storage or cookies, no popups, no navigation.
  * Its own CSP blocks all network requests.
  */
-export function GamePlayer({
-  game,
-  language,
-  ageGroup,
-  label,
-  onComplete,
-  onExit,
-}: GamePlayerProps) {
+export function GamePlayer({ game, language, label, onComplete, onExit }: GamePlayerProps) {
   const load = useVerifiedGame(game);
   const frame = useRef<HTMLIFrameElement | null>(null);
 
@@ -33,7 +26,6 @@ export function GamePlayer({
           type: 'fanoos:init',
           protocol: PROTOCOL_VERSION,
           language,
-          ageGroup,
         };
         // Reviewed: the sandboxed iframe has an opaque origin, so '*' is the only valid target.
         target.postMessage(init, '*'); // nosemgrep: javascript.browser.security.wildcard-postmessage-configuration.wildcard-postmessage-configuration
@@ -46,7 +38,7 @@ export function GamePlayer({
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [load.status, language, ageGroup, onComplete, onExit]);
+  }, [load.status, language, onComplete, onExit]);
 
   if (load.status !== 'ready') return <GameStatus status={load.status} />;
   return (
