@@ -10,6 +10,10 @@ minimumReleaseAgeExclude:
   - cross-spawn
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
+# Reviewed exceptions (exact versions only). ua-parser-js 1.x is the maintainer's MIT line, never
+# signed; signed 2.x is AGPL and unusable here. Same publisher (faisalman), checked 2026-12-02.
+trustPolicyExclude:
+  - ua-parser-js@1.0.41
 engineStrict: true
 
 # One place for shared tool versions; packages reference them as "catalog:".
@@ -18,9 +22,10 @@ catalog:
   eslint: ^9.25.0
   prettier: ^3.5.0
   turbo: ^2.5.0
-  typescript: ^5.8.0
+  typescript: ~6.0.3
   typescript-eslint: ^8.30.0
   vitest: ^4.0.0
+  zod: ^4.0.0
 
 # Security overrides (remove once upstream ranges include the fix).
 overrides:
