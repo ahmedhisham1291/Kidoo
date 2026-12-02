@@ -182,18 +182,72 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
+  apps/games/kind-choices:
+    dependencies:
+      '@fanoos/core':
+        specifier: workspace:*
+        version: link:../../../packages/core
+      '@fanoos/game-kit':
+        specifier: workspace:*
+        version: link:../../../packages/game-kit
+    devDependencies:
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(jiti@2.7.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
   apps/games/letter-pop:
     dependencies:
       '@fanoos/core':
         specifier: workspace:*
         version: link:../../../packages/core
-      '@fanoos/game-sdk':
+      '@fanoos/game-kit':
         specifier: workspace:*
-        version: link:../../../packages/game-sdk
+        version: link:../../../packages/game-kit
     devDependencies:
-      esbuild:
-        specifier: ^0.28.0
-        version: 0.28.2
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(jiti@2.7.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
+  apps/games/letter-trace:
+    dependencies:
+      '@fanoos/core':
+        specifier: workspace:*
+        version: link:../../../packages/core
+      '@fanoos/game-kit':
+        specifier: workspace:*
+        version: link:../../../packages/game-kit
+    devDependencies:
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(jiti@2.7.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
+  apps/games/word-match:
+    dependencies:
+      '@fanoos/core':
+        specifier: workspace:*
+        version: link:../../../packages/core
+      '@fanoos/game-kit':
+        specifier: workspace:*
+        version: link:../../../packages/game-kit
+    devDependencies:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(jiti@2.7.0)
@@ -267,6 +321,28 @@ importers:
       '@fanoos/schemas':
         specifier: workspace:*
         version: link:../schemas
+    devDependencies:
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(jiti@2.7.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
+  packages/game-kit:
+    dependencies:
+      '@fanoos/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fanoos/game-sdk':
+        specifier: workspace:*
+        version: link:../game-sdk
+      esbuild:
+        specifier: ^0.28.0
+        version: 0.28.2
     devDependencies:
       eslint:
         specifier: 'catalog:'

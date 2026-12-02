@@ -1,4 +1,5 @@
-import { z } from 'zod';
+// zod/mini keeps each game bundle small (games ship this file; the full zod is ~450 KB).
+import * as z from 'zod/mini';
 import { AGE_GROUPS } from '@fanoos/core';
 import { LANGUAGES } from '@fanoos/i18n';
 
@@ -23,10 +24,10 @@ export const gameMessageSchema = z.discriminatedUnion('type', [
   z
     .object({
       type: z.literal('fanoos:complete'),
-      correct: z.number().int().min(0).max(1_000),
-      total: z.number().int().min(1).max(1_000),
+      correct: z.int().check(z.minimum(0), z.maximum(1_000)),
+      total: z.int().check(z.minimum(1), z.maximum(1_000)),
     })
-    .refine((m) => m.correct <= m.total, 'correct cannot exceed total'),
+    .check(z.refine((m) => m.correct <= m.total, 'correct cannot exceed total')),
   z.object({ type: z.literal('fanoos:exit') }),
 ]);
 export type GameMessage = z.infer<typeof gameMessageSchema>;

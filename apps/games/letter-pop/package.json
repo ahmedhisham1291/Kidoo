@@ -1,6 +1,7 @@
 {
   "name": "@fanoos/game-letter-pop",
-  "version": "1.0.0",
+  "title": "Letter Pop",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,10 +12,9 @@
   },
   "dependencies": {
     "@fanoos/core": "workspace:*",
-    "@fanoos/game-sdk": "workspace:*"
+    "@fanoos/game-kit": "workspace:*"
   },
   "devDependencies": {
-    "esbuild": "^0.28.0",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
