@@ -5,12 +5,14 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 
 ## Layout
 
-- `apps/app` – Expo app (iOS, Android, web, TV) _(Phase 2)_
+- `apps/app` – Expo app (iOS, Android, web; TV next). Run: `pnpm --filter @kidoo/app web`
 - `apps/studio` – Sanity Studio _(Phase 1)_
 - `apps/games/*` – HTML5 games _(Phase 2)_
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
 - `packages/data` – vendor adapters behind interfaces from core
-- `packages/ui`, `packages/i18n`, `packages/schemas`, `packages/game-sdk`
+- `packages/schemas` – Zod validation for all external data (CMS sections today)
+- `packages/ui` – design tokens (colours, type, spacing, touch sizes); contrast is unit-tested
+- `packages/i18n`, `packages/game-sdk` _(later)_
 - `supabase/` – migrations, RLS policies, Edge Functions
 
 Dependencies point inward only: presentation → use cases → domain.
@@ -32,11 +34,16 @@ Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use
 - Platform differences only in `.tv.tsx` / `.web.tsx` files.
 - Unfinished features behind feature flags; `main` is always releasable.
 
+## Product rules
+
+- Home-screen sections are data, never hard-coded: admins create, order, colour, age-target and hide them in the CMS. The app renders whatever validated list it receives (`parseSections` → `sectionsForChild`).
+- Kid-friendly UI: icon on every tile, touch targets ≥ 64 px, ink text ≥ 7:1 contrast, colours only from tokens.
+
 ## Workflow
 
 - Small single-purpose PRs from short-lived branches; conventional commit titles (`feat:`, `fix:`, `chore:`).
 - Open PRs as **draft** while iterating; mark ready when CI is green. That triggers the Claude review once.
-- Merge needs: `verify`, `security-scan`, `dependency-review`, `claude-review` green. Squash merge only.
+- Merge needs: `verify`, `app-build`, `security-scan`, `dependency-review`, `claude-review` green. Squash merge only.
 - If `pnpm-lock.yaml` is missing on a PR, the CI `lockfile` job commits it; push again to re-run checks.
 
 ## Token-saving notes for Claude sessions
