@@ -15,12 +15,12 @@ describe('words', () => {
 });
 
 describe('makeRound', () => {
-  it('shows more pictures to older children, always including the answer', () => {
-    expect([pictureCount('3-5'), pictureCount('6-7'), pictureCount('8-9')]).toEqual([2, 3, 4]);
+  it('adds pictures as the game goes on, always including the answer', () => {
+    expect([0, 1, 2, 3, 4].map(pictureCount)).toEqual([2, 3, 3, 4, 4]);
     const random = seededRandom(5);
-    for (const age of ['3-5', '6-7', '8-9'] as const) {
-      const r = makeRound(age, random);
-      expect(r.options).toHaveLength(pictureCount(age));
+    for (let round = 0; round < 5; round++) {
+      const r = makeRound(round, random);
+      expect(r.options).toHaveLength(pictureCount(round));
       expect(r.options).toContain(r.target);
     }
   });

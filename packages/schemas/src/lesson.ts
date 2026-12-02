@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AGE_GROUPS, CONTENT_KEY_PATTERN, type Lesson } from '@fanoos/core';
+import { CONTENT_KEY_PATTERN, type Lesson } from '@fanoos/core';
 import { parseList, type ParsedList } from './list';
 
 const key = z.string().regex(CONTENT_KEY_PATTERN);
@@ -9,7 +9,6 @@ const base = {
   id: key,
   sectionId: key,
   title: z.object({ ar: text, en: text }),
-  ageGroups: z.array(z.enum(AGE_GROUPS)).min(1),
   order: z.number().int().min(0).max(10_000),
   visible: z.boolean(),
 };

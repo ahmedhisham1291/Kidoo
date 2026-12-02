@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Redirect, router } from 'expo-router';
+import { router } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
-import { sectionsForChild } from '@fanoos/core';
+import { visibleSections } from '@fanoos/core';
 import { localized } from '@fanoos/i18n';
 import { colors, radius, space, typeFor } from '@fanoos/ui';
 import { decorative } from '../../styles/decorative';
@@ -13,7 +13,6 @@ import { ParentsButton } from '../../components/ParentsButton';
 import { Tile } from '../../components/Tile';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { useSections } from '../../data/ContentProvider';
-import { useProfile } from '../../data/ProfileProvider';
 import { useProgress } from '../../data/ProgressProvider';
 import { useScreenTime } from '../../data/ScreenTimeProvider';
 import { TimeUpScreen } from '../parents/TimeUpScreen';
@@ -28,18 +27,12 @@ export function HomeScreen() {
   const latin = typeFor('en', scale);
   const all = useSections();
   const { totalStars } = useProgress();
-  const { ageGroup, loaded } = useProfile();
   const { timeUp } = useScreenTime();
-  const sections = useMemo(
-    () => (ageGroup ? sectionsForChild(all, ageGroup) : []),
-    [all, ageGroup],
-  );
+  const sections = useMemo(() => visibleSections(all), [all]);
   const contentWidth = Math.min(width, MAX_CONTENT_WIDTH * scale) - H_PADDING * scale * 2;
   const columns = columnsForWidth(width);
   const tile = tileWidth(contentWidth, columns, GRID_GAP * scale);
 
-  if (!loaded) return null;
-  if (!ageGroup) return <Redirect href="/welcome" />;
   if (timeUp) return <TimeUpScreen />;
 
   return (

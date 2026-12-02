@@ -1,4 +1,3 @@
-import type { AgeGroup } from './age-group';
 import type { LocalizedText } from './section';
 
 export const LESSON_FORMATS = ['video', 'game'] as const;
@@ -17,7 +16,6 @@ interface LessonBase {
   readonly id: string;
   readonly sectionId: string;
   readonly title: LocalizedText;
-  readonly ageGroups: readonly AgeGroup[];
   readonly order: number;
   readonly visible: boolean;
 }
@@ -27,13 +25,9 @@ export type Lesson =
   | (LessonBase & { readonly format: 'video'; readonly playbackId: string })
   | (LessonBase & { readonly format: 'game'; readonly game: GameRef });
 
-/** Lessons of one section that a child of this age group should see, in the admin's order. */
-export function lessonsForSection(
-  lessons: readonly Lesson[],
-  sectionId: string,
-  ageGroup: AgeGroup,
-): Lesson[] {
+/** Visible lessons of one section, in the admin's order. Every child sees every lesson. */
+export function lessonsForSection(lessons: readonly Lesson[], sectionId: string): Lesson[] {
   return lessons
-    .filter((l) => l.visible && l.sectionId === sectionId && l.ageGroups.includes(ageGroup))
+    .filter((l) => l.visible && l.sectionId === sectionId)
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 }

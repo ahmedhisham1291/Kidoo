@@ -20,7 +20,7 @@ function play(ctx: GameContext) {
 
   const next = () => {
     if (round >= ROUNDS) return ctx.finish(correct, ROUNDS);
-    const r = makeRound(ctx.ageGroup, Math.random, previous);
+    const r = makeRound(round, Math.random, previous);
     previous = r.target;
     const say = `${t(FIND)} ${t(r.target.word)}`;
 

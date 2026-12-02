@@ -12,7 +12,6 @@ import {
 } from '@expo-google-fonts/baloo-bhaijaan-2';
 import { colors } from '@fanoos/ui';
 import { ContentProvider } from '../src/data/ContentProvider';
-import { ProfileProvider } from '../src/data/ProfileProvider';
 import { ProgressProvider } from '../src/data/ProgressProvider';
 import { ScreenTimeProvider, useScreenTime } from '../src/data/ScreenTimeProvider';
 import { LanguageProvider } from '../src/i18n/LanguageProvider';
@@ -44,20 +43,18 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <LanguageProvider>
         <ContentProvider>
-          <ProfileProvider>
-            <ProgressProvider>
-              <StatusBar style="dark" />
-              <ScreenTimeProvider>
-                <Stack
-                  screenOptions={{
-                    headerShown: false,
-                    contentStyle: { backgroundColor: colors.ground },
-                  }}
-                />
-                <TimeUpGuard />
-              </ScreenTimeProvider>
-            </ProgressProvider>
-          </ProfileProvider>
+          <ProgressProvider>
+            <StatusBar style="dark" />
+            <ScreenTimeProvider>
+              <Stack
+                screenOptions={{
+                  headerShown: false,
+                  contentStyle: { backgroundColor: colors.ground },
+                }}
+              />
+              <TimeUpGuard />
+            </ScreenTimeProvider>
+          </ProgressProvider>
         </ContentProvider>
       </LanguageProvider>
     </SafeAreaProvider>
@@ -72,7 +69,7 @@ function TimeUpGuard() {
   const { timeUp } = useScreenTime();
   const path = usePathname();
   useEffect(() => {
-    if (timeUp && path !== '/' && path !== '/parents' && path !== '/welcome') router.replace('/');
+    if (timeUp && path !== '/' && path !== '/parents') router.replace('/');
   }, [timeUp, path]);
   return null;
 }

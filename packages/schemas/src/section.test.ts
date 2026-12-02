@@ -6,7 +6,6 @@ const valid = {
   kind: 'letters',
   title: { ar: 'الحروف العربية', en: 'Arabic letters' },
   color: 'sun',
-  ageGroups: ['3-5'],
   order: 1,
   visible: true,
 };
@@ -21,7 +20,7 @@ describe('parseSections', () => {
       valid,
       { ...valid, id: 'Bad Id' },
       { ...valid, id: 'x', color: '#ff0000' },
-      { ...valid, id: 'y', ageGroups: [] },
+      { ...valid, id: 'y', order: -1 },
       { ...valid, id: 'z', title: { ar: '', en: 'Empty' } },
       null,
     ]);

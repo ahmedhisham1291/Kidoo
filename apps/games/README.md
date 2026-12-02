@@ -7,7 +7,7 @@ Each game is built **once** into a single self-contained `index.html` and runs u
 - Build on `@fanoos/game-kit`: `startGame(play)` handles the app handshake, language and direction, TV remote keys, the voice and the stars screen; the shared page template and build live there too. A new game is `src/main.ts`, `src/logic.ts` (+ tests), `styles.css` and a two-line `build.mjs`.
 - Talk to the app only through `@fanoos/game-sdk` (`ready`, `complete(correct, total)`, `exit`). The app validates every message and ignores anything else.
 - No network access: the Content Security Policy in the template blocks all requests, so no tracking and no remote code.
-- Language (`ar`/`en`) and age group come from the app's init message; support right-to-left.
+- Language (`ar`/`en`) comes from the app's init message; support right-to-left. There are no age groups: start easy and step up each round (`stepFor`).
 - Big targets (≥ 96 px), arrow-key/remote navigation, and `prefers-reduced-motion`.
 
 ## Publish a game
@@ -19,9 +19,9 @@ Each game is built **once** into a single self-contained `index.html` and runs u
 
 ## Games
 
-| Game           | What children practise                                                                             |
-| -------------- | -------------------------------------------------------------------------------------------------- |
-| `letter-pop`   | Recognising Arabic or English letters (3, 4 or 6 choices by age), 5 rounds, with a "listen" button |
-| `word-match`   | Hear and read a word, tap its picture (2, 3 or 4 pictures by age), 5 rounds                        |
-| `kind-choices` | Good manners: choose the kind thing to do in everyday situations; the app says why it is kind      |
-| `letter-trace` | Trace a letter with a finger (3 or 4 letters by age); TV remotes get a look-and-listen round       |
+| Game           | What children practise                                                                                         |
+| -------------- | -------------------------------------------------------------------------------------------------------------- |
+| `letter-pop`   | Recognising Arabic or English letters (3 letters growing to 6 over the game), 5 rounds, with a "listen" button |
+| `word-match`   | Hear and read a word, tap its picture (2 pictures growing to 4), 5 rounds                                      |
+| `kind-choices` | Good manners: choose the kind thing to do in everyday situations; the app says why it is kind                  |
+| `letter-trace` | Trace a letter with a finger (3 letters); TV remotes get a look-and-listen round                               |

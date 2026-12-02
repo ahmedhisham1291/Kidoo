@@ -17,7 +17,6 @@ const section = {
   kind: 'games',
   title: { ar: 'الألعاب', en: 'Games' },
   color: 'lavender',
-  ageGroups: ['3-5'],
   order: 1,
   visible: true,
 };
@@ -94,7 +93,6 @@ describe('fetchLessons', () => {
       title: { ar: 'الألف', en: 'Alif' },
       format: 'video',
       playbackId: 'AbC123',
-      ageGroups: ['3-5'],
       order: 1,
       visible: true,
     };

@@ -1,6 +1,5 @@
 // zod/mini keeps each game bundle small (games ship this file; the full zod is ~450 KB).
 import * as z from 'zod/mini';
-import { AGE_GROUPS } from '@fanoos/core';
 import { LANGUAGES } from '@fanoos/i18n';
 
 /**
@@ -8,14 +7,14 @@ import { LANGUAGES } from '@fanoos/i18n';
  * WebView) and can do exactly three things: say they are ready, report a score, or ask to exit.
  * Both sides validate every message; anything else is ignored.
  */
-export const PROTOCOL_VERSION = 1;
+/** 2: init no longer carries an age group (every child gets the same content). */
+export const PROTOCOL_VERSION = 2;
 const MAX_MESSAGE_CHARS = 2_000;
 
 export const hostMessageSchema = z.object({
   type: z.literal('fanoos:init'),
   protocol: z.literal(PROTOCOL_VERSION),
   language: z.enum(LANGUAGES),
-  ageGroup: z.enum(AGE_GROUPS),
 });
 export type HostMessage = z.infer<typeof hostMessageSchema>;
 

@@ -1,4 +1,4 @@
-import { starsForAttempt, type AgeGroup } from '@fanoos/core';
+import { starsForAttempt } from '@fanoos/core';
 import { createGameClient } from '@fanoos/game-sdk';
 
 export type Lang = 'ar' | 'en';
@@ -15,7 +15,6 @@ const TEXT = {
 
 export interface GameContext {
   readonly lang: Lang;
-  readonly ageGroup: AgeGroup;
   /** The game's whole screen; replace its children to change screens. */
   readonly app: HTMLElement;
   /** Picks the string for the current language. */
@@ -71,14 +70,13 @@ function enableArrowKeys() {
 }
 
 /**
- * Starts a game: waits for the app's init message (language and age group), sets the page
+ * Starts a game: waits for the app's init message (language), sets the page
  * direction, runs `play`, and handles the shared stars screen and "play again".
  */
 export function startGame(play: (ctx: GameContext) => void) {
   const client = createGameClient(window as unknown as Parameters<typeof createGameClient>[0]);
   const app = document.getElementById('app') as HTMLElement;
   let lang: Lang = navigator.language.startsWith('ar') ? 'ar' : 'en';
-  let ageGroup: AgeGroup = '3-5';
   let started = false;
 
   const speak = (text: string) => {
@@ -93,7 +91,6 @@ export function startGame(play: (ctx: GameContext) => void) {
   const run = () => {
     const ctx: GameContext = {
       lang,
-      ageGroup,
       app,
       t: (text) => text[lang],
       common: TEXT,
@@ -129,7 +126,6 @@ export function startGame(play: (ctx: GameContext) => void) {
   enableArrowKeys();
   client.onInit((init) => {
     lang = init.language;
-    ageGroup = init.ageGroup;
     start();
   });
   client.ready();

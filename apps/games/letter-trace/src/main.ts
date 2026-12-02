@@ -5,7 +5,7 @@ import {
   dilate,
   passes,
   pickLetters,
-  roundsFor,
+  ROUNDS,
   scoreTrace,
 } from './logic';
 
@@ -55,7 +55,7 @@ function drawLetter(g: CanvasRenderingContext2D, letter: string, size: number, c
 
 function play(ctx: GameContext) {
   const { app, t, common, speak } = ctx;
-  const total = roundsFor(ctx.ageGroup);
+  const total = ROUNDS;
   const letters = pickLetters(
     ctx.lang === 'ar' ? ARABIC_LETTERS : ENGLISH_LETTERS,
     total,

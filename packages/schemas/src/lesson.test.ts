@@ -5,7 +5,6 @@ const base = {
   id: 'alif',
   sectionId: 'letters-ar',
   title: { ar: 'حرف الألف', en: 'The letter Alif' },
-  ageGroups: ['3-5'],
   order: 1,
   visible: true,
 };

@@ -1,5 +1,3 @@
-import type { AgeGroup } from './age-group';
-
 /** What a section contains. Admins can create several sections of one kind (e.g. Arabic and English letters). */
 export const SECTION_KINDS = ['letters', 'words', 'manners', 'games', 'videos'] as const;
 export type SectionKind = (typeof SECTION_KINDS)[number];
@@ -22,14 +20,13 @@ export interface Section {
   readonly kind: SectionKind;
   readonly title: LocalizedText;
   readonly color: SectionColor;
-  readonly ageGroups: readonly AgeGroup[];
   readonly order: number;
   readonly visible: boolean;
 }
 
-/** Sections a child of this age group should see, in the admin's order (ties broken by id). */
-export function sectionsForChild(sections: readonly Section[], ageGroup: AgeGroup): Section[] {
+/** Sections every child sees, in the admin's order (ties broken by id). */
+export function visibleSections(sections: readonly Section[]): Section[] {
   return sections
-    .filter((s) => s.visible && s.ageGroups.includes(ageGroup))
+    .filter((s) => s.visible)
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 }
