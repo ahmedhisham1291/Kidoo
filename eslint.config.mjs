@@ -1,0 +1,40 @@
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+
+export default tseslint.config(
+  { ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.turbo/**'] },
+  js.configs.recommended,
+  ...tseslint.configs.strict,
+  {
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
+  {
+    // Clean-architecture boundary: the domain must stay framework- and vendor-free.
+    files: ['packages/core/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                'react',
+                'react-native',
+                'expo*',
+                '@supabase/*',
+                '@sanity/*',
+                '@mux/*',
+                '@kidoo/data',
+                '@kidoo/ui',
+              ],
+              message: '@kidoo/core is pure domain code: no frameworks, vendors or outer layers.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+);

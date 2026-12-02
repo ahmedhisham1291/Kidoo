@@ -1,0 +1,30 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain hardening: wait 7 days before installing newly published versions,
+# refuse git/tarball sub-dependencies, and refuse packages whose provenance got weaker.
+minimumReleaseAge: 10080
+# Security fixes may skip the wait; each entry needs an advisory ID in overrides below.
+minimumReleaseAgeExclude:
+  - cross-spawn
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+engineStrict: true
+
+# One place for shared tool versions; packages reference them as "catalog:".
+catalog:
+  '@eslint/js': ^9.25.0
+  eslint: ^9.25.0
+  prettier: ^3.5.0
+  turbo: ^2.5.0
+  typescript: ^5.8.0
+  typescript-eslint: ^8.30.0
+  vitest: ^4.0.0
+
+# Security overrides (remove once upstream ranges include the fix).
+overrides:
+  # GHSA-85c8-ppgw-ccpr, GHSA-5gmw-xhrv-c9v3: prototype pollution to RCE, fixed in 2.1.2
+  tinypool: ^2.1.2
+  # GHSA-ghv9-86vm-4v8m: command injection on Windows batch files, fixed in 7.1.0
+  cross-spawn: ^7.1.0
