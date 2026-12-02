@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   ContentError,
+  LESSONS_QUERY,
   SECTIONS_QUERY,
+  fetchLessons,
   fetchSections,
   queryUrl,
   sanityConfigFrom,
@@ -81,5 +83,30 @@ describe('fetchSections', () => {
     vi.advanceTimersByTime(150);
     await expect(pending).rejects.toThrow('aborted');
     vi.useRealTimers();
+  });
+});
+
+describe('fetchLessons', () => {
+  it('returns validated lessons and skips videos still processing', async () => {
+    const lesson = {
+      id: 'alif',
+      sectionId: 'letters-ar',
+      title: { ar: 'الألف', en: 'Alif' },
+      format: 'video',
+      playbackId: 'AbC123',
+      ageGroups: ['3-5'],
+      order: 1,
+      visible: true,
+    };
+    const result = await fetchLessons(
+      config,
+      respond(200, { result: [lesson, { ...lesson, id: 'processing', playbackId: null }] }),
+    );
+    expect(result.map((l) => l.id)).toEqual(['alif']);
+  });
+
+  it('queries lessons with section keys and Mux playback ids', () => {
+    expect(LESSONS_QUERY).toContain('section->key.current');
+    expect(LESSONS_QUERY).toContain('video.asset->playbackId');
   });
 });

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { parseList } from './list';
 import {
   AGE_GROUPS,
   CONTENT_KEY_PATTERN,
@@ -19,26 +20,14 @@ export const sectionSchema = z.object({
   visible: z.boolean(),
 }) satisfies z.ZodType<Section>;
 
+/** Validates the section list from the CMS. Invalid entries are skipped and counted, duplicate ids keep the first. */
+export function parseSections(input: unknown): ParsedSections {
+  const { items, rejected } = parseList(sectionSchema, input);
+  return { sections: items, rejected };
+}
+
 export interface ParsedSections {
   readonly sections: Section[];
   /** Entries that failed validation; dropped so one bad CMS entry never breaks a child's home screen. */
   readonly rejected: number;
-}
-
-/** Validates the section list from the CMS. Invalid entries are skipped and counted, duplicate ids keep the first. */
-export function parseSections(input: unknown): ParsedSections {
-  if (!Array.isArray(input)) return { sections: [], rejected: 1 };
-  const seen = new Set<string>();
-  const sections: Section[] = [];
-  let rejected = 0;
-  for (const raw of input) {
-    const result = sectionSchema.safeParse(raw);
-    if (!result.success || seen.has(result.data.id)) {
-      rejected += 1;
-      continue;
-    }
-    seen.add(result.data.id);
-    sections.push(result.data);
-  }
-  return { sections, rejected };
 }

@@ -1,12 +1,10 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Section } from '@kidoo/core';
-import { fetchSections, sanityConfigFrom } from '@kidoo/data';
-import { parseSections } from '@kidoo/schemas';
+import type { Lesson, Section } from '@kidoo/core';
+import { fetchLessons, fetchSections, sanityConfigFrom, type SanityConfig } from '@kidoo/data';
+import { parseLessons, parseSections } from '@kidoo/schemas';
 import { bundledSections } from './sections';
-
-const CACHE_KEY = 'kidoo.content.sections.v1';
 
 // Public, read-only ids baked in at build time (EXPO_PUBLIC_*). No secrets ever reach the app.
 const config = sanityConfigFrom(
@@ -14,47 +12,80 @@ const config = sanityConfigFrom(
   process.env.EXPO_PUBLIC_SANITY_DATASET,
 );
 
-const SectionsContext = createContext<readonly Section[]>([]);
+interface Content {
+  readonly sections: readonly Section[];
+  readonly lessons: readonly Lesson[];
+}
+
+const ContentContext = createContext<Content>({ sections: [], lessons: [] });
 
 /**
- * Content from the admin panel, shared by every screen on phone, web and TV.
- * Shows instantly from the device cache (or bundled starter content), then refreshes from the
- * CMS; if the network fails the child keeps what they had, so the app also works offline.
+ * Cache-first, then live: show what the device already has (works offline), refresh from the
+ * admin panel, and keep the last good copy if the network fails.
  */
-export function ContentProvider({ children }: { readonly children: ReactNode }) {
-  const [sections, setSections] = useState<readonly Section[]>(bundledSections);
-
+function useCachedList<T>(
+  cacheKey: string,
+  initial: readonly T[],
+  parse: (raw: unknown) => T[],
+  load: ((c: SanityConfig) => Promise<T[]>) | null,
+): readonly T[] {
+  const [items, setItems] = useState<readonly T[]>(initial);
   useEffect(() => {
     let active = true;
     let liveArrived = false;
-
-    AsyncStorage.getItem(CACHE_KEY)
+    AsyncStorage.getItem(cacheKey)
       .then((raw) => {
         if (!active || liveArrived || !raw) return;
-        const cached = parseSections(JSON.parse(raw)).sections;
-        if (cached.length > 0) setSections(cached);
+        const cached = parse(JSON.parse(raw));
+        if (cached.length > 0) setItems(cached);
       })
       .catch(() => undefined);
-
-    if (config) {
-      fetchSections(config, fetch)
+    if (config && load) {
+      load(config)
         .then((live) => {
           if (!active) return;
           liveArrived = true;
-          setSections(live);
-          AsyncStorage.setItem(CACHE_KEY, JSON.stringify(live)).catch(() => undefined);
+          setItems(live);
+          AsyncStorage.setItem(cacheKey, JSON.stringify(live)).catch(() => undefined);
         })
         .catch(() => undefined);
     }
-
     return () => {
       active = false;
     };
-  }, []);
+  }, [cacheKey, parse, load]);
+  return items;
+}
 
-  return <SectionsContext.Provider value={sections}>{children}</SectionsContext.Provider>;
+const parseSectionList = (raw: unknown) => parseSections(raw).sections;
+const parseLessonList = (raw: unknown) => parseLessons(raw).items;
+const loadSections = (c: SanityConfig) => fetchSections(c, fetch);
+const loadLessons = (c: SanityConfig) => fetchLessons(c, fetch);
+const noLessons: readonly Lesson[] = [];
+
+/** Content from the admin panel, shared by every screen on phone, web and TV. */
+export function ContentProvider({ children }: { readonly children: ReactNode }) {
+  const sections = useCachedList(
+    'kidoo.content.sections.v1',
+    bundledSections,
+    parseSectionList,
+    loadSections,
+  );
+  const lessons = useCachedList(
+    'kidoo.content.lessons.v1',
+    noLessons,
+    parseLessonList,
+    loadLessons,
+  );
+  return (
+    <ContentContext.Provider value={{ sections, lessons }}>{children}</ContentContext.Provider>
+  );
 }
 
 export function useSections(): readonly Section[] {
-  return useContext(SectionsContext);
+  return useContext(ContentContext).sections;
+}
+
+export function useLessons(): readonly Lesson[] {
+  return useContext(ContentContext).lessons;
 }

@@ -1,27 +1,30 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Section } from '@kidoo/core';
-import { localized } from '@kidoo/i18n';
+import type { SectionColor, SectionKind } from '@kidoo/core';
 import { colors, focus, radius, sectionPalette, space, touch } from '@kidoo/ui';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionIcon } from './SectionIcon';
 import { noFocusOutline } from '../styles/noFocusOutline';
 
 interface Props {
-  readonly section: Section;
+  readonly title: string;
+  readonly icon: SectionKind;
+  readonly color: SectionColor;
+  readonly hint: string;
   readonly width: number;
   readonly onPress: () => void;
+  /** Small label above the title, e.g. "Video" or "Game". */
+  readonly badge?: string;
 }
 
 const LIFT = 6;
 const TILE_MIN_HEIGHT = Math.max(touch.min * 2, 136);
 
 /** A big, friendly button with a soft "3D" edge that sinks when pressed, so taps feel physical. */
-export function SectionTile({ section, width, onPress }: Props) {
-  const palette = sectionPalette[section.color];
-  const { language, t, type, scale } = useLanguage();
+export function Tile({ title, icon, color, hint, width, onPress, badge }: Props) {
+  const palette = sectionPalette[color];
+  const { type, scale } = useLanguage();
   const [focused, setFocused] = useState(false);
-  const title = localized(section.title, language);
   return (
     <Pressable
       onPress={onPress}
@@ -29,7 +32,7 @@ export function SectionTile({ section, width, onPress }: Props) {
       onBlur={() => setFocused(false)}
       accessibilityRole="button"
       accessibilityLabel={title}
-      accessibilityHint={t('a11y.opensSection')}
+      accessibilityHint={hint}
       style={[{ width, alignSelf: 'stretch' }, noFocusOutline]}
     >
       {({ pressed }) => (
@@ -49,8 +52,9 @@ export function SectionTile({ section, width, onPress }: Props) {
           ]}
         >
           <View style={[styles.iconBubble, { width: 56 * scale, height: 56 * scale }]}>
-            <SectionIcon kind={section.kind} size={36 * scale} />
+            <SectionIcon kind={icon} size={36 * scale} />
           </View>
+          {badge ? <Text style={[type.label, styles.badge]}>{badge}</Text> : null}
           <Text style={[type.tile, styles.title]} numberOfLines={2}>
             {title}
           </Text>
@@ -73,5 +77,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: colors.ink, marginTop: space.md, textAlign: 'auto' },
+  badge: { color: colors.ink, marginTop: space.md },
+  title: { color: colors.ink, marginTop: space.xs },
 });

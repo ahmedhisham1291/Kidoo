@@ -24,7 +24,8 @@ export default defineConfig({
   plugins: [
     structureTool({ structure }),
     // Videos are uploaded once here; Mux streams them to phone, web and TV.
-    // Signed playback keeps streams private to the apps.
+    // v1 uses public playback ids (the app is free, no accounts yet). Restrict playback to the
+    // app's domains in Mux (playback restrictions); switch to signed playback with accounts.
     muxInput({ mp4_support: 'none', max_resolution_tier: '1080p' }),
   ],
   schema: { types: schemaTypes },

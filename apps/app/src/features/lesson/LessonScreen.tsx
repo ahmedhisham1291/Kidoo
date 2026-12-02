@@ -1,0 +1,60 @@
+import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useLocalSearchParams } from 'expo-router';
+import { localized } from '@kidoo/i18n';
+import { colors, radius, space } from '@kidoo/ui';
+import { BigButton } from '../../components/BigButton';
+import { useLessons } from '../../data/ContentProvider';
+import { useLanguage } from '../../i18n/LanguageProvider';
+import { goBackOrHome } from '../../navigation';
+import { MAX_CONTENT_WIDTH } from '../home/grid';
+import { VideoPlayer } from './VideoPlayer';
+
+export function LessonScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { language, t, type, scale } = useLanguage();
+  const { width } = useWindowDimensions();
+  const lesson = useLessons().find((l) => l.id === id);
+  const contentWidth = Math.min(width, MAX_CONTENT_WIDTH * scale) - space.xl * scale * 2;
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={[styles.content, { width: contentWidth }]}>
+          {!lesson ? (
+            <Text style={[type.hero, styles.text]}>{t('lesson.notFound')}</Text>
+          ) : (
+            <>
+              <Text style={[type.hero, styles.text]} accessibilityRole="header">
+                {localized(lesson.title, language)}
+              </Text>
+              {lesson.format === 'video' ? (
+                <VideoPlayer playbackId={lesson.playbackId} label={t('a11y.videoPlayer')} />
+              ) : (
+                <View style={styles.placeholder}>
+                  <Text style={[type.title, styles.text]}>{t('lesson.gameSoon')}</Text>
+                </View>
+              )}
+            </>
+          )}
+          <BigButton label={t('common.back')} onPress={goBackOrHome} preferredFocus />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: colors.ground },
+  scroll: { alignItems: 'center', paddingVertical: space.xl },
+  content: { gap: space.xl },
+  text: { color: colors.ink, textAlign: 'center' },
+  placeholder: {
+    aspectRatio: 16 / 9,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: space.xl,
+  },
+});

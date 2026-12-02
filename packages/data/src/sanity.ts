@@ -1,5 +1,5 @@
-import type { Section } from '@kidoo/core';
-import { parseSections } from '@kidoo/schemas';
+import type { Lesson, Section } from '@kidoo/core';
+import { parseLessons, parseSections } from '@kidoo/schemas';
 
 /** Public, read-only identifiers of the Sanity project. Never a token: apps read published content only. */
 export interface SanityConfig {
@@ -27,6 +27,17 @@ export const SECTIONS_QUERY = `*[_type == "section" && visible == true]{
   color, ageGroups, order, visible
 }`;
 
+/**
+ * GROQ: published, visible lessons. A video lesson carries its Mux playback id (absent while the
+ * upload is still processing, so validation skips it); a game lesson carries its game reference.
+ */
+export const LESSONS_QUERY = `*[_type == "lesson" && visible == true]{
+  "id": key.current, "sectionId": section->key.current,
+  "title": { "ar": title.ar, "en": title.en }, format, ageGroups, order, visible,
+  format == "video" => { "playbackId": video.asset->playbackId },
+  format == "game" => { "game": game->{ "id": key.current, bundleUrl, version, integrity } }
+}`;
+
 /** URL on Sanity's cached CDN API. Without a token it only ever returns published documents. */
 export function queryUrl(config: SanityConfig, query: string): string {
   return `https://${config.projectId}.apicdn.sanity.io/${API_VERSION}/data/query/${config.dataset}?query=${encodeURIComponent(query)}`;
@@ -48,16 +59,17 @@ export class ContentError extends Error {
   }
 }
 
-/** Fetches home sections from the admin panel and validates them before the app sees them. */
-export async function fetchSections(
+/** Runs one published-only query and returns its `result`, with a timeout. */
+async function runQuery(
   config: SanityConfig,
+  query: string,
   fetchFn: Fetch,
-  timeoutMs = 8000,
-): Promise<Section[]> {
+  timeoutMs: number,
+): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetchFn(queryUrl(config, SECTIONS_QUERY), { signal: controller.signal });
+    const res = await fetchFn(queryUrl(config, query), { signal: controller.signal });
     if (!res.ok) throw new ContentError(`Content API answered ${res.status}`);
     const body = await res.json();
     const result =
@@ -65,8 +77,26 @@ export async function fetchSections(
         ? (body as { result: unknown }).result
         : undefined;
     if (!Array.isArray(result)) throw new ContentError('Content API returned no result list');
-    return parseSections(result).sections;
+    return result;
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Home sections from the admin panel, validated before the app sees them. */
+export async function fetchSections(
+  config: SanityConfig,
+  fetchFn: Fetch,
+  timeoutMs = 8000,
+): Promise<Section[]> {
+  return parseSections(await runQuery(config, SECTIONS_QUERY, fetchFn, timeoutMs)).sections;
+}
+
+/** Lessons from the admin panel, validated before the app sees them. */
+export async function fetchLessons(
+  config: SanityConfig,
+  fetchFn: Fetch,
+  timeoutMs = 8000,
+): Promise<Lesson[]> {
+  return parseLessons(await runQuery(config, LESSONS_QUERY, fetchFn, timeoutMs)).items;
 }

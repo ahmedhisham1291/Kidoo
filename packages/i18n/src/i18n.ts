@@ -31,6 +31,13 @@ const messages = {
   'section.notFound': { ar: 'لم نجد هذا القسم.', en: "We couldn't find that section." },
   'section.backHome': { ar: 'العودة للرئيسية', en: 'Back home' },
   'a11y.opensSection': { ar: 'يفتح هذا القسم', en: 'Opens this section' },
+  'a11y.opensLesson': { ar: 'يفتح هذا الدرس', en: 'Opens this lesson' },
+  'a11y.videoPlayer': { ar: 'مشغّل الفيديو', en: 'Video player' },
+  'lesson.video': { ar: 'فيديو', en: 'Video' },
+  'lesson.game': { ar: 'لعبة', en: 'Game' },
+  'lesson.gameSoon': { ar: 'اللعبة قادمة قريبًا!', en: 'This game is coming soon!' },
+  'lesson.notFound': { ar: 'لم نجد هذا الدرس.', en: "We couldn't find that lesson." },
+  'common.back': { ar: 'رجوع', en: 'Back' },
   /** Label of the switch button: always written in the language it switches TO. */
   'language.switch': { ar: 'English', en: 'العربية' },
   'a11y.switchLanguage': { ar: 'Switch to English', en: 'التبديل إلى العربية' },
