@@ -5,13 +5,13 @@ packages:
 
 # One place for shared tool versions; packages reference them as "catalog:".
 catalog:
-  '@eslint/js': ^9.25.0
-  eslint: ^9.25.0
+  '@eslint/js': ^10.0.0
+  eslint: ^10.0.0
   prettier: ^3.5.0
   turbo: ^2.5.0
   typescript: ~6.0.3
   typescript-eslint: ^8.30.0
-  vitest: ^4.0.0
+  vitest: ^5.0.0
   zod: ^4.0.0
 
 engineStrict: true

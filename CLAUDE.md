@@ -25,6 +25,7 @@ Dependencies point inward only: presentation → use cases → domain.
 - `pnpm test` / `pnpm lint` / `pnpm typecheck` – via Turborepo, cached
 - `pnpm format` – fix formatting
 
+Expo-managed packages (expo*, react, react-native*) are excluded from Dependabot; upgrade them together with `npx expo install --fix` when moving to a new Expo SDK.
 GitHub Actions are pinned to commit SHAs (tag in a comment); Dependabot bumps them after a 7-day cooldown.
 Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use `"catalog:"`.
 
