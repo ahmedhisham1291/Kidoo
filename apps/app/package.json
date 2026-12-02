@@ -52,7 +52,8 @@
     "build:web": "expo export --platform web",
     "doctor": "expo-doctor",
     "android:tv": "EXPO_TV=1 expo run:android",
-    "prebuild:tv": "EXPO_TV=1 expo prebuild --platform android --clean --no-install"
+    "prebuild:tv": "EXPO_TV=1 expo prebuild --platform android --clean --no-install",
+    "build:site": "pnpm --dir ../.. run build:games && expo export --platform web && node scripts/publish-games.mjs"
   },
   "private": true,
   "expo": {

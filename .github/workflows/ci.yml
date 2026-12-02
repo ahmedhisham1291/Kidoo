@@ -52,11 +52,9 @@ jobs:
       - name: Expo doctor (dependency compatibility)
         working-directory: apps/app
         run: pnpm doctor
-      - name: Build the web app
+      - name: Build the website with its games (same command as Vercel; prints game hashes)
         working-directory: apps/app
-        run: pnpm build:web
-      - name: Build the games (prints integrity hashes)
-        run: pnpm --filter "./apps/games/*" build
+        run: pnpm build:site
       - name: Build the admin panel (Sanity Studio)
         run: pnpm --filter @fanoos/studio build
         env:
