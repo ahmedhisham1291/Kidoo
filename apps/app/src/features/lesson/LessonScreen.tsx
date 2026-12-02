@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { starsForAttempt } from '@kidoo/core';
 import { localized } from '@kidoo/i18n';
-import { colors, radius, space } from '@kidoo/ui';
+import { colors, space } from '@kidoo/ui';
 import { BigButton } from '../../components/BigButton';
 import { useLessons } from '../../data/ContentProvider';
 import { useProgress } from '../../data/ProgressProvider';
@@ -14,8 +14,6 @@ import { useLanguage } from '../../i18n/LanguageProvider';
 import { goBackOrHome } from '../../navigation';
 import { MAX_CONTENT_WIDTH } from '../home/grid';
 import { VideoPlayer } from './VideoPlayer';
-
-const NO_WEBVIEW = Platform.isTV && Platform.OS === 'ios'; // Apple TV
 
 export function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -45,10 +43,6 @@ export function LessonScreen() {
               </Text>
               {lesson.format === 'video' ? (
                 <VideoPlayer playbackId={lesson.playbackId} label={t('a11y.videoPlayer')} />
-              ) : NO_WEBVIEW ? (
-                <View style={styles.placeholder}>
-                  <Text style={[type.title, styles.text]}>{t('game.unavailableAppleTv')}</Text>
-                </View>
               ) : (
                 <GamePlayer
                   game={lesson.game}
@@ -73,12 +67,4 @@ const styles = StyleSheet.create({
   scroll: { alignItems: 'center', paddingVertical: space.xl },
   content: { gap: space.xl },
   text: { color: colors.ink, textAlign: 'center' },
-  placeholder: {
-    aspectRatio: 16 / 9,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: space.xl,
-  },
 });

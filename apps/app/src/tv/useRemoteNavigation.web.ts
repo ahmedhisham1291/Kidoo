@@ -13,7 +13,7 @@ function focusables(): HTMLElement[] {
 
 /**
  * Arrow-key (TV remote) navigation for the web build, used by Samsung and LG TV apps and by
- * keyboard users. Native Android TV / Apple TV have their own focus engine, so this is web-only.
+ * keyboard users. Native Android TV has its own focus engine, so this is web-only.
  */
 export function useRemoteNavigation(): void {
   useEffect(() => {
