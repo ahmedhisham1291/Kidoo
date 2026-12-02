@@ -1,20 +1,20 @@
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
 import { sectionsForChild } from '@kidoo/core';
 import { localized } from '@kidoo/i18n';
 import { colors, radius, space, typeFor } from '@kidoo/ui';
+import { AgeChip } from '../../components/AgeChip';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { Tile } from '../../components/Tile';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { useSections } from '../../data/ContentProvider';
+import { useProfile } from '../../data/ProfileProvider';
 import { useProgress } from '../../data/ProgressProvider';
 import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from './grid';
 
-// Until child profiles exist (Phase 1), show the youngest group's sections.
-const AGE_GROUP = '3-5' as const;
 const H_PADDING = space.xl;
 
 export function HomeScreen() {
@@ -24,10 +24,17 @@ export function HomeScreen() {
   const latin = typeFor('en', scale);
   const all = useSections();
   const { totalStars } = useProgress();
-  const sections = useMemo(() => sectionsForChild(all, AGE_GROUP), [all]);
+  const { ageGroup, loaded } = useProfile();
+  const sections = useMemo(
+    () => (ageGroup ? sectionsForChild(all, ageGroup) : []),
+    [all, ageGroup],
+  );
   const contentWidth = Math.min(width, MAX_CONTENT_WIDTH * scale) - H_PADDING * scale * 2;
   const columns = columnsForWidth(width);
   const tile = tileWidth(contentWidth, columns, GRID_GAP * scale);
+
+  if (!loaded) return null;
+  if (!ageGroup) return <Redirect href="/welcome" />;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
@@ -38,6 +45,7 @@ export function HomeScreen() {
               kidoo
             </Text>
             <View style={styles.headerEnd}>
+              <AgeChip label={ageGroup} hint={t('a11y.changeAge')} />
               <LanguageSwitch />
               <View
                 style={styles.stars}

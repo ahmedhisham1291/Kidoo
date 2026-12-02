@@ -9,18 +9,18 @@ import { BigButton } from '../../components/BigButton';
 import { useLessons } from '../../data/ContentProvider';
 import { useProgress } from '../../data/ProgressProvider';
 import { GamePlayer } from '../game/GamePlayer';
+import { useAgeGroup } from '../../data/ProfileProvider';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { goBackOrHome } from '../../navigation';
 import { MAX_CONTENT_WIDTH } from '../home/grid';
 import { VideoPlayer } from './VideoPlayer';
 
-// Until child profiles exist, games use the youngest group's difficulty (same as home).
-const AGE_GROUP = '3-5' as const;
 const NO_WEBVIEW = Platform.isTV && Platform.OS === 'ios'; // Apple TV
 
 export function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { language, t, type, scale } = useLanguage();
+  const ageGroup = useAgeGroup();
   const { width } = useWindowDimensions();
   const lesson = useLessons().find((l) => l.id === id);
   const { record } = useProgress();
@@ -53,7 +53,7 @@ export function LessonScreen() {
                 <GamePlayer
                   game={lesson.game}
                   language={language}
-                  ageGroup={AGE_GROUP}
+                  ageGroup={ageGroup}
                   label={t('a11y.game')}
                   onComplete={onComplete}
                   onExit={goBackOrHome}

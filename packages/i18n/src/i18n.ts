@@ -27,6 +27,23 @@ export function localized(text: LocalizedText, language: Language): string {
 const messages = {
   'home.title': { ar: 'ماذا سنتعلّم اليوم؟', en: 'What shall we learn today?' },
   'home.starsLabel': { ar: 'نجومي', en: 'My stars' },
+  'welcome.step': { ar: 'للوالدين', en: 'For parents' },
+  'welcome.title': { ar: 'كم عمر طفلك؟', en: 'How old is your child?' },
+  'welcome.subtitle': {
+    ar: 'نختار الحروف والكلمات والألعاب المناسبة لعمره. يمكنك تغيير ذلك في أي وقت.',
+    en: 'We pick the right letters, words and games for their age. You can change this anytime.',
+  },
+  'welcome.years': { ar: 'سنوات', en: 'years' },
+  'age.3-5.name': { ar: 'المستكشفون الصغار', en: 'Little Explorers' },
+  'age.3-5.about': { ar: 'الحروف والأصوات والأغاني', en: 'Letters, sounds and songs' },
+  'age.6-7.name': { ar: 'بنّاؤو الكلمات', en: 'Word Builders' },
+  'age.6-7.about': {
+    ar: 'قراءة الكلمات والتهجئة والقصص',
+    en: 'Reading words, spelling and stories',
+  },
+  'age.8-9.name': { ar: 'المفكرون الأذكياء', en: 'Smart Thinkers' },
+  'age.8-9.about': { ar: 'الجمل والأخلاق والألغاز', en: 'Sentences, manners and puzzles' },
+  'a11y.changeAge': { ar: 'تغيير الفئة العمرية', en: 'Change age group' },
   'section.comingSoon': { ar: 'الدروس في الطريق!', en: 'Lessons are on their way!' },
   'section.notFound': { ar: 'لم نجد هذا القسم.', en: "We couldn't find that section." },
   'section.backHome': { ar: 'العودة للرئيسية', en: 'Back home' },
