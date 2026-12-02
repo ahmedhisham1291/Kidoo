@@ -1,0 +1,45 @@
+# Kidoo – guide for contributors and Claude
+
+Free learning app for Arab children aged 3–9 (letters AR/EN, words, good manners) via videos and games.
+One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://claude.ai/artifact/3iNjRHpqVeSN7toVLP32cw
+
+## Layout
+
+- `apps/app` – Expo app (iOS, Android, web, TV) _(Phase 2)_
+- `apps/studio` – Sanity Studio _(Phase 1)_
+- `apps/games/*` – HTML5 games _(Phase 2)_
+- `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
+- `packages/data` – vendor adapters behind interfaces from core
+- `packages/ui`, `packages/i18n`, `packages/schemas`, `packages/game-sdk`
+- `supabase/` – migrations, RLS policies, Edge Functions
+
+Dependencies point inward only: presentation → use cases → domain.
+
+## Commands
+
+- `pnpm verify` – format check, lint, typecheck, tests (same as CI)
+- `pnpm test` / `pnpm lint` / `pnpm typecheck` – via Turborepo, cached
+- `pnpm format` – fix formatting
+
+Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use `"catalog:"`.
+
+## Rules
+
+- Strict TypeScript, no `any`. Validate every external input (network, CMS, game messages) with Zod.
+- New logic ships with Vitest tests next to the file (`*.test.ts`).
+- Children's privacy: never collect names, birth dates, photos, location or free text from children. No ads, no third-party trackers, no secrets in client code.
+- Platform differences only in `.tv.tsx` / `.web.tsx` files.
+- Unfinished features behind feature flags; `main` is always releasable.
+
+## Workflow
+
+- Small single-purpose PRs from short-lived branches; conventional commit titles (`feat:`, `fix:`, `chore:`).
+- Open PRs as **draft** while iterating; mark ready when CI is green. That triggers the Claude review once.
+- Merge needs: `verify`, `security-scan`, `dependency-review`, `claude-review` green. Squash merge only.
+- If `pnpm-lock.yaml` is missing on a PR, the CI `lockfile` job commits it; push again to re-run checks.
+
+## Token-saving notes for Claude sessions
+
+- Read this file first; do not scan the whole repo. Open only files the task touches.
+- Prefer `gh pr diff`, `git diff --stat`, and targeted `grep` over reading full files.
+- Keep PR descriptions short; the plan doc holds the long-form reasoning.
