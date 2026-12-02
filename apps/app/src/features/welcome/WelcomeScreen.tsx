@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { AGE_GROUPS, type AgeGroup } from '@fanoos/core';
 import type { MessageKey } from '@fanoos/i18n';
 import { colors, focus, radius, sectionPalette, space, touch } from '@fanoos/ui';
+import { LegalLinks } from '../../components/LegalLinks';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { useProfile } from '../../data/ProfileProvider';
 import { useLanguage } from '../../i18n/LanguageProvider';
@@ -92,6 +93,7 @@ export function WelcomeScreen() {
               onPress={() => choose(group)}
             />
           ))}
+          <LegalLinks />
         </View>
       </ScrollView>
     </SafeAreaView>
