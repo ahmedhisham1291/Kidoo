@@ -57,10 +57,6 @@ const messages = {
     ar: 'تعذّر تحميل اللعبة. حاول لاحقًا.',
     en: "We couldn't load this game. Please try again later.",
   },
-  'game.unavailableAppleTv': {
-    ar: 'الألعاب غير متاحة على Apple TV بعد. جرّبها على الهاتف أو الموقع.',
-    en: 'Games are not on Apple TV yet. Try them on a phone, tablet or the website.',
-  },
   'a11y.game': { ar: 'اللعبة', en: 'Game' },
   'lesson.notFound': { ar: 'لم نجد هذا الدرس.', en: "We couldn't find that lesson." },
   'common.back': { ar: 'رجوع', en: 'Back' },

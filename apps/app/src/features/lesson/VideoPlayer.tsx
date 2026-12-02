@@ -8,7 +8,7 @@ interface Props {
   readonly label: string;
 }
 
-/** Phones, tablets, Android TV and Apple TV: native HLS playback of the single Mux upload. */
+/** Phones, tablets, and Android TV: native HLS playback of the single Mux upload. */
 export function VideoPlayer({ playbackId, label }: Props) {
   const player = useVideoPlayer(muxStreamUrl(playbackId), (p) => {
     p.loop = false;

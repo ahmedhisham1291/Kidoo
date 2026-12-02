@@ -61,7 +61,7 @@ jobs:
         run: pnpm --filter @kidoo/studio build
         env:
           SANITY_TELEMETRY_DISABLED: '1'
-      - name: Generate Android TV and Apple TV projects
+      - name: Generate the Android TV project
         working-directory: apps/app
         run: pnpm prebuild:tv
 

@@ -12,8 +12,7 @@ const ALLOWED = /^(about:blank|about:srcdoc|data:)/;
 
 /**
  * iOS, Android and Android TV. The verified game runs in a WebView with no file access, no
- * new windows and no navigation; its CSP blocks network requests. Apple TV has no WebView,
- * so the lesson screen shows a message there instead.
+ * new windows and no navigation; its CSP blocks network requests.
  */
 export function GamePlayer({
   game,
