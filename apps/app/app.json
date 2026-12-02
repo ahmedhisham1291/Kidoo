@@ -37,7 +37,8 @@
           "image": "./assets/icon.png",
           "imageWidth": 160
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true

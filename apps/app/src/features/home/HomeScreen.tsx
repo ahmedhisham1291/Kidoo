@@ -4,9 +4,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
 import { sectionsForChild } from '@kidoo/core';
+import { localized } from '@kidoo/i18n';
 import { colors, radius, space, typeFor } from '@kidoo/ui';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
-import { SectionTile } from '../../components/SectionTile';
+import { Tile } from '../../components/Tile';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { useSections } from '../../data/ContentProvider';
 import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from './grid';
@@ -17,7 +18,7 @@ const H_PADDING = space.xl;
 
 export function HomeScreen() {
   const { width } = useWindowDimensions();
-  const { t, type, scale } = useLanguage();
+  const { language, t, type, scale } = useLanguage();
   // The brand wordmark and digits always use the Latin face.
   const latin = typeFor('en', scale);
   const all = useSections();
@@ -57,9 +58,12 @@ export function HomeScreen() {
 
           <View style={[styles.grid, { gap: GRID_GAP * scale }]}>
             {sections.map((section) => (
-              <SectionTile
+              <Tile
                 key={section.id}
-                section={section}
+                title={localized(section.title, language)}
+                icon={section.kind}
+                color={section.color}
+                hint={t('a11y.opensSection')}
                 width={tile}
                 onPress={() =>
                   router.push({ pathname: '/section/[id]', params: { id: section.id } })
