@@ -10,13 +10,19 @@ The one admin panel for the mobile app, website and TV app. Everything published
 
 Videos are uploaded **once** in a lesson (Mux plugin). Mux then streams the right quality to every device.
 
-## One-time setup (account owner)
+## One-time setup (account owner, on your Mac)
 
-1. Create a free project at sanity.io/manage and note its **Project ID**. Keep the `production` dataset **private**.
-2. Copy `.env.example` to `.env` and fill in `SANITY_STUDIO_PROJECT_ID`.
-3. Run `pnpm --filter @fanoos/studio dev` and open http://localhost:3333.
-4. In the Studio, open a lesson video field and enter the **Mux access token** (from dashboard.mux.com, scopes: Mux Video + signing keys). It is stored as a private document, never in code.
-5. Publish online with `pnpm --filter @fanoos/studio deploy` (address: `fanoos-admin.sanity.studio`).
+The project is already connected: **wlri1jjf**, dataset `production`.
+
+1. In sanity.io/manage → project → **Datasets**: keep `production` **Public** (the default). Public
+   datasets only ever serve _published_ documents; drafts need a token and never reach the apps.
+2. In **API → CORS origins** add `http://localhost:8081` (local web) and later the website address
+   (for example `https://fanoos.app`). Leave "Allow credentials" **off**.
+3. `npx sanity login`, then add the starter home sections once:
+   `pnpm --filter @fanoos/studio seed` (skips anything that already exists).
+4. Publish the admin panel: `pnpm --filter @fanoos/studio deploy` → `https://fanoos-admin.sanity.studio`.
+5. In the admin panel, open a lesson's video field and enter the **Mux access token** (dashboard.mux.com →
+   Settings → Access Tokens, Mux Video read + write). It is stored as a private document, never in code.
 
 ## Security
 
