@@ -27,6 +27,11 @@ export default tseslint.config(
     },
   },
   {
+    // Build scripts run in Node.
+    files: ['**/*.mjs'],
+    languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
+  },
+  {
     // Clean-architecture boundary: the domain must stay framework- and vendor-free.
     files: ['packages/core/**/*.ts'],
     rules: {

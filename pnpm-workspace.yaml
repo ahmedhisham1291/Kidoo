@@ -1,5 +1,6 @@
 packages:
   - apps/*
+  - apps/games/*
   - packages/*
 
 # One place for shared tool versions; packages reference them as "catalog:".

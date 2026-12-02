@@ -3,6 +3,9 @@
   "tasks": {
     "lint": {},
     "typecheck": {},
-    "test": {}
+    "test": {},
+    "build": {
+      "outputs": ["dist/**"]
+    }
   }
 }

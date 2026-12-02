@@ -55,6 +55,8 @@ jobs:
       - name: Build the web app
         working-directory: apps/app
         run: pnpm build:web
+      - name: Build the games (prints integrity hashes)
+        run: pnpm --filter "./apps/games/*" build
       - name: Build the admin panel (Sanity Studio)
         run: pnpm --filter @kidoo/studio build
         env:
