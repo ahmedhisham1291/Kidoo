@@ -1,4 +1,5 @@
 import { brand, colors } from '@fanoos/ui';
+import { decorative } from '../styles/decorative';
 import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 /**
@@ -13,7 +14,7 @@ export function FanoosMascot({
   readonly glow?: boolean;
 }) {
   return (
-    <Svg width={size} height={size * 1.2} viewBox="0 0 200 240" accessibilityElementsHidden>
+    <Svg width={size} height={size * 1.2} viewBox="0 0 200 240" {...decorative}>
       <Defs>
         <RadialGradient id="fanoosGlow" cx="50%" cy="50%" r="50%">
           <Stop offset="0" stopColor={brand.glow} stopOpacity="0.9" />
