@@ -2,6 +2,13 @@ packages:
   - apps/*
   - packages/*
 
+# Supply-chain hardening: wait 7 days before installing newly published versions,
+# refuse git/tarball sub-dependencies, and refuse packages whose provenance got weaker.
+minimumReleaseAge: 10080
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+engineStrict: true
+
 # One place for shared tool versions; packages reference them as "catalog:".
 catalog:
   '@eslint/js': ^9.25.0

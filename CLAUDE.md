@@ -21,6 +21,7 @@ Dependencies point inward only: presentation → use cases → domain.
 - `pnpm test` / `pnpm lint` / `pnpm typecheck` – via Turborepo, cached
 - `pnpm format` – fix formatting
 
+GitHub Actions are pinned to commit SHAs (tag in a comment); Dependabot bumps them after a 7-day cooldown.
 Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use `"catalog:"`.
 
 ## Rules
