@@ -6,7 +6,8 @@ needs a release.
 
 ## 1. Website and games (Vercel)
 
-1. Sign up at vercel.com with GitHub, then **Add New → Project → import `Kidoo`**.
+1. Sign up at vercel.com with GitHub and choose the **Pro** plan (Hobby is for non-commercial
+   personal use only). Then **Add New → Project → import `Kidoo`**.
 2. **Root Directory:** `apps/app`. Framework preset: **Other**. Leave build settings empty:
    `apps/app/vercel.json` sets them (`pnpm build:site`, output `dist`). Node.js version: **24**.
 3. Deploy. Every merge to `main` redeploys; every pull request gets a preview link.
