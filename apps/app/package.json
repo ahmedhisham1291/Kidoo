@@ -8,6 +8,7 @@
     "@expo-google-fonts/nunito": "^0.4.2",
     "@expo/metro-runtime": "~58.0.17",
     "@kidoo/core": "workspace:*",
+    "@kidoo/data": "workspace:*",
     "@kidoo/i18n": "workspace:*",
     "@kidoo/schemas": "workspace:*",
     "@kidoo/ui": "workspace:*",

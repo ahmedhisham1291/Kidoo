@@ -2,8 +2,8 @@ import type { Section } from '@kidoo/core';
 import { parseSections } from '@kidoo/schemas';
 
 /**
- * Sample of what the admin panel (Sanity, Phase 1) will publish. It goes through the same
- * validation as real CMS data, so swapping in the live source changes only this file.
+ * Starter content bundled in the app, used until the admin panel's content has loaded once
+ * (first launch offline, or before the Sanity project is configured). Same validation as CMS data.
  */
 const samplePayload: unknown = [
   {
@@ -62,6 +62,4 @@ const samplePayload: unknown = [
   },
 ];
 
-export function loadSections(): Section[] {
-  return parseSections(samplePayload).sections;
-}
+export const bundledSections: readonly Section[] = parseSections(samplePayload).sections;

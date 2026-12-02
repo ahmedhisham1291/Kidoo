@@ -8,7 +8,7 @@ import { colors, radius, space, typeFor } from '@kidoo/ui';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { SectionTile } from '../../components/SectionTile';
 import { useLanguage } from '../../i18n/LanguageProvider';
-import { loadSections } from '../../data/sections';
+import { useSections } from '../../data/ContentProvider';
 import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from './grid';
 
 // Until child profiles exist (Phase 1), show the youngest group's sections.
@@ -20,7 +20,8 @@ export function HomeScreen() {
   const { t, type, scale } = useLanguage();
   // The brand wordmark and digits always use the Latin face.
   const latin = typeFor('en', scale);
-  const sections = useMemo(() => sectionsForChild(loadSections(), AGE_GROUP), []);
+  const all = useSections();
+  const sections = useMemo(() => sectionsForChild(all, AGE_GROUP), [all]);
   const contentWidth = Math.min(width, MAX_CONTENT_WIDTH * scale) - H_PADDING * scale * 2;
   const columns = columnsForWidth(width);
   const tile = tileWidth(contentWidth, columns, GRID_GAP * scale);

@@ -6,7 +6,7 @@ import { localized } from '@kidoo/i18n';
 import { colors, focus, radius, sectionPalette, space, touch } from '@kidoo/ui';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { SectionIcon } from '../../components/SectionIcon';
-import { loadSections } from '../../data/sections';
+import { useSections } from '../../data/ContentProvider';
 import { noFocusOutline } from '../../styles/noFocusOutline';
 
 function goHome() {
@@ -18,7 +18,7 @@ export function SectionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { language, t, type, scale } = useLanguage();
   const [focused, setFocused] = useState(false);
-  const section = loadSections().find((s) => s.id === id);
+  const section = useSections().find((s) => s.id === id);
   const palette = section ? sectionPalette[section.color] : null;
 
   return (
