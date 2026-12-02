@@ -13,14 +13,14 @@
   },
   "dependencies": {
     "@kidoo/core": "workspace:*",
-    "react": "19.3.0",
+    "react": "19.3.1",
     "react-dom": "19.3.0",
     "sanity": "^6.0.0",
     "sanity-plugin-mux-input": "^5.0.0",
     "styled-components": "^6.1.15"
   },
   "devDependencies": {
-    "@types/react": "~19.3.0",
+    "@types/react": "~19.3.3",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
