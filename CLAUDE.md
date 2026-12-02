@@ -7,13 +7,13 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 
 - `apps/app` – Expo app for iOS, Android, web and TV (Android TV, Apple TV via `react-native-tvos`; Samsung/LG use the web build). Run: `pnpm --filter @kidoo/app web`; TV builds: `EXPO_TV=1` (see `eas.json` tv profiles)
 - `apps/studio` – the single admin panel (Sanity Studio) for app, web and TV: sections, lessons (Mux video uploaded once), games. Option lists come from `@kidoo/core`. Setup: `apps/studio/README.md`
-- `apps/games/*` – HTML5 games _(Phase 2)_
+- `apps/games/*` – HTML5 games, each built once into one self-contained `index.html` with a SHA-384 hash; rules and publishing: `apps/games/README.md`
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
 - `packages/data` – content from the admin panel: Sanity CDN, published-only, no token, validated by `@kidoo/schemas`. App config: `EXPO_PUBLIC_SANITY_PROJECT_ID` (see `apps/app/.env.example`); unset = bundled starter content
 - `packages/schemas` – Zod validation for all external data (CMS sections today)
 - `packages/ui` – design tokens (colours, type, spacing, touch sizes); contrast is unit-tested
 - `packages/i18n` – Arabic/English strings, direction helpers; Arabic is the default
-- `packages/game-sdk` _(later)_
+- `packages/game-sdk` – the only game ↔ app protocol (`ready`, `complete`, `exit`, host `init`), Zod-validated on both sides
 - `supabase/` – migrations, RLS policies, Edge Functions
 
 Dependencies point inward only: presentation → use cases → domain.
