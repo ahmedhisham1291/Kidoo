@@ -6,6 +6,7 @@ import Svg, { Path } from 'react-native-svg';
 import { sectionsForChild } from '@fanoos/core';
 import { localized } from '@fanoos/i18n';
 import { colors, radius, space, typeFor } from '@fanoos/ui';
+import { decorative } from '../../styles/decorative';
 import { AgeChip } from '../../components/AgeChip';
 import { Logo } from '../../components/Logo';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
@@ -50,12 +51,7 @@ export function HomeScreen() {
                 style={styles.stars}
                 accessibilityLabel={`${t('home.starsLabel')}: ${totalStars}`}
               >
-                <Svg
-                  width={20 * scale}
-                  height={20 * scale}
-                  viewBox="0 0 24 24"
-                  accessibilityElementsHidden
-                >
+                <Svg width={20 * scale} height={20 * scale} viewBox="0 0 24 24" {...decorative}>
                   <Path
                     d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"
                     fill={colors.star}
