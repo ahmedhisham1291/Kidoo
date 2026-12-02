@@ -35,6 +35,7 @@ overrides:
   cross-spawn: ^7.1.0
   tinypool: ^2.1.2
   '@vercel/frameworks>js-yaml': ^4.3.2
+  '@vercel/frameworks>smol-toml': ^1.9.1
 
 patchedDependencies:
   '@vercel/frameworks@3.29.0':
@@ -6239,10 +6240,6 @@ packages:
     resolution: {integrity: sha512-vZ7rfeehZui7wQs438JXBckYLkIIdfHOXsaVEUMyS5fHo1483l1bMdo0EDSWYclY0yZKFOipDy4KHuKs6ssvdg==}
     engines: {node: '>=8.0.0'}
 
-  smol-toml@1.5.2:
-    resolution: {integrity: sha512-QlaZEqcAH3/RtNyet1IPIYPsEWAaYyXXv1Krsi+1L/QHppjX4Ifm8MQsBISz9vE8cHicIq3clogsheili5vhaQ==}
-    engines: {node: '>= 18'}
-
   smol-toml@1.9.1:
     resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
     engines: {node: '>= 18'}
@@ -10804,7 +10801,7 @@ snapshots:
     dependencies:
       '@vercel/error-utils': 2.2.0
       js-yaml: 4.3.2
-      smol-toml: 1.5.2
+      smol-toml: 1.9.1
 
   '@vercel/stega@1.1.0': {}
 
@@ -14294,8 +14291,6 @@ snapshots:
   slash@3.0.0: {}
 
   slugify@1.6.9: {}
-
-  smol-toml@1.5.2: {}
 
   smol-toml@1.9.1: {}
 
