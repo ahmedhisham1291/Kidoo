@@ -12,6 +12,7 @@ import {
 } from '@expo-google-fonts/baloo-bhaijaan-2';
 import { colors } from '@kidoo/ui';
 import { ContentProvider } from '../src/data/ContentProvider';
+import { ProfileProvider } from '../src/data/ProfileProvider';
 import { ProgressProvider } from '../src/data/ProgressProvider';
 import { LanguageProvider } from '../src/i18n/LanguageProvider';
 import { useRemoteNavigation } from '../src/tv/useRemoteNavigation';
@@ -42,15 +43,17 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <LanguageProvider>
         <ContentProvider>
-          <ProgressProvider>
-            <StatusBar style="dark" />
-            <Stack
-              screenOptions={{
-                headerShown: false,
-                contentStyle: { backgroundColor: colors.ground },
-              }}
-            />
-          </ProgressProvider>
+          <ProfileProvider>
+            <ProgressProvider>
+              <StatusBar style="dark" />
+              <Stack
+                screenOptions={{
+                  headerShown: false,
+                  contentStyle: { backgroundColor: colors.ground },
+                }}
+              />
+            </ProgressProvider>
+          </ProfileProvider>
         </ContentProvider>
       </LanguageProvider>
     </SafeAreaProvider>
