@@ -1,0 +1,45 @@
+import type { LocalizedText } from '@kidoo/core';
+
+export const LANGUAGES = ['ar', 'en'] as const;
+export type Language = (typeof LANGUAGES)[number];
+export type Direction = 'rtl' | 'ltr';
+
+/** Arabic first: the app is made for Arab children. */
+export const DEFAULT_LANGUAGE: Language = 'ar';
+
+export function isLanguage(value: unknown): value is Language {
+  return typeof value === 'string' && (LANGUAGES as readonly string[]).includes(value);
+}
+
+export function directionOf(language: Language): Direction {
+  return language === 'ar' ? 'rtl' : 'ltr';
+}
+
+export function otherLanguage(language: Language): Language {
+  return language === 'ar' ? 'en' : 'ar';
+}
+
+/** Picks the right string from CMS content (titles admins write in both languages). */
+export function localized(text: LocalizedText, language: Language): string {
+  return text[language];
+}
+
+const messages = {
+  'home.title': { ar: 'ماذا سنتعلّم اليوم؟', en: 'What shall we learn today?' },
+  'home.starsLabel': { ar: 'نجومي', en: 'My stars' },
+  'section.comingSoon': { ar: 'الدروس في الطريق!', en: 'Lessons are on their way!' },
+  'section.notFound': { ar: 'لم نجد هذا القسم.', en: "We couldn't find that section." },
+  'section.backHome': { ar: 'العودة للرئيسية', en: 'Back home' },
+  'a11y.opensSection': { ar: 'يفتح هذا القسم', en: 'Opens this section' },
+  /** Label of the switch button: always written in the language it switches TO. */
+  'language.switch': { ar: 'English', en: 'العربية' },
+  'a11y.switchLanguage': { ar: 'Switch to English', en: 'التبديل إلى العربية' },
+} as const satisfies Record<string, LocalizedText>;
+
+export type MessageKey = keyof typeof messages;
+
+export function translate(language: Language, key: MessageKey): string {
+  return messages[key][language];
+}
+
+export const messageKeys = Object.keys(messages) as MessageKey[];

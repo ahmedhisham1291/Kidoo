@@ -23,11 +23,20 @@ export const sectionPalette: Record<SectionColor, { fill: string; deep: string }
   peach: { fill: '#FFD7C2', deep: '#F5A47A' },
 };
 
-export const fonts = {
-  display: 'Baloo2_800ExtraBold',
-  heading: 'Baloo2_600SemiBold',
-  body: 'Nunito_700Bold',
-  bodyStrong: 'Nunito_800ExtraBold',
+/** Baloo 2 (Latin) and Baloo Bhaijaan 2 (Arabic) are one type family, so both languages look alike. */
+export const fontFamilies = {
+  en: {
+    display: 'Baloo2_800ExtraBold',
+    heading: 'Baloo2_600SemiBold',
+    body: 'Nunito_700Bold',
+    bodyStrong: 'Nunito_800ExtraBold',
+  },
+  ar: {
+    display: 'BalooBhaijaan2_800ExtraBold',
+    heading: 'BalooBhaijaan2_600SemiBold',
+    body: 'BalooBhaijaan2_600SemiBold',
+    bodyStrong: 'BalooBhaijaan2_700Bold',
+  },
 } as const;
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
@@ -37,10 +46,28 @@ export const radius = { md: 16, lg: 24, xl: 32, pill: 999 } as const;
 /** Small children need bigger targets than the 44 pt adult minimum. */
 export const touch = { min: 64 } as const;
 
-export const type = {
-  hero: { fontFamily: fonts.display, fontSize: 32, lineHeight: 36 },
-  title: { fontFamily: fonts.display, fontSize: 24, lineHeight: 28 },
-  tile: { fontFamily: fonts.display, fontSize: 20, lineHeight: 24 },
-  body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 22 },
-  label: { fontFamily: fonts.bodyStrong, fontSize: 14, lineHeight: 18 },
+const sizes = {
+  hero: { family: 'display', size: 32 },
+  title: { family: 'display', size: 24 },
+  tile: { family: 'display', size: 20 },
+  body: { family: 'body', size: 16 },
+  label: { family: 'bodyStrong', size: 14 },
 } as const;
+
+export type TypeRole = keyof typeof sizes;
+export interface TextStyleToken {
+  fontFamily: string;
+  fontSize: number;
+  lineHeight: number;
+}
+
+/** Text styles for a language. Arabic gets taller lines so diacritics and descenders never clip. */
+export function typeFor(language: 'ar' | 'en'): Record<TypeRole, TextStyleToken> {
+  const families = fontFamilies[language];
+  const leading = language === 'ar' ? 1.5 : 1.2;
+  const entries = Object.entries(sizes).map(([role, { family, size }]) => [
+    role,
+    { fontFamily: families[family], fontSize: size, lineHeight: Math.round(size * leading) },
+  ]);
+  return Object.fromEntries(entries) as Record<TypeRole, TextStyleToken>;
+}
