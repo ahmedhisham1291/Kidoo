@@ -2,14 +2,20 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Lesson, Section } from '@fanoos/core';
-import { fetchLessons, fetchSections, sanityConfigFrom, type SanityConfig } from '@fanoos/data';
+import {
+  FANOOS_SANITY,
+  fetchLessons,
+  fetchSections,
+  sanityConfigFrom,
+  type SanityConfig,
+} from '@fanoos/data';
 import { parseLessons, parseSections } from '@fanoos/schemas';
 import { bundledSections } from './sections';
 
-// Public, read-only ids baked in at build time (EXPO_PUBLIC_*). No secrets ever reach the app.
+// Public, read-only ids. EXPO_PUBLIC_* can point a build at another project (e.g. a test one).
 const config = sanityConfigFrom(
-  process.env.EXPO_PUBLIC_SANITY_PROJECT_ID,
-  process.env.EXPO_PUBLIC_SANITY_DATASET,
+  process.env.EXPO_PUBLIC_SANITY_PROJECT_ID || FANOOS_SANITY.projectId,
+  process.env.EXPO_PUBLIC_SANITY_DATASET || FANOOS_SANITY.dataset,
 );
 
 interface Content {
@@ -45,6 +51,8 @@ function useCachedList<T>(
         .then((live) => {
           if (!active) return;
           liveArrived = true;
+          // An empty admin panel (a brand-new project) keeps the bundled starter content.
+          if (live.length === 0) return;
           setItems(live);
           AsyncStorage.setItem(cacheKey, JSON.stringify(live)).catch(() => undefined);
         })
