@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Stack } from 'expo-router';
+import { Stack, router, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import { colors } from '@fanoos/ui';
 import { ContentProvider } from '../src/data/ContentProvider';
 import { ProfileProvider } from '../src/data/ProfileProvider';
 import { ProgressProvider } from '../src/data/ProgressProvider';
+import { ScreenTimeProvider, useScreenTime } from '../src/data/ScreenTimeProvider';
 import { LanguageProvider } from '../src/i18n/LanguageProvider';
 import { useRemoteNavigation } from '../src/tv/useRemoteNavigation';
 
@@ -46,16 +47,32 @@ export default function RootLayout() {
           <ProfileProvider>
             <ProgressProvider>
               <StatusBar style="dark" />
-              <Stack
-                screenOptions={{
-                  headerShown: false,
-                  contentStyle: { backgroundColor: colors.ground },
-                }}
-              />
+              <ScreenTimeProvider>
+                <Stack
+                  screenOptions={{
+                    headerShown: false,
+                    contentStyle: { backgroundColor: colors.ground },
+                  }}
+                />
+                <TimeUpGuard />
+              </ScreenTimeProvider>
             </ProgressProvider>
           </ProfileProvider>
         </ContentProvider>
       </LanguageProvider>
     </SafeAreaProvider>
   );
+}
+
+/**
+ * When today's time is used up, leaves any lesson or section (so videos and games stop). The
+ * home screen then shows the break screen in place of the tiles. Parent settings stay reachable.
+ */
+function TimeUpGuard() {
+  const { timeUp } = useScreenTime();
+  const path = usePathname();
+  useEffect(() => {
+    if (timeUp && path !== '/' && path !== '/parents' && path !== '/welcome') router.replace('/');
+  }, [timeUp, path]);
+  return null;
 }
