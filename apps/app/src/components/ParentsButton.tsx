@@ -1,38 +1,45 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
-import { colors, focus, radius, space, touch, typeFor } from '@fanoos/ui';
+import Svg, { Path, Rect } from 'react-native-svg';
+import { colors, focus, radius, space, touch } from '@fanoos/ui';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { noFocusOutline } from '../styles/noFocusOutline';
 
-/** Shows the current age group; opens the age picker so a parent can change it. */
-export function AgeChip({ label, hint }: { readonly label: string; readonly hint: string }) {
-  const { scale } = useLanguage();
+/** Opens the parent area (behind the adult check). Shows a small lock so children know it's not for them. */
+export function ParentsButton() {
+  const { t, type, scale } = useLanguage();
   const [focused, setFocused] = useState(false);
   return (
     <Pressable
-      onPress={() => router.push('/welcome')}
+      onPress={() => router.push('/parents')}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       accessibilityRole="button"
-      accessibilityLabel={`${hint}: ${label}`}
+      accessibilityLabel={t('parents.button')}
       hitSlop={8}
       style={({ pressed }) => [
-        styles.chip,
+        styles.pill,
         noFocusOutline,
         { minHeight: (touch.min - 16) * scale },
         focused && styles.focused,
         pressed && styles.pressed,
       ]}
     >
-      <Text style={[typeFor('en', scale).label, styles.text]}>{label.replace('-', '–')}</Text>
+      <Svg width={18 * scale} height={18 * scale} viewBox="0 0 24 24" accessibilityElementsHidden>
+        <Rect x="4" y="10" width="16" height="11" rx="3" fill={colors.inkSoft} />
+        <Path d="M8 10V7a4 4 0 0 1 8 0v3" stroke={colors.inkSoft} strokeWidth="2.5" fill="none" />
+      </Svg>
+      <Text style={[type.label, styles.text]}>{t('parents.button')}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  chip: {
-    justifyContent: 'center',
+  pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
     paddingHorizontal: space.md,
     borderRadius: radius.pill,
     backgroundColor: colors.surface,

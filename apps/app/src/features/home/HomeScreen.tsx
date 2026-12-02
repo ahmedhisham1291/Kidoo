@@ -6,13 +6,15 @@ import Svg, { Path } from 'react-native-svg';
 import { sectionsForChild } from '@fanoos/core';
 import { localized } from '@fanoos/i18n';
 import { colors, radius, space, typeFor } from '@fanoos/ui';
-import { AgeChip } from '../../components/AgeChip';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
+import { ParentsButton } from '../../components/ParentsButton';
 import { Tile } from '../../components/Tile';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { useSections } from '../../data/ContentProvider';
 import { useProfile } from '../../data/ProfileProvider';
 import { useProgress } from '../../data/ProgressProvider';
+import { useScreenTime } from '../../data/ScreenTimeProvider';
+import { TimeUpScreen } from '../parents/TimeUpScreen';
 import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from './grid';
 
 const H_PADDING = space.xl;
@@ -25,6 +27,7 @@ export function HomeScreen() {
   const all = useSections();
   const { totalStars } = useProgress();
   const { ageGroup, loaded } = useProfile();
+  const { timeUp } = useScreenTime();
   const sections = useMemo(
     () => (ageGroup ? sectionsForChild(all, ageGroup) : []),
     [all, ageGroup],
@@ -35,6 +38,7 @@ export function HomeScreen() {
 
   if (!loaded) return null;
   if (!ageGroup) return <Redirect href="/welcome" />;
+  if (timeUp) return <TimeUpScreen />;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
@@ -45,7 +49,7 @@ export function HomeScreen() {
               fanoos
             </Text>
             <View style={styles.headerEnd}>
-              <AgeChip label={ageGroup} hint={t('a11y.changeAge')} />
+              <ParentsButton />
               <LanguageSwitch />
               <View
                 style={styles.stars}
