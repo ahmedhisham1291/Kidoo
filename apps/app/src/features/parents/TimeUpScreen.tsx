@@ -27,16 +27,17 @@ export function TimeUpScreen() {
             />
           ) : (
             <>
-              <Svg
-                width={160 * scale}
-                height={160 * scale}
-                viewBox="0 0 120 120"
-                accessibilityElementsHidden
-              >
-                <Circle cx="60" cy="60" r="56" fill="#CDBBFF" />
-                <Path d="M78 30a32 32 0 1 0 12 52A26 26 0 1 1 78 30z" fill={colors.star} />
-                <Circle cx="40" cy="38" r="3" fill={colors.surface} />
-                <Circle cx="30" cy="62" r="2" fill={colors.surface} />
+              <View style={styles.center}>
+                <Svg
+                  width={160 * scale}
+                  height={160 * scale}
+                  viewBox="0 0 120 120"
+                  accessibilityElementsHidden
+                >
+                  <Circle cx="60" cy="60" r="56" fill="#CDBBFF" />
+                  <Path d="M78 30a32 32 0 1 0 12 52A26 26 0 1 1 78 30z" fill={colors.star} />
+                  <Circle cx="40" cy="38" r="3" fill={colors.surface} />
+                  <Circle cx="30" cy="62" r="2" fill={colors.surface} />
                 </Svg>
               </View>
               <Text style={[type.hero, styles.ink, styles.center]} accessibilityRole="header">
