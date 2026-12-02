@@ -13,6 +13,18 @@ export const colors = {
   shadow: '#D7E3F5',
 } as const;
 
+/** Fanoos the lantern: the mascot, logo, app icon and splash use only these. */
+export const brand = {
+  gold: '#FFC21A',
+  goldBand: '#F5B400',
+  goldDeep: '#E8A400',
+  ring: '#C98A00',
+  glass: '#FFF3C4',
+  glow: '#FFE27A',
+  cheek: '#FFB8CB',
+  eyeShine: '#FFFFFF',
+} as const;
+
 /** Section palette. Every tile uses ink text on a light fill (contrast ≥ 7:1). */
 export const sectionPalette: Record<SectionColor, { fill: string; deep: string }> = {
   sun: { fill: '#FFD84D', deep: '#E8B800' },
