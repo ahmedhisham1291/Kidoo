@@ -12,6 +12,9 @@ const PROJECT_ID = /^[a-z0-9]{1,32}$/;
 const DATASET = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
 /** Reads the config from public env values; returns null (use bundled content) when not set up yet. */
+/** Fanoos's own Sanity project. Public ids, safe in client code; the dataset is read-only without a token. */
+export const FANOOS_SANITY = { projectId: 'wlri1jjf', dataset: 'production' } as const;
+
 export function sanityConfigFrom(
   projectId: string | undefined,
   dataset: string | undefined,

@@ -1,0 +1,84 @@
+diff --git a/dist/actions/backup/archiveDir.js b/dist/actions/backup/archiveDir.js
+index 93d5c065b9b77fe9b54b3c15dfa6763f3950d1d6..937dac67e521039be8d9a537d689ee90b64b159a 100644
+--- a/dist/actions/backup/archiveDir.js
++++ b/dist/actions/backup/archiveDir.js
+@@ -1,6 +1,9 @@
+ import { createWriteStream } from 'node:fs';
+ import { createGzip } from 'node:zlib';
+ import { c as createTar } from 'tar';
++import { Readable as __Readable } from 'node:stream';
++/** tar 8 returns a web ReadableStream; the code below expects a Node stream. */
++const __nodeTar = (s)=>typeof s.pipe === 'function' ? s : __Readable.fromWeb(s);
+ import { backupDownloadDebug } from './backupDownloadDebug.js';
+ /**
+  * Creates a compressed tarball of the given directory and writes it to the specified file path
+@@ -25,11 +28,11 @@ import { backupDownloadDebug } from './backupDownloadDebug.js';
+             backupDownloadDebug('Gzip stream error: %s', err.message);
+             reject(err);
+         });
+-        const tarStream = createTar({
++        const tarStream = __nodeTar(createTar({
+             cwd: tmpOutDir
+         }, [
+             '.'
+-        ]);
++        ]));
+         tarStream.on('error', (err)=>{
+             backupDownloadDebug('Tar stream error: %s', err instanceof Error ? err.message : String(err));
+             reject(err);
+diff --git a/dist/actions/deploy/deployApp.js b/dist/actions/deploy/deployApp.js
+index 6f1fbc38fa1350e52db3c0e896ff255f2b3b3f6d..4f2e5a451379d292ffcfbf767922e20e9a9db824 100644
+--- a/dist/actions/deploy/deployApp.js
++++ b/dist/actions/deploy/deployApp.js
+@@ -9,6 +9,9 @@ import { confirm, spinner } from '@sanity/cli-core/ux';
+ import { resolveAppEntry } from '@sanity/workbench-cli/build';
+ import { createCoreApp, deployConfig, deployWorkbenchApp, fetchDeploySummaryDetails, formatDeploySummary, getApplicationUrl, getWorkbench, getWorkbenchUrl, readAppIcon, resolveInstallationId, resolveWorkbenchConfig, selectWorkbenchAppId, summarizeConfig, toWorkbenchPayload } from '@sanity/workbench-cli/deploy';
+ import { c as createTar } from 'tar';
++import { Readable as __Readable } from 'node:stream';
++/** tar 8 returns a web ReadableStream; the code below expects a Node stream. */
++const __nodeTar = (s)=>typeof s.pipe === 'function' ? s : __Readable.fromWeb(s);
+ import { createDeployment, updateUserApplication } from '../../services/userApplications.js';
+ import { getAppId } from '../../util/appId.js';
+ import { runStep } from '../../util/checks.js';
+@@ -558,11 +561,11 @@ export function deployApp(options) {
+     }
+ }
+ async function shipAppDeployment({ application, isAutoUpdating, manifest, sourceDir, version }) {
+-    const tarball = createTar({
++    const tarball = __nodeTar(createTar({
+         cwd: dirname(sourceDir)
+     }, [
+         basename(sourceDir)
+-    ]).pipe(createGzip());
++    ])).pipe(createGzip());
+     const spin = spinner('Deploying...').start();
+     try {
+         await createDeployment({
+diff --git a/dist/actions/deploy/deployStudio.js b/dist/actions/deploy/deployStudio.js
+index 5021b54c83dc2efeee1004aaf9a781f473a653f1..850b118c093495e3a0ab70ee7ebafcf56786e480 100644
+--- a/dist/actions/deploy/deployStudio.js
++++ b/dist/actions/deploy/deployStudio.js
+@@ -6,6 +6,9 @@ import { exitCodes } from '@sanity/cli-core';
+ import { spinner } from '@sanity/cli-core/ux';
+ import { createStudio, deployWorkbenchApp, fetchDeploySummaryDetails, formatDeploySummary, getApplicationUrl, getWorkbench, getWorkbenchUrl, readAppIcon, selectWorkbenchAppId, toWorkbenchPayload } from '@sanity/workbench-cli/deploy';
+ import { c as createTar } from 'tar';
++import { Readable as __Readable } from 'node:stream';
++/** tar 8 returns a web ReadableStream; the code below expects a Node stream. */
++const __nodeTar = (s)=>typeof s.pipe === 'function' ? s : __Readable.fromWeb(s);
+ import { createDeployment } from '../../services/userApplications.js';
+ import { getAppId } from '../../util/appId.js';
+ import { NO_ORGANIZATION_ID, NO_PROJECT_ID } from '../../util/errorMessages.js';
+@@ -368,11 +371,11 @@ async function shipStudioDeployment({ application, isAutoUpdating, isExternal, o
+     const { cliConfig, output, sourceDir } = options;
+     let tarball;
+     if (!isExternal) {
+-        tarball = createTar({
++        tarball = __nodeTar(createTar({
+             cwd: dirname(sourceDir)
+         }, [
+             basename(sourceDir)
+-        ]).pipe(createGzip());
++        ])).pipe(createGzip());
+     }
+     const spin = spinner(isExternal ? 'Registering studio' : 'Deploying to sanity.studio').start();
+     let location;

@@ -4,7 +4,7 @@ import { muxInput } from 'sanity-plugin-mux-input';
 import { schemaTypes } from './schemas/documents';
 
 // Public identifiers only (no secrets): set in .env as SANITY_STUDIO_PROJECT_ID / _DATASET.
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? 'fanoos-local';
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? 'wlri1jjf';
 const dataset = process.env.SANITY_STUDIO_DATASET ?? 'production';
 
 const structure: StructureResolver = (S) =>

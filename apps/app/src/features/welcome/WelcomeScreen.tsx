@@ -5,6 +5,8 @@ import { router } from 'expo-router';
 import { AGE_GROUPS, type AgeGroup } from '@fanoos/core';
 import type { MessageKey } from '@fanoos/i18n';
 import { colors, focus, radius, sectionPalette, space, touch } from '@fanoos/ui';
+import { LegalLinks } from '../../components/LegalLinks';
+import { Logo } from '../../components/Logo';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { useProfile } from '../../data/ProfileProvider';
 import { useLanguage } from '../../i18n/LanguageProvider';
@@ -74,7 +76,7 @@ export function WelcomeScreen() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.content}>
           <View style={styles.header}>
-            <Text style={[type.hero, styles.brand]}>fanoos</Text>
+            <Logo />
             <LanguageSwitch />
           </View>
           <View style={styles.intro}>
@@ -92,6 +94,7 @@ export function WelcomeScreen() {
               onPress={() => choose(group)}
             />
           ))}
+          <LegalLinks />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -103,7 +106,6 @@ const styles = StyleSheet.create({
   scroll: { alignItems: 'center', padding: space.xl },
   content: { width: '100%', maxWidth: 640, gap: space.lg },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  brand: { color: colors.primary, fontFamily: 'Baloo2_800ExtraBold' },
   intro: { gap: space.sm, marginBottom: space.sm },
   ink: { color: colors.ink },
   muted: { color: colors.inkSoft },
