@@ -1,0 +1,25 @@
+.target {
+  color: #2f5bea;
+}
+.choice {
+  width: clamp(120px, 26vmin, 220px);
+  aspect-ratio: 1;
+  padding: 6%;
+  transition: transform 0.15s;
+}
+.choice:active {
+  transform: scale(0.95);
+}
+.choice:disabled {
+  cursor: default;
+}
+.picture,
+.picture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.right {
+  box-shadow: 0 0 0 10px #5fcb72;
+  transform: scale(1.06);
+}
