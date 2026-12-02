@@ -10,6 +10,7 @@ import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { Tile } from '../../components/Tile';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { useSections } from '../../data/ContentProvider';
+import { useProgress } from '../../data/ProgressProvider';
 import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from './grid';
 
 // Until child profiles exist (Phase 1), show the youngest group's sections.
@@ -22,6 +23,7 @@ export function HomeScreen() {
   // The brand wordmark and digits always use the Latin face.
   const latin = typeFor('en', scale);
   const all = useSections();
+  const { totalStars } = useProgress();
   const sections = useMemo(() => sectionsForChild(all, AGE_GROUP), [all]);
   const contentWidth = Math.min(width, MAX_CONTENT_WIDTH * scale) - H_PADDING * scale * 2;
   const columns = columnsForWidth(width);
@@ -37,7 +39,10 @@ export function HomeScreen() {
             </Text>
             <View style={styles.headerEnd}>
               <LanguageSwitch />
-              <View style={styles.stars} accessibilityLabel={`${t('home.starsLabel')}: 0`}>
+              <View
+                style={styles.stars}
+                accessibilityLabel={`${t('home.starsLabel')}: ${totalStars}`}
+              >
                 <Svg
                   width={20 * scale}
                   height={20 * scale}
@@ -49,7 +54,7 @@ export function HomeScreen() {
                     fill={colors.star}
                   />
                 </Svg>
-                <Text style={[latin.label, styles.starsText]}>0</Text>
+                <Text style={[latin.label, styles.starsText]}>{totalStars}</Text>
               </View>
             </View>
           </View>

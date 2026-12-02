@@ -35,7 +35,16 @@ const messages = {
   'a11y.videoPlayer': { ar: 'مشغّل الفيديو', en: 'Video player' },
   'lesson.video': { ar: 'فيديو', en: 'Video' },
   'lesson.game': { ar: 'لعبة', en: 'Game' },
-  'lesson.gameSoon': { ar: 'اللعبة قادمة قريبًا!', en: 'This game is coming soon!' },
+  'game.loading': { ar: 'جارٍ تحضير اللعبة…', en: 'Getting the game ready…' },
+  'game.loadError': {
+    ar: 'تعذّر تحميل اللعبة. حاول لاحقًا.',
+    en: "We couldn't load this game. Please try again later.",
+  },
+  'game.unavailableAppleTv': {
+    ar: 'الألعاب غير متاحة على Apple TV بعد. جرّبها على الهاتف أو الموقع.',
+    en: 'Games are not on Apple TV yet. Try them on a phone, tablet or the website.',
+  },
+  'a11y.game': { ar: 'اللعبة', en: 'Game' },
   'lesson.notFound': { ar: 'لم نجد هذا الدرس.', en: "We couldn't find that lesson." },
   'common.back': { ar: 'رجوع', en: 'Back' },
   /** Label of the switch button: always written in the language it switches TO. */
