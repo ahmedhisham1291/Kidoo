@@ -6,6 +6,8 @@ import Svg, { Path } from 'react-native-svg';
 import { sectionsForChild } from '@fanoos/core';
 import { localized } from '@fanoos/i18n';
 import { colors, radius, space, typeFor } from '@fanoos/ui';
+import { decorative } from '../../styles/decorative';
+import { Logo } from '../../components/Logo';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { ParentsButton } from '../../components/ParentsButton';
 import { Tile } from '../../components/Tile';
@@ -45,9 +47,7 @@ export function HomeScreen() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={[styles.content, { width: contentWidth }]}>
           <View style={styles.header}>
-            <Text style={[latin.hero, styles.wordmark]} accessibilityRole="header">
-              fanoos
-            </Text>
+            <Logo />
             <View style={styles.headerEnd}>
               <ParentsButton />
               <LanguageSwitch />
@@ -55,12 +55,7 @@ export function HomeScreen() {
                 style={styles.stars}
                 accessibilityLabel={`${t('home.starsLabel')}: ${totalStars}`}
               >
-                <Svg
-                  width={20 * scale}
-                  height={20 * scale}
-                  viewBox="0 0 24 24"
-                  accessibilityElementsHidden
-                >
+                <Svg width={20 * scale} height={20 * scale} viewBox="0 0 24 24" {...decorative}>
                   <Path
                     d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"
                     fill={colors.star}
@@ -98,9 +93,14 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.ground },
   scroll: { alignItems: 'center', paddingVertical: space.xl },
   content: { gap: space.xl },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  headerEnd: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  wordmark: { color: colors.primary },
+  header: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    rowGap: space.md,
+  },
+  headerEnd: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
   stars: {
     flexDirection: 'row',
     alignItems: 'center',

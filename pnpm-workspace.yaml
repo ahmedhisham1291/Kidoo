@@ -54,3 +54,6 @@ overrides:
 
 patchedDependencies:
   '@vercel/frameworks@3.29.0': patches/@vercel__frameworks@3.29.0.patch
+  # tar 8 (above) returns a web ReadableStream; @sanity/cli deploy/backup expect a Node stream.
+  # The patch wraps it with Readable.fromWeb (studio deploy, app deploy, backup archive).
+  '@sanity/cli@8.35.0': patches/@sanity__cli@8.35.0.patch

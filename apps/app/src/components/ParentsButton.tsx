@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { colors, focus, radius, space, touch } from '@fanoos/ui';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { decorative } from '../styles/decorative';
 import { noFocusOutline } from '../styles/noFocusOutline';
 
 /** Opens the parent area (behind the adult check). Shows a small lock so children know it's not for them. */
@@ -26,7 +27,7 @@ export function ParentsButton() {
         pressed && styles.pressed,
       ]}
     >
-      <Svg width={18 * scale} height={18 * scale} viewBox="0 0 24 24" accessibilityElementsHidden>
+      <Svg width={18 * scale} height={18 * scale} viewBox="0 0 24 24" {...decorative}>
         <Rect x="4" y="10" width="16" height="11" rx="3" fill={colors.inkSoft} />
         <Path d="M8 10V7a4 4 0 0 1 8 0v3" stroke={colors.inkSoft} strokeWidth="2.5" fill="none" />
       </Svg>

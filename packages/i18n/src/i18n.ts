@@ -25,6 +25,7 @@ export function localized(text: LocalizedText, language: Language): string {
 }
 
 const messages = {
+  'brand.name': { ar: 'فانوس', en: 'fanoos' },
   'home.title': { ar: 'ماذا سنتعلّم اليوم؟', en: 'What shall we learn today?' },
   'home.starsLabel': { ar: 'نجومي', en: 'My stars' },
   'welcome.step': { ar: 'للوالدين', en: 'For parents' },
@@ -75,6 +76,8 @@ const messages = {
     en: 'You learned a lot today. See you tomorrow!',
   },
   'timeUp.extra': { ar: '١٥ دقيقة إضافية', en: '15 more minutes' },
+  'legal.privacy': { ar: 'سياسة الخصوصية', en: 'Privacy policy' },
+  'legal.terms': { ar: 'شروط الاستخدام', en: 'Terms of use' },
   'common.back': { ar: 'رجوع', en: 'Back' },
   /** Label of the switch button: always written in the language it switches TO. */
   'language.switch': { ar: 'English', en: 'العربية' },

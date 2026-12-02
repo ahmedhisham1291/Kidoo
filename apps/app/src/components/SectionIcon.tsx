@@ -1,6 +1,7 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import type { SectionKind } from '@fanoos/core';
 import { colors } from '@fanoos/ui';
+import { decorative } from '../styles/decorative';
 
 interface Props {
   readonly kind: SectionKind;
@@ -17,7 +18,7 @@ export function SectionIcon({ kind, size = 36 }: Props) {
     strokeLinejoin: 'round',
   } as const;
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden>
+    <Svg width={size} height={size} viewBox="0 0 24 24" {...decorative}>
       {kind === 'letters' && (
         <>
           <Path d="M4 19 8.5 6h1L14 19M5.6 15h7.3" {...stroke} />

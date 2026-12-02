@@ -6,6 +6,7 @@ import { LANGUAGES, type Language, type MessageKey } from '@fanoos/i18n';
 import { colors, space } from '@fanoos/ui';
 import { BigButton } from '../../components/BigButton';
 import { ChoiceChips } from '../../components/ChoiceChips';
+import { LegalLinks } from '../../components/LegalLinks';
 import { useProfile } from '../../data/ProfileProvider';
 import { useScreenTime } from '../../data/ScreenTimeProvider';
 import { useLanguage } from '../../i18n/LanguageProvider';
@@ -64,6 +65,7 @@ export function ParentsScreen() {
               <Text style={[type.body, styles.soft]}>
                 {t('parents.usedToday')}: {Math.floor(usedSeconds / 60)} {minutes}
               </Text>
+              <LegalLinks />
             </>
           )}
           <BigButton label={t('common.back')} onPress={goBackOrHome} />
