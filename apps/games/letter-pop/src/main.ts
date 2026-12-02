@@ -1,5 +1,5 @@
-import { starsForAttempt, type AgeGroup } from '@kidoo/core';
-import { createGameClient } from '@kidoo/game-sdk';
+import { starsForAttempt, type AgeGroup } from '@fanoos/core';
+import { createGameClient } from '@fanoos/game-sdk';
 import {
   ARABIC_LETTERS,
   ENGLISH_LETTERS,

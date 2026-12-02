@@ -1,5 +1,5 @@
-import type { AgeGroup, GameRef } from '@kidoo/core';
-import type { Language } from '@kidoo/i18n';
+import type { AgeGroup, GameRef } from '@fanoos/core';
+import type { Language } from '@fanoos/i18n';
 
 export interface GamePlayerProps {
   readonly game: GameRef;

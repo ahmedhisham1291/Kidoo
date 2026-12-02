@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AGE_GROUPS, SECTION_COLORS, SECTION_KINDS } from '@kidoo/core';
+import { AGE_GROUPS, SECTION_COLORS, SECTION_KINDS } from '@fanoos/core';
 import { ageGroupOptions, colorOptions, kindOptions } from './options';
 
 describe('Studio options stay in sync with the apps', () => {

@@ -4,12 +4,12 @@ import { muxInput } from 'sanity-plugin-mux-input';
 import { schemaTypes } from './schemas/documents';
 
 // Public identifiers only (no secrets): set in .env as SANITY_STUDIO_PROJECT_ID / _DATASET.
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? 'kidoo-local';
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? 'fanoos-local';
 const dataset = process.env.SANITY_STUDIO_DATASET ?? 'production';
 
 const structure: StructureResolver = (S) =>
   S.list()
-    .title('Kidoo')
+    .title('Fanoos')
     .items([
       S.documentTypeListItem('section').title('Home sections'),
       S.documentTypeListItem('lesson').title('Lessons'),
@@ -17,8 +17,8 @@ const structure: StructureResolver = (S) =>
     ]);
 
 export default defineConfig({
-  name: 'kidoo',
-  title: 'Kidoo Admin',
+  name: 'fanoos',
+  title: 'Fanoos Admin',
   projectId,
   dataset,
   plugins: [

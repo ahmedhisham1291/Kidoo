@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { isAgeGroup, type AgeGroup } from '@kidoo/core';
+import { isAgeGroup, type AgeGroup } from '@fanoos/core';
 
-const STORAGE_KEY = 'kidoo.profile.ageGroup.v1';
+const STORAGE_KEY = 'fanoos.profile.ageGroup.v1';
 
 interface ProfileValue {
   /** null until a parent has chosen; the app then shows the welcome screen. */

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AGE_GROUPS, CONTENT_KEY_PATTERN, type Lesson } from '@kidoo/core';
+import { AGE_GROUPS, CONTENT_KEY_PATTERN, type Lesson } from '@fanoos/core';
 import { parseList, type ParsedList } from './list';
 
 const key = z.string().regex(CONTENT_KEY_PATTERN);

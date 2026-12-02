@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Lesson, Section } from '@kidoo/core';
-import { fetchLessons, fetchSections, sanityConfigFrom, type SanityConfig } from '@kidoo/data';
-import { parseLessons, parseSections } from '@kidoo/schemas';
+import type { Lesson, Section } from '@fanoos/core';
+import { fetchLessons, fetchSections, sanityConfigFrom, type SanityConfig } from '@fanoos/data';
+import { parseLessons, parseSections } from '@fanoos/schemas';
 import { bundledSections } from './sections';
 
 // Public, read-only ids baked in at build time (EXPO_PUBLIC_*). No secrets ever reach the app.
@@ -66,13 +66,13 @@ const noLessons: readonly Lesson[] = [];
 /** Content from the admin panel, shared by every screen on phone, web and TV. */
 export function ContentProvider({ children }: { readonly children: ReactNode }) {
   const sections = useCachedList(
-    'kidoo.content.sections.v1',
+    'fanoos.content.sections.v1',
     bundledSections,
     parseSectionList,
     loadSections,
   );
   const lessons = useCachedList(
-    'kidoo.content.lessons.v1',
+    'fanoos.content.lessons.v1',
     noLessons,
     parseLessonList,
     loadLessons,

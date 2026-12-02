@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { AGE_GROUPS } from '@kidoo/core';
-import { LANGUAGES } from '@kidoo/i18n';
+import { AGE_GROUPS } from '@fanoos/core';
+import { LANGUAGES } from '@fanoos/i18n';
 
 /**
  * The only conversation allowed between a game and the app. Games run sandboxed (iframe or
@@ -11,7 +11,7 @@ export const PROTOCOL_VERSION = 1;
 const MAX_MESSAGE_CHARS = 2_000;
 
 export const hostMessageSchema = z.object({
-  type: z.literal('kidoo:init'),
+  type: z.literal('fanoos:init'),
   protocol: z.literal(PROTOCOL_VERSION),
   language: z.enum(LANGUAGES),
   ageGroup: z.enum(AGE_GROUPS),
@@ -19,15 +19,15 @@ export const hostMessageSchema = z.object({
 export type HostMessage = z.infer<typeof hostMessageSchema>;
 
 export const gameMessageSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('kidoo:ready'), protocol: z.literal(PROTOCOL_VERSION) }),
+  z.object({ type: z.literal('fanoos:ready'), protocol: z.literal(PROTOCOL_VERSION) }),
   z
     .object({
-      type: z.literal('kidoo:complete'),
+      type: z.literal('fanoos:complete'),
       correct: z.number().int().min(0).max(1_000),
       total: z.number().int().min(1).max(1_000),
     })
     .refine((m) => m.correct <= m.total, 'correct cannot exceed total'),
-  z.object({ type: z.literal('kidoo:exit') }),
+  z.object({ type: z.literal('fanoos:exit') }),
 ]);
 export type GameMessage = z.infer<typeof gameMessageSchema>;
 

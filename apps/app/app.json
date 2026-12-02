@@ -1,8 +1,11 @@
 {
   "expo": {
-    "name": "Kidoo",
-    "slug": "kidoo",
-    "scheme": "kidoo",
+    "name": "Fanoos",
+    "slug": "fanoos",
+    "scheme": "fanoos",
+    "locales": {
+      "ar": "./locales/ar.json"
+    },
     "version": "0.1.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -10,10 +13,10 @@
     "backgroundColor": "#F3F8FF",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.kidoo"
+      "bundleIdentifier": "app.fanoos"
     },
     "android": {
-      "package": "app.kidoo",
+      "package": "app.fanoos",
       "adaptiveIcon": {
         "backgroundColor": "#F3F8FF",
         "foregroundImage": "./assets/android-icon-foreground.png",

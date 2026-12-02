@@ -1,4 +1,4 @@
-import type { Direction, Language } from '@kidoo/i18n';
+import type { Direction, Language } from '@fanoos/i18n';
 
 /** Sets <html lang dir> so browsers, screen readers and search engines read the right language. */
 export function applyDocumentLanguage(language: Language, direction: Direction): void {

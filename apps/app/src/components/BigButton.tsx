@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, focus, radius, space, touch } from '@kidoo/ui';
+import { colors, focus, radius, space, touch } from '@fanoos/ui';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { noFocusOutline } from '../styles/noFocusOutline';
 

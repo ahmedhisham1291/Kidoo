@@ -11,11 +11,11 @@ import {
   type Direction,
   type Language,
   type MessageKey,
-} from '@kidoo/i18n';
-import { typeFor, uiScaleForWidth } from '@kidoo/ui';
+} from '@fanoos/i18n';
+import { typeFor, uiScaleForWidth } from '@fanoos/ui';
 import { applyDocumentLanguage } from './documentLanguage';
 
-const STORAGE_KEY = 'kidoo.language';
+const STORAGE_KEY = 'fanoos.language';
 
 interface LanguageContextValue {
   readonly language: Language;

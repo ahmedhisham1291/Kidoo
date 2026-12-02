@@ -10,7 +10,7 @@ import {
   BalooBhaijaan2_700Bold,
   BalooBhaijaan2_800ExtraBold,
 } from '@expo-google-fonts/baloo-bhaijaan-2';
-import { colors } from '@kidoo/ui';
+import { colors } from '@fanoos/ui';
 import { ContentProvider } from '../src/data/ContentProvider';
 import { ProfileProvider } from '../src/data/ProfileProvider';
 import { ProgressProvider } from '../src/data/ProgressProvider';

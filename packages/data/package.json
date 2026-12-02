@@ -1,5 +1,5 @@
 {
-  "name": "@kidoo/data",
+  "name": "@fanoos/data",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@kidoo/core": "workspace:*",
-    "@kidoo/schemas": "workspace:*"
+    "@fanoos/core": "workspace:*",
+    "@fanoos/schemas": "workspace:*"
   },
   "devDependencies": {
     "eslint": "catalog:",

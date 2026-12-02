@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SECTION_COLORS } from '@kidoo/core';
+import { SECTION_COLORS } from '@fanoos/core';
 import { colors, sectionPalette, typeFor, uiScaleForWidth } from './tokens';
 
 /** WCAG relative luminance contrast ratio between two #RRGGBB colours. */

@@ -1,4 +1,4 @@
-import type { AgeGroup } from '@kidoo/core';
+import type { AgeGroup } from '@fanoos/core';
 
 export const ARABIC_LETTERS = [...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'];
 export const ENGLISH_LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];

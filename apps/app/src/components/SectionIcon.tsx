@@ -1,6 +1,6 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import type { SectionKind } from '@kidoo/core';
-import { colors } from '@kidoo/ui';
+import type { SectionKind } from '@fanoos/core';
+import { colors } from '@fanoos/ui';
 
 interface Props {
   readonly kind: SectionKind;

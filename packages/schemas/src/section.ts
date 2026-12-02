@@ -6,7 +6,7 @@ import {
   SECTION_COLORS,
   SECTION_KINDS,
   type Section,
-} from '@kidoo/core';
+} from '@fanoos/core';
 
 const text = z.string().trim().min(1).max(60);
 

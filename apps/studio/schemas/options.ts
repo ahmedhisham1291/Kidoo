@@ -5,9 +5,9 @@ import {
   type AgeGroup,
   type SectionColor,
   type SectionKind,
-} from '@kidoo/core';
+} from '@fanoos/core';
 
-/** Admin-facing labels. Values come from @kidoo/core, so the Studio and the apps never disagree. */
+/** Admin-facing labels. Values come from @fanoos/core, so the Studio and the apps never disagree. */
 const kindLabels: Record<SectionKind, string> = {
   letters: 'Letters',
   words: 'Words',

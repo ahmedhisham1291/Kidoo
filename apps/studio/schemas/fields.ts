@@ -1,5 +1,5 @@
 import { defineField } from 'sanity';
-import { CONTENT_KEY_PATTERN } from '@kidoo/core';
+import { CONTENT_KEY_PATTERN } from '@fanoos/core';
 import { ageGroupOptions } from './options';
 
 /** Title in both languages; the apps show the one matching the child's language. */

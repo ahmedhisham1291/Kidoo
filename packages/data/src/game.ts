@@ -1,4 +1,4 @@
-import type { GameRef } from '@kidoo/core';
+import type { GameRef } from '@fanoos/core';
 import { ContentError, type Fetch } from './sanity';
 
 /** Games are one small HTML file; anything bigger is refused. */
