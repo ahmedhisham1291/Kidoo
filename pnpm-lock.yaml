@@ -40,6 +40,9 @@ overrides:
   ws: ^8.23.0
 
 patchedDependencies:
+  '@sanity/cli@8.35.0':
+    hash: 427a4bff19f695738b93cf2ae2b8a3a59d91a2db63506bb98769ed420569430b
+    path: patches/@sanity__cli@8.35.0.patch
   '@vercel/frameworks@3.29.0':
     hash: 6d9cbf2255c560d2227f6284a44996e7c105dab0c233bc06ab3e10d10cc7fb73
     path: patches/@vercel__frameworks@3.29.0.patch
@@ -10095,7 +10098,7 @@ snapshots:
       - jiti
       - vite
 
-  '@sanity/cli@8.35.0(c2c8ec8b596c9d86d964b8a84361d627)':
+  '@sanity/cli@8.35.0(patch_hash=427a4bff19f695738b93cf2ae2b8a3a59d91a2db63506bb98769ed420569430b)(c2c8ec8b596c9d86d964b8a84361d627)':
     dependencies:
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
@@ -14314,7 +14317,7 @@ snapshots:
       '@sanity/access-ui': 6.25.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.7.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(vitest@5.1.2(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@sanity/asset-utils': 2.3.0
       '@sanity/bifur-client': 3.0.1
-      '@sanity/cli': 8.35.0(c2c8ec8b596c9d86d964b8a84361d627)
+      '@sanity/cli': 8.35.0(patch_hash=427a4bff19f695738b93cf2ae2b8a3a59d91a2db63506bb98769ed420569430b)(c2c8ec8b596c9d86d964b8a84361d627)
       '@sanity/client': 8.17.0(vitest@5.1.2(@types/node@26.6.10)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@sanity/color': 3.0.9
       '@sanity/comlink': 4.0.3
