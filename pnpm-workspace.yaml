@@ -17,4 +17,9 @@ catalog:
   turbo: ^2.5.0
   typescript: ^5.8.0
   typescript-eslint: ^8.30.0
-  vitest: ^3.2.0
+  vitest: ^4.0.0
+
+# Security overrides (remove once upstream ranges include the fix).
+overrides:
+  # GHSA-85c8-ppgw-ccpr, GHSA-5gmw-xhrv-c9v3: prototype pollution to RCE, fixed in 2.1.2
+  tinypool: ^2.1.2
