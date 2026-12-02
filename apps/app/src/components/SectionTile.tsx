@@ -1,6 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Section } from '@kidoo/core';
-import { colors, radius, sectionPalette, space, touch, type } from '@kidoo/ui';
+import { localized } from '@kidoo/i18n';
+import { colors, radius, sectionPalette, space, touch } from '@kidoo/ui';
+import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionIcon } from './SectionIcon';
 
 interface Props {
@@ -14,13 +16,14 @@ const LIFT = 6;
 /** A big, friendly button with a soft "3D" edge that sinks when pressed, so taps feel physical. */
 export function SectionTile({ section, width, onPress }: Props) {
   const palette = sectionPalette[section.color];
-  const title = section.title.en;
+  const { language, t, type } = useLanguage();
+  const title = localized(section.title, language);
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={title}
-      accessibilityHint="Opens this section"
+      accessibilityHint={t('a11y.opensSection')}
       style={{ width, alignSelf: 'stretch' }}
     >
       {({ pressed }) => (
@@ -38,7 +41,7 @@ export function SectionTile({ section, width, onPress }: Props) {
           <View style={styles.iconBubble}>
             <SectionIcon kind={section.kind} />
           </View>
-          <Text style={styles.title} numberOfLines={2}>
+          <Text style={[type.tile, styles.title]} numberOfLines={2}>
             {title}
           </Text>
         </View>
@@ -63,5 +66,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { ...type.tile, color: colors.ink, marginTop: space.md },
+  title: { color: colors.ink, marginTop: space.md, textAlign: 'auto' },
 });

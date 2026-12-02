@@ -12,7 +12,8 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 - `packages/data` – vendor adapters behind interfaces from core
 - `packages/schemas` – Zod validation for all external data (CMS sections today)
 - `packages/ui` – design tokens (colours, type, spacing, touch sizes); contrast is unit-tested
-- `packages/i18n`, `packages/game-sdk` _(later)_
+- `packages/i18n` – Arabic/English strings, direction helpers; Arabic is the default
+- `packages/game-sdk` _(later)_
 - `supabase/` – migrations, RLS policies, Edge Functions
 
 Dependencies point inward only: presentation → use cases → domain.
@@ -37,6 +38,7 @@ Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use
 ## Product rules
 
 - Home-screen sections are data, never hard-coded: admins create, order, colour, age-target and hide them in the CMS. The app renders whatever validated list it receives (`parseSections` → `sectionsForChild`).
+- Every user-facing string goes through `t()` from `useLanguage()` with both `ar` and `en`; CMS text uses `localized()`. Layout must work right-to-left (use `start`/`end`, not `left`/`right`).
 - Kid-friendly UI: icon on every tile, touch targets ≥ 64 px, ink text ≥ 7:1 contrast, colours only from tokens.
 
 ## Workflow

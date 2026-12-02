@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SECTION_COLORS } from '@kidoo/core';
-import { colors, sectionPalette } from './tokens';
+import { colors, sectionPalette, typeFor } from './tokens';
 
 /** WCAG relative luminance contrast ratio between two #RRGGBB colours. */
 function contrast(a: string, b: string): number {
@@ -26,5 +26,13 @@ describe('design tokens', () => {
 
   it('white on primary buttons meets WCAG AA (4.5:1)', () => {
     expect(contrast(colors.onPrimary, colors.primary)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('uses the Arabic font family and taller lines for Arabic', () => {
+    const ar = typeFor('ar').body;
+    const en = typeFor('en').body;
+    expect(ar.fontFamily).toMatch(/^BalooBhaijaan2_/);
+    expect(en.fontFamily).toMatch(/^Nunito_/);
+    expect(ar.lineHeight).toBeGreaterThan(en.lineHeight);
   });
 });
