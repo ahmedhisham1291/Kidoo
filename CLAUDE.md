@@ -5,7 +5,7 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 
 ## Layout
 
-- `apps/app` – Expo app for iOS, Android, web and TV (Android TV, Apple TV via `react-native-tvos`; Samsung/LG use the web build). Run: `pnpm --filter @kidoo/app web`; TV builds: `EXPO_TV=1` (see `eas.json` tv profiles)
+- `apps/app` – Expo app for iOS, Android, web and TV (Android TV, Apple TV via `react-native-tvos`; Samsung/LG use the web build). Run: `pnpm --filter @kidoo/app web`; web hosting config (rewrites, security headers): `apps/app/vercel.json`; TV builds: `EXPO_TV=1` (see `eas.json` tv profiles)
 - `apps/studio` – the single admin panel (Sanity Studio) for app, web and TV: sections, lessons (Mux video uploaded once), games. Option lists come from `@kidoo/core`. Setup: `apps/studio/README.md`
 - `apps/games/*` – HTML5 games, each built once into one self-contained `index.html` with a SHA-384 hash; rules and publishing: `apps/games/README.md`
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
@@ -13,6 +13,7 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 - `packages/schemas` – Zod validation for all external data (CMS sections today)
 - `packages/ui` – design tokens (colours, type, spacing, touch sizes); contrast is unit-tested
 - `packages/i18n` – Arabic/English strings, direction helpers; Arabic is the default
+- Games in the app: downloaded, SHA-384-verified (`loadVerifiedGame`), then run in a scripts-only sandboxed iframe (web) or locked-down WebView (iOS/Android/Android TV); Apple TV shows a notice (no WebView)
 - `packages/game-sdk` – the only game ↔ app protocol (`ready`, `complete`, `exit`, host `init`), Zod-validated on both sides
 - `supabase/` – migrations, RLS policies, Edge Functions
 
