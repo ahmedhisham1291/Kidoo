@@ -10,7 +10,7 @@ const sha384: Sha384Base64 = async (text) => {
 const integrity = `sha384-${await sha384(html)}`;
 const game = {
   id: 'letter-pop',
-  bundleUrl: 'https://games.kidoo.app/letter-pop/1.0.0/index.html',
+  bundleUrl: 'https://games.fanoos.app/letter-pop/1.0.0/index.html',
   version: '1.0.0',
   integrity,
 };

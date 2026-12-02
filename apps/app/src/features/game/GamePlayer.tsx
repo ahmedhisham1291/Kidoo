@@ -1,8 +1,8 @@
 import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { PROTOCOL_VERSION, parseGameMessage, type HostMessage } from '@kidoo/game-sdk';
-import { colors, radius } from '@kidoo/ui';
+import { PROTOCOL_VERSION, parseGameMessage, type HostMessage } from '@fanoos/game-sdk';
+import { colors, radius } from '@fanoos/ui';
 import type { GamePlayerProps } from './types';
 import { GameStatus } from './GameStatus';
 import { useVerifiedGame } from './useVerifiedGame';
@@ -27,7 +27,7 @@ export function GamePlayer({
   // as a 'message' event exactly like the web iframe receives.
   const initScript = useMemo(() => {
     const init: HostMessage = {
-      type: 'kidoo:init',
+      type: 'fanoos:init',
       protocol: PROTOCOL_VERSION,
       language,
       ageGroup,
@@ -39,7 +39,7 @@ export function GamePlayer({
     (event: WebViewMessageEvent) => {
       const message = parseGameMessage(event.nativeEvent.data);
       if (!message) return;
-      if (message.type === 'kidoo:complete') {
+      if (message.type === 'fanoos:complete') {
         onComplete(message.correct, message.total);
       } else {
         onExit();

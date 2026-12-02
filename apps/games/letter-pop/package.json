@@ -1,5 +1,5 @@
 {
-  "name": "@kidoo/game-letter-pop",
+  "name": "@fanoos/game-letter-pop",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -10,8 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@kidoo/core": "workspace:*",
-    "@kidoo/game-sdk": "workspace:*"
+    "@fanoos/core": "workspace:*",
+    "@fanoos/game-sdk": "workspace:*"
   },
   "devDependencies": {
     "esbuild": "^0.28.0",

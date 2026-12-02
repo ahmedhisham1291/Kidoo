@@ -1,4 +1,4 @@
-import type { LocalizedText } from '@kidoo/core';
+import type { LocalizedText } from '@fanoos/core';
 
 export const LANGUAGES = ['ar', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];

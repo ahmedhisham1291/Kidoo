@@ -1,5 +1,5 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, space } from '@kidoo/ui';
+import { colors, radius, space } from '@fanoos/ui';
 import { useLanguage } from '../../i18n/LanguageProvider';
 
 /** Loading spinner or a friendly error while the game is fetched and verified. */

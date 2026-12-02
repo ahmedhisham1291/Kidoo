@@ -1,5 +1,5 @@
-import type { Lesson, Section } from '@kidoo/core';
-import { parseLessons, parseSections } from '@kidoo/schemas';
+import type { Lesson, Section } from '@fanoos/core';
+import { parseLessons, parseSections } from '@fanoos/schemas';
 
 /** Public, read-only identifiers of the Sanity project. Never a token: apps read published content only. */
 export interface SanityConfig {

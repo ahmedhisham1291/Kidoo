@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
-import { colors, focus, radius, space, touch, typeFor } from '@kidoo/ui';
+import { colors, focus, radius, space, touch, typeFor } from '@fanoos/ui';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { noFocusOutline } from '../styles/noFocusOutline';
 

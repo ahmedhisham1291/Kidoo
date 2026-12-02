@@ -1,5 +1,5 @@
 {
-  "name": "@kidoo/game-sdk",
+  "name": "@fanoos/game-sdk",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@kidoo/core": "workspace:*",
-    "@kidoo/i18n": "workspace:*",
+    "@fanoos/core": "workspace:*",
+    "@fanoos/i18n": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

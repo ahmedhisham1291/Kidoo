@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { PROTOCOL_VERSION, parseGameMessage, type HostMessage } from '@kidoo/game-sdk';
-import { colors, radius } from '@kidoo/ui';
+import { PROTOCOL_VERSION, parseGameMessage, type HostMessage } from '@fanoos/game-sdk';
+import { colors, radius } from '@fanoos/ui';
 import type { GamePlayerProps } from './types';
 import { GameStatus } from './GameStatus';
 import { useVerifiedGame } from './useVerifiedGame';
@@ -28,9 +28,9 @@ export function GamePlayer({
       if (!target || event.source !== target) return; // only our game may talk to us
       const message = parseGameMessage(event.data);
       if (!message) return;
-      if (message.type === 'kidoo:ready') {
+      if (message.type === 'fanoos:ready') {
         const init: HostMessage = {
-          type: 'kidoo:init',
+          type: 'fanoos:init',
           protocol: PROTOCOL_VERSION,
           language,
           ageGroup,
@@ -38,7 +38,7 @@ export function GamePlayer({
         // Reviewed: the sandboxed iframe has an opaque origin, so '*' is the only valid target.
         target.postMessage(init, '*'); // nosemgrep: javascript.browser.security.wildcard-postmessage-configuration.wildcard-postmessage-configuration
         frame.current?.focus(); // let the TV remote / keyboard reach the game
-      } else if (message.type === 'kidoo:complete') {
+      } else if (message.type === 'fanoos:complete') {
         onComplete(message.correct, message.total);
       } else {
         onExit();

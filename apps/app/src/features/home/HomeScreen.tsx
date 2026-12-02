@@ -3,9 +3,9 @@ import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-n
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Redirect, router } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
-import { sectionsForChild } from '@kidoo/core';
-import { localized } from '@kidoo/i18n';
-import { colors, radius, space, typeFor } from '@kidoo/ui';
+import { sectionsForChild } from '@fanoos/core';
+import { localized } from '@fanoos/i18n';
+import { colors, radius, space, typeFor } from '@fanoos/ui';
 import { AgeChip } from '../../components/AgeChip';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { Tile } from '../../components/Tile';
@@ -42,7 +42,7 @@ export function HomeScreen() {
         <View style={[styles.content, { width: contentWidth }]}>
           <View style={styles.header}>
             <Text style={[latin.hero, styles.wordmark]} accessibilityRole="header">
-              kidoo
+              fanoos
             </Text>
             <View style={styles.headerEnd}>
               <AgeChip label={ageGroup} hint={t('a11y.changeAge')} />

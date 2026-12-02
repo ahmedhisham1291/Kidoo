@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { SectionColor, SectionKind } from '@kidoo/core';
-import { colors, focus, radius, sectionPalette, space, touch } from '@kidoo/ui';
+import type { SectionColor, SectionKind } from '@fanoos/core';
+import { colors, focus, radius, sectionPalette, space, touch } from '@fanoos/ui';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionIcon } from './SectionIcon';
 import { noFocusOutline } from '../styles/noFocusOutline';

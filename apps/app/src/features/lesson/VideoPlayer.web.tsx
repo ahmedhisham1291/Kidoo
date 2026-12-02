@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Hls from 'hls.js';
-import { muxPosterUrl, muxStreamUrl } from '@kidoo/data';
-import { colors, radius } from '@kidoo/ui';
+import { muxPosterUrl, muxStreamUrl } from '@fanoos/data';
+import { colors, radius } from '@fanoos/ui';
 
 interface Props {
   readonly playbackId: string;

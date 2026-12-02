@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
-import { muxStreamUrl } from '@kidoo/data';
-import { colors, radius } from '@kidoo/ui';
+import { muxStreamUrl } from '@fanoos/data';
+import { colors, radius } from '@fanoos/ui';
 
 interface Props {
   readonly playbackId: string;

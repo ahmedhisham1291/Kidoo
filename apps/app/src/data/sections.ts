@@ -1,5 +1,5 @@
-import type { Section } from '@kidoo/core';
-import { parseSections } from '@kidoo/schemas';
+import type { Section } from '@fanoos/core';
+import { parseSections } from '@fanoos/schemas';
 
 /**
  * Starter content bundled in the app, used until the admin panel's content has loaded once

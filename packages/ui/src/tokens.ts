@@ -1,6 +1,6 @@
-import type { SectionColor } from '@kidoo/core';
+import type { SectionColor } from '@fanoos/core';
 
-/** Kidoo design tokens: the single source for colours, type, spacing and shape on every platform. */
+/** Fanoos design tokens: the single source for colours, type, spacing and shape on every platform. */
 export const colors = {
   ground: '#F3F8FF',
   surface: '#FFFFFF',

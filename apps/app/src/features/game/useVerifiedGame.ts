@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { GameRef } from '@kidoo/core';
-import { loadVerifiedGame } from '@kidoo/data';
+import type { GameRef } from '@fanoos/core';
+import { loadVerifiedGame } from '@fanoos/data';
 import { sha384Base64 } from './sha384';
 
 export type GameLoad =
