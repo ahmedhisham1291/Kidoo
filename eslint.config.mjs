@@ -9,6 +9,7 @@ export default tseslint.config(
       '**/coverage/**',
       '**/.turbo/**',
       '**/.expo/**',
+      '**/.sanity/**',
       '**/expo-env.d.ts',
       '**/web-build/**',
     ],

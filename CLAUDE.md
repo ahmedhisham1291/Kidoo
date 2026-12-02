@@ -6,7 +6,7 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 ## Layout
 
 - `apps/app` – Expo app for iOS, Android, web and TV (Android TV, Apple TV via `react-native-tvos`; Samsung/LG use the web build). Run: `pnpm --filter @kidoo/app web`; TV builds: `EXPO_TV=1` (see `eas.json` tv profiles)
-- `apps/studio` – Sanity Studio _(Phase 1)_
+- `apps/studio` – the single admin panel (Sanity Studio) for app, web and TV: sections, lessons (Mux video uploaded once), games. Option lists come from `@kidoo/core`. Setup: `apps/studio/README.md`
 - `apps/games/*` – HTML5 games _(Phase 2)_
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
 - `packages/data` – vendor adapters behind interfaces from core

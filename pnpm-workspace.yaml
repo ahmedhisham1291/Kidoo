@@ -2,20 +2,6 @@ packages:
   - apps/*
   - packages/*
 
-# Supply-chain hardening: wait 7 days before installing newly published versions,
-# refuse git/tarball sub-dependencies, and refuse packages whose provenance got weaker.
-minimumReleaseAge: 10080
-# Security fixes may skip the wait; each entry needs an advisory ID in overrides below.
-minimumReleaseAgeExclude:
-  - cross-spawn
-blockExoticSubdeps: true
-trustPolicy: no-downgrade
-# Reviewed exceptions (exact versions only). ua-parser-js 1.x is the maintainer's MIT line, never
-# signed; signed 2.x is AGPL and unusable here. Same publisher (faisalman), checked 2026-12-02.
-trustPolicyExclude:
-  - ua-parser-js@1.0.41
-engineStrict: true
-
 # One place for shared tool versions; packages reference them as "catalog:".
 catalog:
   '@eslint/js': ^9.25.0
@@ -27,9 +13,43 @@ catalog:
   vitest: ^4.0.0
   zod: ^4.0.0
 
+engineStrict: true
+
+# Supply-chain hardening: wait 7 days before installing newly published versions,
+# refuse git/tarball sub-dependencies, and refuse packages whose provenance got weaker.
+# NOTE: `pnpm patch-commit` rewrites this file and drops comments; restore them after using it.
+minimumReleaseAge: 10080
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+
+# Security fixes may skip the wait; each entry needs an advisory ID in overrides below.
+minimumReleaseAgeExclude:
+  - cross-spawn
+  - tar
+
+# Reviewed exceptions (exact versions only). ua-parser-js 1.x is the maintainer's MIT line, never
+# signed; signed 2.x is AGPL and unusable here. Same publisher (faisalman), checked 2026-12-02.
+trustPolicyExclude:
+  - ua-parser-js@1.0.41
+
 # Security overrides (remove once upstream ranges include the fix).
 overrides:
-  # GHSA-85c8-ppgw-ccpr, GHSA-5gmw-xhrv-c9v3: prototype pollution to RCE, fixed in 2.1.2
-  tinypool: ^2.1.2
   # GHSA-ghv9-86vm-4v8m: command injection on Windows batch files, fixed in 7.1.0
   cross-spawn: ^7.1.0
+  # GHSA-85c8-ppgw-ccpr, GHSA-5gmw-xhrv-c9v3: prototype pollution to RCE, fixed in 2.1.2
+  tinypool: ^2.1.2
+  # GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj, GHSA-2883-xcg3-v3hh: js-yaml 3.x has no fix.
+  # @vercel/frameworks (via @sanity/cli, build-time only) pins 3.13.1 even in its latest release;
+  # move it to 4.x and patch its single safeLoad call to load (safe by default in 4.x).
+  '@vercel/frameworks>js-yaml': ^4.3.2
+  # GHSA-7w5x-hrqm-74c2 (fixed 1.7.1), GHSA-r4xh-jqrq-34v2 (fixed 1.9.0): smol-toml DoS. Same pin
+  # in @vercel/frameworks; 1.x keeps the same parse() API.
+  '@vercel/frameworks>smol-toml': ^1.9.1
+  # 17 high advisories in tar < 8.0.2 (e.g. GHSA-mpg7-vg3p-wc3m, GHSA-7c32-79xj-j3jp), used by the
+  # Sanity CLI at build/deploy time. 8.x keeps the c/x/extract API Sanity imports; needs Node 22.
+  tar: ^8.0.5
+  # GHSA-37g9-w4hg-h9qr: fixed in ws 8.23.0 (same major)
+  ws: ^8.23.0
+
+patchedDependencies:
+  '@vercel/frameworks@3.29.0': patches/@vercel__frameworks@3.29.0.patch
