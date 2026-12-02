@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.expo/
+web-build/
+ios/
+android/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
