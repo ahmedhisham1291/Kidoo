@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Samsung Tizen TV: a hosted app that opens the Fanoos website full screen.
+     __URL__, __VERSION__ and __NAME__ are filled in by build.mjs from tv.config.json. -->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://fanoos.app/tizen" version="__VERSION__" viewmodes="maximized">
+  <tizen:application id="FanoosTV00.Fanoos" package="FanoosTV00" required_version="5.0"/>
+  <tizen:content src="__URL__"/>
+  <content src="index.html"/>
+  <access origin="__ORIGIN__" subdomains="true"/>
+  <access origin="https://stream.mux.com" subdomains="true"/>
+  <access origin="https://image.mux.com" subdomains="true"/>
+  <access origin="https://wlri1jjf.apicdn.sanity.io" subdomains="false"/>
+  <tizen:allow-navigation>__HOST__</tizen:allow-navigation>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                 encryption="disable" install-location="auto" hwkey-event="enable"/>
+  <tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="false"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <icon src="icon.png"/>
+  <name>__NAME__</name>
+  <tizen:profile name="tv-samsung"/>
+</widget>

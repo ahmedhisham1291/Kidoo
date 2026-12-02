@@ -7,6 +7,7 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
+    "seed": "sanity dataset import seed/starter.ndjson production --missing",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

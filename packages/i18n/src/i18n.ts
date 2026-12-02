@@ -25,6 +25,7 @@ export function localized(text: LocalizedText, language: Language): string {
 }
 
 const messages = {
+  'brand.name': { ar: 'فانوس', en: 'fanoos' },
   'home.title': { ar: 'ماذا سنتعلّم اليوم؟', en: 'What shall we learn today?' },
   'home.starsLabel': { ar: 'نجومي', en: 'My stars' },
   'welcome.step': { ar: 'للوالدين', en: 'For parents' },
