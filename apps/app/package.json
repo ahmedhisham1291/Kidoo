@@ -13,7 +13,7 @@
     "@kidoo/i18n": "workspace:*",
     "@kidoo/schemas": "workspace:*",
     "@kidoo/ui": "workspace:*",
-    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-async-storage/async-storage": "3.1.1",
     "expo": "~58.0.26",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.8",
