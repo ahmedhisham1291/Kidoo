@@ -60,6 +60,8 @@ const messages = {
   },
   'a11y.game': { ar: 'اللعبة', en: 'Game' },
   'lesson.notFound': { ar: 'لم نجد هذا الدرس.', en: "We couldn't find that lesson." },
+  'legal.privacy': { ar: 'سياسة الخصوصية', en: 'Privacy policy' },
+  'legal.terms': { ar: 'شروط الاستخدام', en: 'Terms of use' },
   'common.back': { ar: 'رجوع', en: 'Back' },
   /** Label of the switch button: always written in the language it switches TO. */
   'language.switch': { ar: 'English', en: 'العربية' },
