@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SECTION_COLORS } from '@kidoo/core';
-import { colors, sectionPalette, typeFor } from './tokens';
+import { colors, sectionPalette, typeFor, uiScaleForWidth } from './tokens';
 
 /** WCAG relative luminance contrast ratio between two #RRGGBB colours. */
 function contrast(a: string, b: string): number {
@@ -34,5 +34,17 @@ describe('design tokens', () => {
     expect(ar.fontFamily).toMatch(/^BalooBhaijaan2_/);
     expect(en.fontFamily).toMatch(/^Nunito_/);
     expect(ar.lineHeight).toBeGreaterThan(en.lineHeight);
+  });
+
+  it('scales the UI up for TVs and very wide screens only', () => {
+    expect(uiScaleForWidth(390, false)).toBe(1);
+    expect(uiScaleForWidth(1280, false)).toBe(1);
+    expect(uiScaleForWidth(1920, false)).toBe(1.35);
+    expect(uiScaleForWidth(960, true)).toBe(1.5);
+  });
+
+  it('scales type sizes with the UI scale', () => {
+    expect(typeFor('en', 1.5).title.fontSize).toBe(36);
+    expect(typeFor('en').title.fontSize).toBe(24);
   });
 });

@@ -43,6 +43,19 @@ export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
 export const radius = { md: 16, lg: 24, xl: 32, pill: 999 } as const;
 
+/** Remote-control focus ring, drawn around whatever the TV remote or keyboard has selected. */
+export const focus = { color: '#2F5BEA', width: 4 } as const;
+
+/**
+ * UI scale. TVs are watched from across the room ("10-foot UI"), so everything grows; very wide
+ * browser windows (Samsung/LG TV web apps, big monitors) grow a little too.
+ */
+export function uiScaleForWidth(width: number, isTV: boolean): number {
+  if (isTV) return 1.5;
+  if (width >= 1600) return 1.35;
+  return 1;
+}
+
 /** Small children need bigger targets than the 44 pt adult minimum. */
 export const touch = { min: 64 } as const;
 
@@ -62,12 +75,16 @@ export interface TextStyleToken {
 }
 
 /** Text styles for a language. Arabic gets taller lines so diacritics and descenders never clip. */
-export function typeFor(language: 'ar' | 'en'): Record<TypeRole, TextStyleToken> {
+export function typeFor(language: 'ar' | 'en', scale = 1): Record<TypeRole, TextStyleToken> {
   const families = fontFamilies[language];
   const leading = language === 'ar' ? 1.5 : 1.2;
   const entries = Object.entries(sizes).map(([role, { family, size }]) => [
     role,
-    { fontFamily: families[family], fontSize: size, lineHeight: Math.round(size * leading) },
+    {
+      fontFamily: families[family],
+      fontSize: Math.round(size * scale),
+      lineHeight: Math.round(size * scale * leading),
+    },
   ]);
   return Object.fromEntries(entries) as Record<TypeRole, TextStyleToken>;
 }

@@ -55,6 +55,9 @@ jobs:
       - name: Build the web app
         working-directory: apps/app
         run: pnpm build:web
+      - name: Generate Android TV and Apple TV projects
+        working-directory: apps/app
+        run: pnpm prebuild:tv
 
   # Generates pnpm-lock.yaml on a PR branch when it is missing (network-restricted dev sessions
   # cannot run installs). Commits pushed by GITHUB_TOKEN do not re-trigger CI by design.

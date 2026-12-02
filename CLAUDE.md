@@ -5,7 +5,7 @@ One Expo + TypeScript codebase for iOS, Android, web and TV. Full plan: https://
 
 ## Layout
 
-- `apps/app` – Expo app (iOS, Android, web; TV next). Run: `pnpm --filter @kidoo/app web`
+- `apps/app` – Expo app for iOS, Android, web and TV (Android TV, Apple TV via `react-native-tvos`; Samsung/LG use the web build). Run: `pnpm --filter @kidoo/app web`; TV builds: `EXPO_TV=1` (see `eas.json` tv profiles)
 - `apps/studio` – Sanity Studio _(Phase 1)_
 - `apps/games/*` – HTML5 games _(Phase 2)_
 - `packages/core` – domain rules, pure TS. **No React, Expo, Supabase, Sanity, Mux imports** (lint-enforced)
@@ -39,6 +39,7 @@ Tool versions live once in the `catalog:` of `pnpm-workspace.yaml`; packages use
 
 - Home-screen sections are data, never hard-coded: admins create, order, colour, age-target and hide them in the CMS. The app renders whatever validated list it receives (`parseSections` → `sectionsForChild`).
 - Every user-facing string goes through `t()` from `useLanguage()` with both `ar` and `en`; CMS text uses `localized()`. Layout must work right-to-left (use `start`/`end`, not `left`/`right`).
+- TV: everything pressable shows the focus ring (`focus` token) and is reachable with arrow keys; sizes multiply by `scale` from `useLanguage()`.
 - Kid-friendly UI: icon on every tile, touch targets ≥ 64 px, ink text ≥ 7:1 contrast, colours only from tokens.
 
 ## Workflow

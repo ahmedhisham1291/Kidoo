@@ -27,11 +27,16 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "@react-native-tvos/config-tv",
       "expo-router",
       "expo-font",
       [
         "expo-splash-screen",
-        { "backgroundColor": "#F3F8FF", "image": "./assets/icon.png", "imageWidth": 160 }
+        {
+          "backgroundColor": "#F3F8FF",
+          "image": "./assets/icon.png",
+          "imageWidth": 160
+        }
       ]
     ],
     "experiments": {

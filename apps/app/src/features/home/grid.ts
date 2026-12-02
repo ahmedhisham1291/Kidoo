@@ -9,6 +9,6 @@ export function columnsForWidth(width: number): number {
 }
 
 /** Tile width so `columns` tiles and their gaps exactly fill `contentWidth`. */
-export function tileWidth(contentWidth: number, columns: number): number {
-  return Math.floor((contentWidth - GRID_GAP * (columns - 1)) / columns);
+export function tileWidth(contentWidth: number, columns: number, gap = GRID_GAP): number {
+  return Math.floor((contentWidth - gap * (columns - 1)) / columns);
 }
