@@ -1,0 +1,22 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal"
+    },
+    "production": {
+      "autoIncrement": true
+    },
+    "tv-preview": {
+      "extends": "preview",
+      "env": { "EXPO_TV": "1" }
+    },
+    "tv-production": {
+      "extends": "production",
+      "env": { "EXPO_TV": "1" }
+    }
+  }
+}

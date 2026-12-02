@@ -14,16 +14,16 @@ import { GRID_GAP, MAX_CONTENT_WIDTH, columnsForWidth, tileWidth } from './grid'
 // Until child profiles exist (Phase 1), show the youngest group's sections.
 const AGE_GROUP = '3-5' as const;
 const H_PADDING = space.xl;
-// The brand wordmark and digits always use the Latin face.
-const latin = typeFor('en');
 
 export function HomeScreen() {
   const { width } = useWindowDimensions();
-  const { t, type } = useLanguage();
+  const { t, type, scale } = useLanguage();
+  // The brand wordmark and digits always use the Latin face.
+  const latin = typeFor('en', scale);
   const sections = useMemo(() => sectionsForChild(loadSections(), AGE_GROUP), []);
-  const contentWidth = Math.min(width, MAX_CONTENT_WIDTH) - H_PADDING * 2;
+  const contentWidth = Math.min(width, MAX_CONTENT_WIDTH * scale) - H_PADDING * scale * 2;
   const columns = columnsForWidth(width);
-  const tile = tileWidth(contentWidth, columns);
+  const tile = tileWidth(contentWidth, columns, GRID_GAP * scale);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
@@ -36,7 +36,12 @@ export function HomeScreen() {
             <View style={styles.headerEnd}>
               <LanguageSwitch />
               <View style={styles.stars} accessibilityLabel={`${t('home.starsLabel')}: 0`}>
-                <Svg width={20} height={20} viewBox="0 0 24 24" accessibilityElementsHidden>
+                <Svg
+                  width={20 * scale}
+                  height={20 * scale}
+                  viewBox="0 0 24 24"
+                  accessibilityElementsHidden
+                >
                   <Path
                     d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"
                     fill={colors.star}
@@ -49,7 +54,7 @@ export function HomeScreen() {
 
           <Text style={[type.title, styles.hero]}>{t('home.title')}</Text>
 
-          <View style={[styles.grid, { gap: GRID_GAP }]}>
+          <View style={[styles.grid, { gap: GRID_GAP * scale }]}>
             {sections.map((section) => (
               <SectionTile
                 key={section.id}

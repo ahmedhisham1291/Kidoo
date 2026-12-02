@@ -12,10 +12,12 @@ import {
 } from '@expo-google-fonts/baloo-bhaijaan-2';
 import { colors } from '@kidoo/ui';
 import { LanguageProvider } from '../src/i18n/LanguageProvider';
+import { useRemoteNavigation } from '../src/tv/useRemoteNavigation';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {
+  useRemoteNavigation();
   const [loaded, error] = useFonts({
     Baloo2_600SemiBold,
     Baloo2_800ExtraBold,

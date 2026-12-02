@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { localized } from '@kidoo/i18n';
-import { colors, radius, sectionPalette, space, touch } from '@kidoo/ui';
+import { colors, focus, radius, sectionPalette, space, touch } from '@kidoo/ui';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { SectionIcon } from '../../components/SectionIcon';
 import { loadSections } from '../../data/sections';
+import { noFocusOutline } from '../../styles/noFocusOutline';
 
 function goHome() {
   if (router.canGoBack()) router.back();
@@ -14,7 +16,8 @@ function goHome() {
 
 export function SectionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { language, t, type } = useLanguage();
+  const { language, t, type, scale } = useLanguage();
+  const [focused, setFocused] = useState(false);
   const section = loadSections().find((s) => s.id === id);
   const palette = section ? sectionPalette[section.color] : null;
 
@@ -37,9 +40,18 @@ export function SectionScreen() {
 
         <Pressable
           onPress={goHome}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          hasTVPreferredFocus
           accessibilityRole="button"
           accessibilityLabel={t('section.backHome')}
-          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+          style={({ pressed }) => [
+            styles.button,
+            noFocusOutline,
+            { minHeight: touch.min * scale },
+            focused && styles.buttonFocused,
+            pressed && styles.buttonPressed,
+          ]}
         >
           <Text style={[type.title, styles.buttonText]}>{t('section.backHome')}</Text>
         </Pressable>
@@ -53,7 +65,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     width: '100%',
-    maxWidth: 640,
+    maxWidth: 760,
     alignSelf: 'center',
     padding: space.xl,
     gap: space.xl,
@@ -71,7 +83,6 @@ const styles = StyleSheet.create({
   title: { color: colors.ink, textAlign: 'center' },
   note: { color: colors.ink, textAlign: 'center' },
   button: {
-    minHeight: touch.min,
     borderRadius: radius.pill,
     backgroundColor: colors.primary,
     borderBottomWidth: 5,
@@ -80,6 +91,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space.xl,
   },
+  buttonFocused: { borderWidth: focus.width, borderColor: colors.ink },
   buttonPressed: { borderBottomWidth: 1, marginTop: 4 },
   buttonText: { color: colors.onPrimary },
 });
