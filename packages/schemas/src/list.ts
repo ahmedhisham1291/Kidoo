@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import type * as z from 'zod/mini';
 
 export interface ParsedList<T> {
   readonly items: T[];
@@ -8,7 +8,7 @@ export interface ParsedList<T> {
 
 /** Validates a CMS list item by item. Invalid entries are skipped and counted; duplicate ids keep the first. */
 export function parseList<T extends { readonly id: string }>(
-  schema: z.ZodType<T>,
+  schema: z.ZodMiniType<T>,
   input: unknown,
 ): ParsedList<T> {
   if (!Array.isArray(input)) return { items: [], rejected: 1 };

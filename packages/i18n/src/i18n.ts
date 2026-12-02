@@ -61,6 +61,11 @@ const messages = {
   'timeUp.extra': { ar: '١٥ دقيقة إضافية', en: '15 more minutes' },
   'legal.privacy': { ar: 'سياسة الخصوصية', en: 'Privacy policy' },
   'legal.terms': { ar: 'شروط الاستخدام', en: 'Terms of use' },
+  'video.retry': {
+    ar: 'لم يعمل الفيديو. اضغط للمحاولة مرة أخرى',
+    en: 'The video did not load. Tap to try again',
+  },
+  'common.retry': { ar: 'حاول مرة أخرى', en: 'Try again' },
   'common.back': { ar: 'رجوع', en: 'Back' },
   /** Label of the switch button: always written in the language it switches TO. */
   'language.switch': { ar: 'English', en: 'العربية' },
