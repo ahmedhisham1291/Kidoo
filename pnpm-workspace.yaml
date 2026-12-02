@@ -25,6 +25,7 @@ trustPolicy: no-downgrade
 # Security fixes may skip the wait; each entry needs an advisory ID in overrides below.
 minimumReleaseAgeExclude:
   - cross-spawn
+  - tar
 
 # Reviewed exceptions (exact versions only). ua-parser-js 1.x is the maintainer's MIT line, never
 # signed; signed 2.x is AGPL and unusable here. Same publisher (faisalman), checked 2026-12-02.
@@ -44,6 +45,11 @@ overrides:
   # GHSA-7w5x-hrqm-74c2 (fixed 1.7.1), GHSA-r4xh-jqrq-34v2 (fixed 1.9.0): smol-toml DoS. Same pin
   # in @vercel/frameworks; 1.x keeps the same parse() API.
   '@vercel/frameworks>smol-toml': ^1.9.1
+  # 17 high advisories in tar < 8.0.2 (e.g. GHSA-mpg7-vg3p-wc3m, GHSA-7c32-79xj-j3jp), used by the
+  # Sanity CLI at build/deploy time. 8.x keeps the c/x/extract API Sanity imports; needs Node 22.
+  tar: ^8.0.5
+  # GHSA-37g9-w4hg-h9qr: fixed in ws 8.23.0 (same major)
+  ws: ^8.23.0
 
 patchedDependencies:
   '@vercel/frameworks@3.29.0': patches/@vercel__frameworks@3.29.0.patch
