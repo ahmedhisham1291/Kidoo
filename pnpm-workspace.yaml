@@ -6,7 +6,7 @@ packages:
 # One place for shared tool versions; packages reference them as "catalog:".
 catalog:
   '@eslint/js': ^10.0.0
-  eslint: ^10.0.0
+  eslint: ^10.16.0
   prettier: ^3.5.0
   turbo: ^2.5.0
   typescript: ~6.0.3
